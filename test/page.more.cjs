@@ -1,6 +1,6 @@
 // More page checks (add `rings` as the second argument for one whole run with rings on, at their real speed).
 // Plays in a real browser with real key presses and clicks, opened from disk as a person would.
-// NODE_PATH=$(npm root -g) node test/page.smoke.cjs [pictures folder]
+// NODE_PATH=$(npm root -g) node test/page.more.cjs "" [rings]     FAST=1 keeps every pause at its real length too.
 const { chromium } = require('playwright'), path = require('node:path'), assert = require('node:assert/strict'), fs = require('node:fs');
 const page0 = 'file://' + path.join(__dirname, '../index.html'), pics = process.argv[2];
 (async () => {
@@ -78,7 +78,7 @@ const page0 = 'file://' + path.join(__dirname, '../index.html'), pics = process.
   }
 
   if (process.argv[3] === 'rings') {
-    const page = await open('?fast=60&seed=6'); await page.keyboard.press('Escape'); await page.waitForSelector('dialog', { state: 'detached' });
+    const page = await open(`?fast=${process.env.FAST || 60}&seed=6`); await page.keyboard.press('Escape'); await page.waitForSelector('dialog', { state: 'detached' });
     await page.evaluate(() => { window.taps = 0; new MutationObserver(() => { if (!document.querySelector('#ring') || window.on) return; window.on = true; const r = Undercroft.session.run.ring(false); setTimeout(() => { window.on = false; window.taps++; document.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true })); }, 100 + r.seconds * 1000 - 10); }).observe(document.body, { childList: true }); });
     await page.keyboard.press('Enter'); const presses = await play(page);
     console.log('rings on:', presses, await page.evaluate(() => { const { run } = Undercroft.session; return JSON.stringify({ taps, won: run.won, floor: run.floorNumber, ending: run.ending, ph: run.tally.perfectHits, pb: run.tally.perfectBlocks }); }));

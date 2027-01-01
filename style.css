@@ -62,3 +62,5 @@ label.tick { display: flex; gap: .8rem; align-items: center; padding: .55rem .7r
 .scene { display: flex; justify-content: center; } .scene canvas { border: 2px solid var(--edge); }
 @media (max-aspect-ratio: 1/1) { .map, .arena { grid-template-columns: 1fr; } .arena .log { height: 9rem; } .side { height: auto; } }
 dialog .stack > button.danger { align-self: flex-start; }
+
+textarea { font: .85rem/1.35 Consolas, monospace; color: var(--paper); background: #000; border: 2px solid var(--edge); border-radius: .5rem; padding: .5rem .6rem; width: 100%; resize: vertical; word-break: break-all; } textarea:focus-visible { outline: 3px solid var(--steel); outline-offset: 2px; } textarea[hidden], button[hidden] { display: none; }

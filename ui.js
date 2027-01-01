@@ -232,16 +232,32 @@
   function saves() {
     dialog('Save file', (_, close) => {
       const said = h('p.lamp', { role: 'status' });
+      // Some places refuse a download without saying so (a page shown inside another app, some phone browsers), so the same save is always offered as text too.
+      const text = h('textarea', { id: 'save-text', readOnly: true, rows: 4, hidden: true, ariaLabel: 'Your save, as text', onfocus: e => e.target.select() });
+      const copy = h('button', { id: 'copy', hidden: true, onclick: async () => {
+        let done = false;
+        try { await navigator.clipboard.writeText(text.value); done = true; } catch { text.focus(); text.select(); try { done = document.execCommand('copy'); } catch { done = false; } }
+        said.textContent = done ? 'Copied. Paste it somewhere safe, such as a note or an email to yourself.' : 'Copying was refused here. Select the text above and copy it by hand.';
+      } }, 'Copy save text');
+      const load = words => {
+        if (session.importText(words.trim())) { close(); session.notice = 'Save file imported.'; show(); } else said.textContent = 'That is not an Undercroft save. Nothing was changed.';
+      };
+      const paste = h('textarea', { id: 'paste', rows: 3, ariaLabel: 'Save text to load', placeholder: 'Or paste save text here' });
       return [h('p', {}, 'Progress is kept in this browser. Export a copy to keep it safe or to move it to another browser.'),
-        h('button.main', { id: 'export', onclick: () => {
-          const url = URL.createObjectURL(new Blob([session.exportText()], { type: 'application/json' }));
-          h('a', { href: url, download: 'undercroft-save.json' }).click(); setTimeout(() => URL.revokeObjectURL(url), 10000);
-          said.textContent = 'Saved as undercroft-save.json in your downloads.';
-        } }, 'Export'),
+        h('.row', {}, h('button.main', { id: 'export', onclick: () => {
+          const save = session.exportText();
+          text.value = save; text.hidden = copy.hidden = false;
+          try {
+            const url = URL.createObjectURL(new Blob([save], { type: 'application/json' }));
+            h('a', { href: url, download: 'undercroft-save.json' }).click(); setTimeout(() => URL.revokeObjectURL(url), 10000);
+          } catch { /* The text below still works. */ }
+          said.textContent = 'Look for undercroft-save.json in your downloads. If no file arrived, press Copy save text and paste it somewhere safe.';
+        } }, 'Export'), copy),
+        text,
         h('label.stack', {}, 'Import a save file. This replaces what is here now.', h('input', { type: 'file', id: 'import', accept: '.json,application/json', onchange: async e => {
-          const file = e.target.files[0]; if (!file) return;
-          if (session.importText(await file.text())) { close(); session.notice = 'Save file imported.'; show(); } else said.textContent = 'That is not an Undercroft save file. Nothing was changed.';
-        } })), said];
+          const file = e.target.files[0]; if (file) load(await file.text());
+        } })),
+        paste, h('button', { id: 'load', onclick: () => load(paste.value) }, 'Load pasted text'), said];
     });
   }
 

@@ -33,6 +33,11 @@ func open() -> void:
 		for k: String in SETTINGS:
 			if typeof(kept.get(k)) == TYPE_BOOL:
 				settings[k] = kept[k]
+		# The screens keep these two here as well. They are left out until the player sets them, as in the browser version.
+		if typeof(kept.get("sound")) == TYPE_BOOL:
+			settings.sound = kept.sound
+		if typeof(kept.get("volume")) in [TYPE_INT, TYPE_FLOAT] and kept.volume >= 0 and kept.volume <= 1:
+			settings.volume = float(kept.volume)
 	var books := store.read("guild")
 	var saved := store.read("run")
 	profile = Profile.read(books.value) if books.value != null else Profile.new()

@@ -138,6 +138,27 @@ static func from_dict(o: Dictionary) -> Floor:
 	f.stairs = o.stairs.duplicate()
 	return f
 
+## Whether a dictionary from a file can be made into a floor.
+static func fits(o: Variant) -> bool:
+	var mark := {"id": TYPE_INT, "at": Core.PT, "kind": {"k": TYPE_STRING}, "hidden": TYPE_BOOL}
+	if not Core.fits(o, {"open": [TYPE_BOOL], "seen": [TYPE_BOOL], "marks": [mark], "start": Core.PT, "stairs": Core.PT}):
+		return false
+	if o.open.size() != WIDTH * HEIGHT or o.seen.size() != WIDTH * HEIGHT or not holds(o.start) or not holds(o.stairs):
+		return false
+	for m: Dictionary in o.marks:
+		match m.kind.k:
+			"foes":
+				if not Core.fits(m.kind, {"ids": [TYPE_STRING], "elite": TYPE_BOOL}) or m.kind.ids.is_empty():
+					return false
+			"check", "item":
+				if not Core.fits(m.kind, {"id": TYPE_STRING}):
+					return false
+			"chest", "lamp", "stairs":
+				pass
+			_:
+				return false
+	return true
+
 func clone() -> Floor:
 	return Floor.from_dict(to_dict())
 

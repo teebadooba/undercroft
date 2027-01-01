@@ -59,6 +59,54 @@ static func ints(v: Variant) -> Variant:
 static func copy(v: Variant) -> Variant:
 	return v.duplicate(true) if typeof(v) in [TYPE_ARRAY, TYPE_DICTIONARY] else v
 
+## Whether a value read from a file has the shape the rules need, so that nothing later trips on it.
+## A shape is a type (TYPE_INT, TYPE_BOOL, TYPE_STRING; TYPE_FLOAT takes any number; TYPE_NIL takes anything),
+## [shape] for a list of that shape, { key: shape } for a dictionary with at least those keys,
+## { "?": shape } for that shape or null, and { "*": shape } for a dictionary whose every value has that shape.
+static func fits(v: Variant, shape: Variant) -> bool:
+	var t := typeof(v)
+	match typeof(shape):
+		TYPE_INT:
+			if shape == TYPE_NIL:
+				return true
+			if shape == TYPE_FLOAT:
+				return t == TYPE_INT or (t == TYPE_FLOAT and is_finite(v))
+			return t == shape
+		TYPE_ARRAY:
+			if t != TYPE_ARRAY:
+				return false
+			for x: Variant in v:
+				if not fits(x, shape[0]):
+					return false
+			return true
+		TYPE_DICTIONARY:
+			if shape.has("?"):
+				return v == null or fits(v, shape["?"])
+			if t != TYPE_DICTIONARY:
+				return false
+			if shape.has("*"):
+				for k: Variant in v:
+					if typeof(k) != TYPE_STRING or not fits(v[k], shape["*"]):
+						return false
+				return true
+			for k: Variant in shape:
+				if not v.has(k) or not fits(v[k], shape[k]):
+					return false
+			return true
+	return false
+
+## The shape of a tile.
+const PT := {"x": TYPE_INT, "y": TYPE_INT}
+
+## Text for a save file. Whole numbers stay whole and fractions keep every digit.
+static func to_json(v: Variant) -> String:
+	return JSON.stringify(v, "", false, true)
+
+## A value from JSON text with whole numbers as ints, or null if the text is not JSON.
+static func from_json(text: String) -> Variant:
+	var j := JSON.new()
+	return ints(j.data) if j.parse(text) == OK else null
+
 # Tiles. A tile is { "x": int, "y": int }, the shape it has in a save.
 
 static func pt(x: int, y: int) -> Dictionary:

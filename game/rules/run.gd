@@ -97,7 +97,33 @@ func to_dict() -> Dictionary:
 		"abilities": abilities.duplicate(), "rerolls": rerolls, "floor": floor.to_dict(), "at": at.duplicate(),
 	}
 
-## A run from what to_dict gave. The dictionary must have the right shape; Session checks that first.
+const _SHAPE := {
+	"stage": TYPE_STRING, "floorNumber": TYPE_INT, "hp": TYPE_INT, "oil": TYPE_INT, "grownHp": TYPE_INT,
+	"skills": [{"id": TYPE_STRING, "level": TYPE_INT}], "relics": [TYPE_STRING], "items": [TYPE_STRING], "embers": TYPE_INT,
+	"tally": {"*": TYPE_INT}, "fight": TYPE_DICTIONARY,
+	"check": {"?": {"id": TYPE_STRING, "result": {"?": {"way": TYPE_INT, "die": {"?": TYPE_INT}, "bonus": TYPE_INT, "passed": TYPE_BOOL}}}},
+	"rewards": [{"kind": {"k": TYPE_STRING}, "offers": [{"k": TYPE_STRING}]}],
+	"won": TYPE_BOOL, "ending": TYPE_STRING, "note": TYPE_STRING, "revived": TYPE_BOOL, "seenChecks": [TYPE_STRING],
+	"depth": TYPE_INT, "kit": TYPE_STRING, "id": TYPE_INT, "ranks": {"*": TYPE_INT}, "dice": {"state": TYPE_INT},
+	"abilities": {"*": TYPE_INT}, "rerolls": TYPE_INT, "floor": TYPE_DICTIONARY, "at": Core.PT,
+}
+
+## A run from a file, or null if the file is not a run this version can carry on with.
+## Anything read from disk goes through here, so a damaged or hand-edited file is turned away instead of tripping the rules later.
+static func read(o: Variant) -> Run:
+	if not Core.fits(o, _SHAPE) or not Fight.fits(o.fight) or not Floor.fits(o.floor):
+		return null
+	if not Content.exists("kits", o.kit) or o.depth < 0 or o.depth > Profile.depth_most() or not o.tally.has_all(Profile.tally().keys()):
+		return null
+	for w: Dictionary in o.rewards:
+		if w.kind.k not in ["skill", "relic", "item", "practise", "lamp"] or not w.offers.all(_known_offer):
+			return null
+		if not w.offers.all(func(x: Dictionary) -> bool: return x.k in ["skill", "practise", "relic", "item", "rest"]):
+			return null
+	var r := from_dict(o)
+	return r if r.is_sound() else null
+
+## A run from what to_dict gave. The dictionary must have the right shape; use `read` for anything from a file.
 static func from_dict(o: Dictionary) -> Run:
 	var r := Run.new()
 	r.stage = o.stage
@@ -111,6 +137,8 @@ static func from_dict(o: Dictionary) -> Run:
 	r.embers = o.embers
 	r.tally = o.tally.duplicate()
 	r.fight = o.fight.duplicate(true)
+	for e: Dictionary in r.fight.foes:
+		e.power = Fight.exact_power(e.power)
 	r.check = Core.copy(o.check)
 	r.rewards = o.rewards.duplicate(true)
 	r.won = o.won

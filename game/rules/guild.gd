@@ -98,7 +98,7 @@ static func read(o: Variant) -> Profile:
 	p.wins = d.wins
 	p.best_floor = d.bestFloor
 	p.deepest = d.deepest
-	p.closed = d.closed
+	p.closed = d.closed if typeof(d.closed) == TYPE_INT else null  # Anything else could not be a run's number.
 	p.kit = d.kit
 	p.depth = d.depth
 	return p

@@ -17,6 +17,52 @@ static func fresh() -> Dictionary:
 		"queue": [], "exposedAtStart": 0, "effortNext": 0, "played": 0, "bellUsed": false, "struck": false, "foesTurn": false, "hurtHere": false, "nextID": 0, "moments": [],
 	}
 
+const _FOE := {"id": TYPE_INT, "kind": TYPE_STRING, "elite": TYPE_BOOL, "maxHp": TYPE_INT, "maxPoise": TYPE_INT, "power": TYPE_FLOAT, "hp": TYPE_INT, "poise": TYPE_INT,
+	"ward": TYPE_INT, "burn": TYPE_INT, "weak": TYPE_INT, "exposed": TYPE_INT, "might": TYPE_INT, "broken": TYPE_BOOL, "angry": TYPE_BOOL, "step": TYPE_INT, "breaks": TYPE_INT}
+const _SHAPE := {
+	"foes": [_FOE], "turn": TYPE_INT, "effort": TYPE_INT, "ward": TYPE_INT, "burn": TYPE_INT, "weak": TYPE_INT, "exposed": TYPE_INT, "evade": TYPE_INT, "nextHit": TYPE_INT, "stoke": TYPE_INT, "echo": TYPE_BOOL,
+	"waits": {"*": TYPE_INT},
+	"swing": {"?": {"skill": TYPE_STRING, "level": TYPE_INT, "target": {"?": TYPE_INT}, "left": TYPE_INT, "of": TYPE_INT}},
+	"blow": {"?": {"foe": TYPE_INT, "left": TYPE_INT, "of": TYPE_INT}},
+	"queue": [TYPE_INT], "exposedAtStart": TYPE_INT, "effortNext": TYPE_INT, "played": TYPE_INT, "bellUsed": TYPE_BOOL, "struck": TYPE_BOOL, "foesTurn": TYPE_BOOL, "hurtHere": TYPE_BOOL, "nextID": TYPE_INT,
+	"moments": [{"beat": {"k": TYPE_STRING}, "look": {"hp": TYPE_INT, "ward": TYPE_INT, "effort": TYPE_INT, "foes": [_FOE]}}],
+}
+
+## Whether a dictionary from a file can be used as a fight.
+static func fits(f: Variant) -> bool:
+	if not Core.fits(f, _SHAPE):
+		return false
+	var ids := {}
+	for e: Dictionary in f.foes:
+		if ids.has(e.id) or e.step < 0 or e.maxHp < 1:
+			return false
+		# Only a villain with a second set of habits can have changed to them.
+		if e.angry and (not Content.exists("villains", e.kind) or Content.villain(e.kind).angry.is_empty()):
+			return false
+		ids[e.id] = true
+	for waiting: int in f.queue:
+		if not ids.has(waiting):
+			return false
+	if f.blow != null and (not ids.has(f.blow.foe) or f.blow.left < 1):
+		return false
+	if f.swing != null and (f.swing.level < 1 or f.swing.level > Run.TOP_LEVEL or f.swing.left < 1):
+		return false
+	return true
+
+## How hard a foe hits can only be one of a few numbers. A number read from a file is moved to the nearest of them,
+## because the last digits of a fraction do not always survive being written down and read back.
+static func exact_power(p: float) -> float:
+	var best := p
+	var gap := 1e-6
+	for elite: float in [1.0, 1.2]:
+		for depth: float in [1.0, 1.12, 1.22]:
+			for dark: float in [1.0, 1.2]:
+				var one := elite * depth * dark
+				if absf(one - p) < gap:
+					best = one
+					gap = absf(one - p)
+	return best
+
 static func clone(f: Dictionary) -> Dictionary:
 	var c := f.duplicate()
 	c.foes = f.foes.map(func(e: Dictionary) -> Dictionary: return e.duplicate())

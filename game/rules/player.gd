@@ -1,0 +1,279 @@
+class_name Player
+extends RefCounted
+## Plays whole runs by itself, for balancing and for tests. The game itself does not use it.
+
+## How often a player's taps miss or are only good, and how often a choice is made without thinking.
+const HANDS := {
+	"poor": {"miss": 0.4, "good": 0.48, "careless": 0.35},
+	"average": {"miss": 0.18, "good": 0.56, "careless": 0.22},
+	"skilled": {"miss": 0.05, "good": 0.42, "careless": 0.05},
+}
+
+## The bot's own luck, apart from the run's dice (a 64-bit xorshift, the same one the other versions use).
+class Luck:
+	extends RefCounted
+	var s: int
+
+	func _init(seed_value: int) -> void:
+		s = (seed_value * -7046029254386353131) | 1  # 0x9E3779B97F4A7C15 as a signed number
+
+	func next() -> float:
+		s ^= s << 13
+		s ^= (s >> 7) & 0x01FFFFFFFFFFFFFF
+		s ^= s << 17
+		return float((s >> 11) & 0x1FFFFFFFFFFFFF) / 9007199254740992.0
+
+var hands: Dictionary
+var luck: Luck
+
+func _init(how_good: Dictionary, seed_value: int) -> void:
+	hands = how_good
+	luck = Luck.new(seed_value)
+
+func tap() -> String:
+	var r := luck.next()
+	return "miss" if r < hands.miss else ("good" if r < hands.miss + hands.good else "perfect")
+
+func any(list: Array) -> Variant:
+	return list[int(luck.next() * list.size())]
+
+static func _first_min(list: Array, f: Callable) -> Variant:
+	var best: Variant = list[0]
+	for i in range(1, list.size()):
+		if f.call(list[i]) < f.call(best):
+			best = list[i]
+	return best
+
+static func _first_max(list: Array, f: Callable) -> Variant:
+	var best: Variant = list[0]
+	for i in range(1, list.size()):
+		if f.call(best) < f.call(list[i]):
+			best = list[i]
+	return best
+
+## Plays one step of whatever is on screen.
+func act(run: Run) -> void:
+	match run.stage:
+		"map": walk(run)
+		"fight": fight(run)
+		"check": check(run)
+		"reward": choose(run)
+
+## Plays until the run is over. Returns how many steps it took.
+func finish(run: Run, limit: int = 20000) -> int:
+	var n := 0
+	while run.stage != "over" and n < limit:
+		act(run)
+		n += 1
+	return n
+
+func walk(run: Run) -> void:
+	var f := run.floor
+	if run.hp * 5 < run.max_hp() * 3:
+		for i in run.items.size():
+			if run.items[i] in ["loaf", "tonic", "linen"]:
+				if run.can_use_item(i):
+					run.use_on_map(i)
+					return
+				break
+	if run.oil < 12:
+		var i := run.items.find("flask")
+		if i >= 0:
+			run.use_on_map(i)
+			return
+	var weary := run.hp * 10 < run.max_hp() * 4
+	var spots: Array = []
+	var marks := f.visible_marks()
+	for m: Dictionary in marks:
+		if m.kind.k == "stairs" or (Floor.is_foe(m) and Core.same_pt(m.at, f.stairs)):
+			continue
+		var way: Variant = f.path(run.at, m.at)
+		if way == null:
+			continue
+		var cost: int = way.size()
+		if Floor.is_foe(m):
+			cost += 60 if weary else 8
+		if m.kind.k == "lamp":
+			cost -= 20 if weary else 4
+		spots.append([m.at, cost])
+	for y in Floor.HEIGHT:
+		for x in Floor.WIDTH:
+			var p := Core.pt(x, y)
+			if Core.same_pt(p, run.at) or not f.is_open(p) or not f.is_seen(p):
+				continue
+			if not Core.beside(p).any(func(q: Dictionary) -> bool: return f.is_open(q) and not f.is_seen(q)):
+				continue
+			if marks.any(func(m: Dictionary) -> bool: return Core.same_pt(m.at, p)):
+				continue
+			var way: Variant = f.path(run.at, p)
+			if way != null:
+				spots.append([p, way.size() + 3])
+	# Go down when the oil is running out or there is nothing left worth the walk.
+	var done: bool = run.oil < 22 or spots.all(func(s: Array) -> bool: return s[1] > 45)
+	if f.is_seen(f.stairs) and done:
+		var down: Variant = f.path(run.at, f.stairs)
+		if down != null:
+			follow(down, run)
+			return
+	if run.can_descend() and done:
+		run.descend()
+		return
+	var path: Variant = f.path(run.at, _first_min(spots, func(s: Array) -> int: return s[1])[0]) if not spots.is_empty() else null
+	if path == null:
+		# Everything left is behind something: walk into the nearest thing.
+		var ways: Array = []
+		for m: Dictionary in marks:
+			if Core.same_pt(m.at, run.at):
+				continue
+			var way: Variant = f.path(run.at, m.at)
+			if way != null:
+				ways.append(way)
+		if not ways.is_empty():
+			follow(_first_min(ways, func(w: Array) -> int: return w.size()), run)
+		else:
+			run.descend()
+		return
+	follow(path, run)
+
+func follow(path: Array, run: Run) -> void:
+	for p: Dictionary in path:
+		if run.step(p) or run.stage != "map":
+			return
+
+func check(run: Run) -> void:
+	if run.check == null:
+		return
+	if run.check.result != null:
+		run.finish_check()
+		return
+	var ways: Array = Content.check(run.check.id).ways
+	var close := run.oil > 35
+	var open: Array = range(ways.size()).filter(func(i: int) -> bool: return run.can_try(ways[i], close))
+	var need := 0.5 if run.hp * 2 > run.max_hp() else 0.75
+	var bold: Array = open.filter(func(i: int) -> bool: return run.odds(ways[i], close) >= need and (ways[i].oil == 0 or run.oil > 40))
+	var pick: Variant
+	if bold.is_empty():
+		pick = open[open.size() - 1] if not open.is_empty() else null
+	elif luck.next() < 0.8:
+		pick = bold[0]
+	else:
+		pick = any(bold)
+	run.attempt(pick, close)
+
+func choose(run: Run) -> void:
+	if run.rewards.is_empty():
+		return
+	var reward: Dictionary = run.rewards[0]
+	var known: Array = run.skills.map(func(s: Dictionary) -> Dictionary: return Content.skill(s.id))
+	var worth_of := func(o: Dictionary) -> int:
+		match o.k:
+			"rest": return 9 if run.hp * 10 < run.max_hp() * 7 else 0
+			"practise": return 5 if Content.skill(o.id).isAttack else 4
+			"relic": return Content.relic(o.id).rarity + (2 if Content.relic(o.id).stats.has("damage") else 0) + 4
+			"item": return 3
+			"skill":
+				var s: Dictionary = Content.skill(o.id)
+				var same: int = known.filter(func(k: Dictionary) -> bool: return k.school == s.school).size()
+				var attacks: int = known.filter(func(k: Dictionary) -> bool: return k.isAttack).size()
+				return (6 if run.level(o.id) > 0 else 3) + same + (2 if s.isAttack and attacks < 3 else 0) + (-4 if run.skills.size() >= Run.SLOTS and run.level(o.id) == 0 else 0)
+		return 0
+	var pick: Dictionary = any(reward.offers) if luck.next() < hands.careless else _first_max(reward.offers, worth_of)
+	if not run.needs_room(pick):
+		run.take(pick)
+		return
+	if pick.k != "skill":
+		run.skip()
+		return
+	# Make room only for something that fits better than the odd one out.
+	var school: String = Content.skill(pick.id).school
+	var odd := -1
+	for i in run.skills.size():
+		if known[i].school != school and run.skills[i].level == 1:
+			odd = i
+			break
+	if odd >= 0 and known.any(func(k: Dictionary) -> bool: return k.school == school):
+		run.take(pick, odd)
+	else:
+		run.skip()
+
+func fight(run: Run) -> void:
+	if run.fight.swing != null:
+		Fight.land(run, tap())
+		return
+	if run.fight.blow != null:
+		Fight.block(run, tap())
+		return
+	Fight.take_moments(run)
+	var m: Variant = plan(run)
+	if m == null:
+		Fight.end_turn(run)
+	elif m.has("skill"):
+		Fight.use(run, m.skill, m.target)
+	else:
+		Fight.use_item(run, m.item, m.target)
+
+## The next choice in a fight, or null to end the turn: { skill, target } or { item, target }.
+func plan(run: Run) -> Variant:
+	var moves: Array = []
+	var up := Fight.standing(run.fight)
+	var book: Array = [Content.strike(), Content.guard_up()]
+	for k: Dictionary in run.skills:
+		book.append(Content.skill(k.id))
+	for s: Dictionary in book:
+		if not Fight.can_use(run, s):
+			continue
+		if s.target == "one":
+			for e: Dictionary in up:
+				moves.append({"skill": s, "target": e.id})
+		else:
+			moves.append({"skill": s, "target": null})
+	var hard: bool = run.fight.foes.any(func(e: Dictionary) -> bool: return e.elite or Fight.villain_of(e).isBoss) or run.hp * 2 < run.max_hp()
+	if hard:
+		for i in run.items.size():
+			if not run.can_use_item(i):
+				continue
+			if Content.item(run.items[i]).needsTarget:
+				for e: Dictionary in up:
+					moves.append({"item": i, "target": e.id})
+			else:
+				moves.append({"item": i, "target": null})
+	var now := worth(run)
+	var best: Variant = null
+	var most := 0.0
+	for m: Dictionary in moves:
+		var r := run.clone()
+		if m.has("skill"):
+			Fight.use(r, m.skill, m.target)
+			while r.stage == "fight" and r.fight.swing != null:
+				Fight.land(r, "good")
+		else:
+			Fight.use_item(r, m.item, m.target)
+		var gain := worth(r) - now
+		if m.has("skill"):
+			gain /= maxi(1, m.skill.cost)
+		else:
+			gain -= 9
+		if gain > 0.5 and gain > most:
+			best = m
+			most = gain
+	if best != null and luck.next() < hands.careless:
+		best = any(moves)
+	return best
+
+## How good a fight looks from here, in rough points of health.
+func worth(run: Run) -> float:
+	if run.stage != "fight":
+		return (1000.0 if run.won else -1000.0) if run.stage == "over" else 500.0 + run.hp
+	var f := run.fight
+	var foes := 0.0
+	var coming := 0.0
+	for e: Dictionary in Fight.standing(f):
+		var next := Fight.next_move(e)
+		var burning := mini(e.hp, int(e.burn * (e.burn + 1) / 2.0))
+		foes += 7 + e.hp - 0.75 * burning + (-6.0 if e.broken else 1.2 * e.poise) - (4 if e.exposed > 1 else 0)
+		if not e.broken and e.burn < e.hp and next.kind == "attack":
+			coming += Fight.incoming(run, e) * next.hits * (1.0 if next.heavy else 0.7)
+	coming *= maxf(0.2, 1 - 0.45 * f.evade)
+	var taken := maxf(0, coming - f.ward)
+	var fear := 2.6 if run.hp - taken < 12 else 1.3
+	return run.hp * 1.5 - foes - taken * fear - f.burn * f.burn / 2.0 + (5 if f.echo else 0) + f.stoke * 4 + f.nextHit / 12.0 + f.effort * 5 + run.oil * 0.08

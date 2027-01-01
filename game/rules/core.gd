@@ -18,6 +18,12 @@ static func imul(a: int, b: int) -> int:
 static func whole(n: float) -> int:
 	return floori(n + 0.5)
 
+## A number in words the way JavaScript prints it: 3, not 3.0, and 2.5 as it is.
+static func num(v: Variant) -> String:
+	if typeof(v) == TYPE_FLOAT and v == floorf(v) and absf(v) < 9.0e15:
+		return str(int(v))
+	return str(v)
+
 static func capped(s: String) -> String:
 	return s.left(1).to_upper() + s.substr(1)
 

@@ -189,6 +189,16 @@ func choose(run: Run) -> void:
 	if not run.needs_room(pick):
 		run.take(pick)
 		return
+	if pick.k == "item":
+		# With a full pocket: use the find if that is worth doing now, or use something carried and pocket the find.
+		if run.can_use_found(pick) and _worth_using_now(run, Content.item(pick.id)):
+			run.use_found(pick)
+			return
+		for i in run.items.size():
+			var carried: Dictionary = Content.item(run.items[i])
+			if carried.worksOnMap and _worth_using_now(run, carried):
+				run.take(pick, i)
+				return
 	if pick.k != "skill":
 		run.skip()
 		return
@@ -227,6 +237,13 @@ func fight(run: Run) -> void:
 		Fight.use(run, m.skill, m.target)
 	else:
 		Fight.use_item(run, m.item, m.target)
+
+## Whether using an item away from a fight would not be a waste.
+static func _worth_using_now(run: Run, item: Dictionary) -> bool:
+	match item.use.k:
+		"heal", "cleanse": return run.max_hp() - run.hp >= item.use.v * 0.6
+		"oil": return run.oil + item.use.v <= run.max_oil()
+	return false
 
 ## Whether a fight is one to spend things on.
 static func is_hard(run: Run) -> bool:

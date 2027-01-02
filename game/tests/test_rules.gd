@@ -407,6 +407,43 @@ func test_a_full_set_makes_room() -> void:
 	r.take(grit, 0)
 	same(r.skills.map(func(s: Dictionary) -> String: return s.id), ["grit", "haul", "brace", "spill", "trim"], "the first made way")
 
+func found(r: Run, item_id: String) -> Dictionary:
+	var o := r.make_offer("item", item_id)
+	r.rewards = [{"kind": {"k": "item"}, "offers": [o]}]
+	r.stage = "reward"
+	return o
+
+func test_a_full_pocket_uses_what_it_can_before_it_lets_go() -> void:
+	var r := Run.new(Profile.new(), 3)
+	r.items = ["tonic", "shot", "flask"].slice(0, r.pocket())
+	same(r.items.size(), r.pocket(), "the pocket is full")
+	r.hp = 10
+	var loaf := found(r, "loaf")
+	ok(r.needs_room(loaf) and r.can_use_found(loaf), "a loaf found with no room can be eaten on the spot")
+	r.take(loaf, 0)
+	same([r.hp, r.items[0], r.tally.itemsUsed, r.stage], [32, "loaf", 1, "map"], "the tonic is drunk, not thrown away, and the loaf takes its place")
+	var stub := found(r, "stub")
+	ok(not r.can_use_found(stub), "a candle stub is no use outside a fight")
+	r.use_found(stub)
+	same(r.stage, "reward", "so it cannot be used where it lies")
+	r.take(stub, 1)
+	same([r.hp, r.items, r.tally.itemsUsed], [32, ["loaf", "stub", "flask"].slice(0, r.pocket()), 1], "the shot is only left behind")
+	var tonic := found(r, "tonic")
+	r.use_found(tonic)
+	same([r.hp, r.items.has("tonic"), r.tally.itemsUsed, r.stage], [mini(r.max_hp(), 54), false, 2, "map"], "a found tonic drunk where it lies, and the pocket is as it was")
+	r.oil = 30
+	var chalk := found(r, "chalk")
+	r.take(chalk, r.items.find("flask"))
+	same([r.oil, r.items.has("flask"), r.items.has("chalk")], [50, false, true], "the flask is poured into the lamp before the chalk is pocketed")
+
+func test_linen_heals_on_the_map_too() -> void:
+	var r := Run.new(Profile.new(), 3)
+	r.items = ["linen"]
+	r.hp = 10
+	ok(r.can_use_item(0), "it can be used on the map")
+	r.use_on_map(0)
+	same([r.hp, r.items], [17, []], "7 health, and it is used up")
+
 # Checks and the Guild
 
 func test_odds_match_the_die() -> void:

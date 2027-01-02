@@ -7,6 +7,10 @@ var squeezing: Variant = null
 var list: Array = []
 
 func _ready() -> void:
+	# One thing found and no room for it: go straight to what to do about that.
+	var r: Dictionary = session.run.rewards[0]
+	if r.kind.k == "item" and r.offers.size() == 1 and session.run.needs_room(r.offers[0]):
+		squeezing = r.offers[0]
 	draw()
 
 func icon(o: Dictionary, tall: float = 3.0) -> Control:
@@ -51,6 +55,12 @@ func swap(i: int) -> void:
 	var o: Dictionary = squeezing
 	main.sfx.play("heal")
 	main.act(func(x: Run) -> void: x.take(o, i))
+
+## Uses the found item where it lies.
+func use_found() -> void:
+	var o: Dictionary = squeezing
+	main.sfx.play("heal")
+	main.act(func(x: Run) -> void: x.use_found(o))
 
 func skip() -> void:
 	main.sfx.play("menu")
@@ -97,21 +107,26 @@ func draw() -> void:
 		var is_skill: bool = squeezing.k == "skill"
 		var held: Array = run.skills if is_skill else run.items
 		var d := describe(squeezing)
-		kids.append(UI.h1("Forget which skill?" if is_skill else "Leave which item?"))
-		kids.append(UI.p("To make room for:", "faint"))
+		kids.append(UI.vitals(run))
+		kids.append(UI.h1("Forget which skill?" if is_skill else "Your pocket is full"))
+		kids.append(UI.p("To make room for:" if is_skill else "You found this. Use it here, or use or leave something you carry and pocket it.", "faint"))
 		kids.append(UI.plate(d[0], d[1], d[2], d[3], null, icon(squeezing)))
+		if run.can_use_found(squeezing):
+			list.append(use_found)
+			kids.append(_row("1", ["Use the %s now" % d[0], d[1], "Pocket stays as it is", "moss"], use_found, "use-found", icon(squeezing, 2)))
 		for i in held.size():
 			list.append(swap.bind(i))
+			var hint := str(list.size())
 			if is_skill:
 				var s: Dictionary = Content.skill(held[i].id)
-				kids.append(_row(str(i + 1), [s.name, Content.skill_text(s, held[i].level), "Level %d" % held[i].level, s.school], list[i], "leave-%d" % i, UI.skill_icon(s, 2)))
+				kids.append(_row(hint, [s.name, Content.skill_text(s, held[i].level), "Level %d" % held[i].level, s.school], list[i], "leave-%d" % i, UI.skill_icon(s, 2)))
 			else:
 				var item: Dictionary = Content.item(held[i])
-				kids.append(_row(str(i + 1), [item.name, item.text, "", null], list[i], "leave-%d" % i, UI.sprite(item.id, 2)))
+				kids.append(_row(hint, [item.name, item.text, "Use it now, pocket the find" if item.worksOnMap else "Leave it behind", null], list[-1], "leave-%d" % i, UI.sprite(item.id, 2)))
 		var back_button := UI.button("Back", back, "0")
 		back_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		kids.append(back_button)
-		page(UI.stack(0.7, kids), [[UI.range_text(list.size()), "Let it go"], ["0", "Back"]], 46.0)
+		page(UI.stack(0.7, kids), [[UI.range_text(list.size()), "Let it go" if is_skill else "Choose"], ["0", "Back"]], 46.0)
 
 func key(k: String, e: InputEventKey) -> bool:
 	if e.echo:

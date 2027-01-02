@@ -500,6 +500,11 @@ func take(o: Dictionary, leaving: Variant = null) -> void:
 			keep(o.id)
 		"item":
 			if full and leaving >= 0 and leaving < items.size():
+				# Nothing is thrown away that could be used on the spot: it is used, then the find takes its place.
+				var old: Dictionary = Content.item(items[leaving])
+				if _use_outside(old):
+					tally.itemsUsed += 1
+					note = "%s used, and %s pocketed." % [old.name, Content.item(o.id).name]
 				items[leaving] = o.id
 			else:
 				items.append(o.id)
@@ -512,6 +517,21 @@ func take(o: Dictionary, leaving: Variant = null) -> void:
 func skip() -> void:
 	if stage == "reward":
 		_next_reward()
+
+## Whether an item on offer can be used where it lies, in place of pocketing it.
+func can_use_found(o: Dictionary) -> bool:
+	return stage == "reward" and not rewards.is_empty() and o.k == "item" and Content.exists("items", o.get("id")) and Content.item(o.id).worksOnMap \
+		and rewards[0].offers.any(func(x: Dictionary) -> bool: return x.k == "item" and x.get("id") == o.id)
+
+## Uses an item on offer at once. The pocket stays as it is.
+func use_found(o: Dictionary) -> void:
+	if not can_use_found(o):
+		return
+	var item: Dictionary = Content.item(o.id)
+	_use_outside(item)
+	tally.itemsUsed += 1
+	note = item.name + " used."
+	_next_reward()
 
 func reroll() -> void:
 	if stage != "reward" or rerolls <= 0 or rewards.is_empty() or not reward_can_reroll(rewards[0]):
@@ -640,9 +660,18 @@ func use_on_map(i: int) -> void:
 	if stage != "map" or not can_use_item(i):
 		return
 	var item: Dictionary = Content.item(items[i])
+	if not _use_outside(item):
+		return
+	note = item.name + " used."
+	spend(i)
+
+## What an item does away from a fight. False if it does nothing there.
+func _use_outside(item: Dictionary) -> bool:
+	if not item.worksOnMap:
+		return false
 	var n: Variant = item.use.get("v")
 	match item.use.k:
-		"heal":
+		"heal", "cleanse":
 			heal(n)
 		"oil":
 			var was := is_dark()
@@ -652,9 +681,8 @@ func use_on_map(i: int) -> void:
 		"reveal":
 			floor.light_all()
 		_:
-			return
-	note = item.name + " used."
-	spend(i)
+			return false
+	return true
 
 # Ending
 

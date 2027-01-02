@@ -181,7 +181,9 @@ func by_rules(seed_value: int, limit: int) -> Run:
 					run.finish_check()
 			"reward":
 				var o: Dictionary = run.rewards[0].offers[0]
-				if run.needs_room(o):
+				if run.can_use_found(o) and run.needs_room(o):
+					run.use_found(o)
+				elif run.needs_room(o):
 					run.take(o, 0)
 				else:
 					run.take(o)
@@ -567,6 +569,34 @@ func test_each_kit_shows_and_uses_its_effort_rule() -> void:
 func same_pair(a: Array, b: Array, what: String) -> void:
 	ok(a == b, "%s: %s, not %s" % [what, a, b])
 
+func test_a_full_pocket_offers_to_use_things() -> void:
+	for choice: String in ["use the find", "use a carried one", "leave a carried one"]:
+		var folder := fresh_folder()
+		seen_help(folder, false)
+		await open(folder)
+		main.fixed_seed = 11
+		await press(KEY_ENTER)
+		await settle()
+		var run: Run = main.session.run.clone()
+		run.items = ["tonic", "shot", "stub", "chalk", "shawl"].slice(0, run.pocket())
+		run.hp = 10
+		run.rewards = [{"kind": {"k": "item"}, "offers": [run.make_offer("item", "loaf")]}]
+		run.stage = "reward"
+		main.session.run = run
+		main.session.store.save(run.to_dict(), "run")
+		main.session.page = "reward"
+		main.show_page()
+		await settle()
+		ok(main.screen is RewardScreen and (main.screen as RewardScreen).squeezing != null, "%s: a find with a full pocket asks what to do at once" % choice)
+		ok(find("use-found") != null and find("leave-0") != null and find("leave-1") != null, "%s: the find and each carried item are listed" % choice)
+		ok(shown("Use it now, pocket the find") and shown("Leave it behind"), "%s: each row says what choosing it does" % choice)
+		await digit({"use the find": 1, "use a carried one": 2, "leave a carried one": 3}[choice])
+		await settle()
+		run = main.session.run
+		var want: Array = {"use the find": [22, "tonic", "shot"], "use a carried one": [32, "loaf", "shot"], "leave a carried one": [10, "tonic", "loaf"]}[choice]
+		same_pair([run.hp, run.items[0], run.items[1]], want, choice)
+		ok(run.stage == "map" and main.screen is MapScreen, "%s: back on the map" % choice)
+
 func test_saves() -> void:
 	# A damaged run is put away and the Guild says so.
 	var folder := fresh_folder()
@@ -669,7 +699,7 @@ func test_window_sizes() -> void:
 
 func _go() -> void:
 	await frames(2)
-	for t: String in ["test_whole_runs", "test_first_visit_and_dialogs", "test_guild_shop", "test_map_mouse_and_held_keys", "test_ring_and_closing_mid_ring", "test_each_kit_shows_and_uses_its_effort_rule", "test_saves", "test_window_sizes"]:
+	for t: String in ["test_whole_runs", "test_first_visit_and_dialogs", "test_guild_shop", "test_map_mouse_and_held_keys", "test_ring_and_closing_mid_ring", "test_each_kit_shows_and_uses_its_effort_rule", "test_a_full_pocket_offers_to_use_things", "test_saves", "test_window_sizes"]:
 		var only := OS.get_cmdline_user_args()
 		if not only.is_empty() and not only.has(t):
 			continue

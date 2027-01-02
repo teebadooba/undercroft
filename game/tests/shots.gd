@@ -130,6 +130,23 @@ func _go() -> void:
 			if main.session.run.needs_room(offers[i]) and (main.screen as RewardScreen).squeezing == null:
 				(main.screen as RewardScreen).pick(offers[i])
 		await shot("reward-squeeze")
+	# A find with a full pocket, on a copy of the run, so that the rest goes on as before.
+	var kept: Run = main.session.run.clone()
+	var full: Run = kept.clone()
+	full.items = ["tonic", "shot", "flask", "stub", "chalk"].slice(0, full.pocket())
+	full.hp = maxi(1, full.hp - 20)
+	full.rewards = [{"kind": {"k": "item"}, "offers": [Run.make_offer("item", "loaf")]}]
+	full.stage = "reward"
+	main.session.run = full
+	main.session.page = "reward"
+	main.show_page()
+	await frames(3)
+	(main.screen as RewardScreen).pick(full.rewards[0].offers[0])
+	await shot("pocket-full")
+	main.session.run = kept
+	main.session.page = kept.stage
+	main.show_page()
+	await frames(3)
 	await play(func(r: Run) -> bool: return r.stage == "fight" and r.fight.foes.size() >= 2 and Fight.is_yours(r.fight) and r.fight.swing == null and r.fight.blow == null and r.fight.turn >= 2)
 	await frames(60)
 	await shot("fight")

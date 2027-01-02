@@ -1086,8 +1086,8 @@
     {
       "id": "loaf",
       "name": "Heel of Barley Loaf",
-      "text": "Heal 14. Better than it looks, which is lucky.",
-      "use": {"k": "heal", "v": 14},
+      "text": "Heal 12. Better than it looks, which is lucky.",
+      "use": {"k": "heal", "v": 12},
       "worksOnMap": true,
       "worksInFight": true,
       "needsTarget": false
@@ -1095,8 +1095,8 @@
     {
       "id": "tonic",
       "name": "Night Tonic",
-      "text": "Heal 26. Tastes like a railing.",
-      "use": {"k": "heal", "v": 26},
+      "text": "Heal 22. Tastes like a railing.",
+      "use": {"k": "heal", "v": 22},
       "worksOnMap": true,
       "worksInFight": true,
       "needsTarget": false
@@ -1104,9 +1104,9 @@
     {
       "id": "linen",
       "name": "Salt and Clean Linen",
-      "text": "Heal 8 and shed every ailment.",
-      "use": {"k": "cleanse", "v": 8},
-      "worksOnMap": false,
+      "text": "Heal 7 and shed every ailment.",
+      "use": {"k": "cleanse", "v": 7},
+      "worksOnMap": true,
       "worksInFight": true,
       "needsTarget": false
     },

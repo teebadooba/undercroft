@@ -16,6 +16,7 @@ The source is in `game/` (Godot 4.8, GDScript). The rules are in `game/rules/`, 
 - `tools/test.sh` runs the rules tests without a window (about two minutes). `tools/test-screens.sh` plays the real screens: whole runs by keys, the mouse, the ring, saves, and small and wide windows.
 - The run tests compare against recorded runs. After changing a rule or a number on purpose, `tools/record.sh` records them again and prints how many runs changed and how far each kind of player gets (`--look` prints without writing).
 - `tools/measure.sh` is the measure of how deep the fights are: each character played by a player that reads the villain and by one that repeats a routine.
+- `tools/why.sh` replays those runs and says what ended the lost ones and what the won ones carried.
 - `tools/tidy-content.py` lays `content.json` out again after it has been edited by hand.
 - `tests/shots.gd` saves a picture of every screen; the command is at the top of the file.
 - `tools/godot.sh` fetches Godot 4.8 the first time it is used. To open the project in the editor, open `game/project.godot`.

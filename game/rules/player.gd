@@ -27,6 +27,8 @@ var hands: Dictionary
 var luck: Luck
 ## A routine player never looks at the villain: every turn it uses its skills in the order they sit in, then Strike.
 var routine := false
+## How often each skill was used, by id, for looking into why runs go as they do.
+var used := {}
 
 func _init(how_good: Dictionary, seed_value: int) -> void:
 	hands = how_good
@@ -52,6 +54,10 @@ static func _first_max(list: Array, f: Callable) -> Variant:
 		if f.call(best) < f.call(list[i]):
 			best = list[i]
 	return best
+
+## Counts a use. Names that begin with "+" are not skills: turns, effort left unspent, bought or saved, and the peal.
+func _note(what: String, n: int) -> void:
+	used[what] = used.get(what, 0) + n
 
 ## Plays one step of whatever is on screen.
 func act(run: Run) -> void:
@@ -208,10 +214,16 @@ func fight(run: Run) -> void:
 	Fight.take_moments(run)
 	var m: Variant = plan(run)
 	if m == null and _would_buy_effort(run):
+		_note("+bought", 1)
 		Fight.buy_effort(run)
 	elif m == null:
+		_note("+turns", 1)
+		_note("+unspent", run.fight.effort)
+		_note("+peal", run.fight.peal)
 		Fight.end_turn(run)
 	elif m.has("skill"):
+		_note(m.skill.id, 1)
+		_note("+saved", m.skill.cost - Fight.cost(run, m.skill))
 		Fight.use(run, m.skill, m.target)
 	else:
 		Fight.use_item(run, m.item, m.target)

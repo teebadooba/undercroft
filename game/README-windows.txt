@@ -6,6 +6,10 @@ The first time, Windows may show "Windows protected your PC", because the
 program is not signed by a known publisher. Choose "More info", then
 "Run anyway".
 
+New in 0.2: the ring is now a small edge (a perfect tap is 6% better than
+an on-time one), ward stops whatever else a blow would do, and each kit has
+its own effort rule, shown beside Effort in a fight and on the kit's card.
+
 Keys are shown along the bottom of every screen. H shows how to play.
 F11 switches between a window and the whole screen.
 

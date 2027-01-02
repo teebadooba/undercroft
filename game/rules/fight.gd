@@ -6,7 +6,13 @@ class_name Fight
 ## A moment is { beat, look }: something that happened, and how things stood just after, for the screen to play back.
 
 ## What a tap on the ring is worth. A hit is multiplied, and so is the damage of a blow that is blocked.
-const TIMING := {"hit": {"miss": 1.0, "good": 1.25, "perfect": 1.5}, "block": {"miss": 1.0, "good": 0.65, "perfect": 0.35}}
+## What a tap does to a number. An on-time tap ("good") is the number itself, and so is every tap with the rings off.
+## "sharp" is for the few skills that are built around the ring.
+const TIMING := {
+	"hit": {"miss": 0.94, "good": 1.0, "perfect": 1.06},
+	"block": {"miss": 1.06, "good": 1.0, "perfect": 0.94},
+	"sharp": {"miss": 0.8, "good": 1.0, "perfect": 1.8},
+}
 
 static func fresh() -> Dictionary:
 	return {
@@ -15,7 +21,13 @@ static func fresh() -> Dictionary:
 		"swing": null,   # { skill, level, target, left, of }: a skill part way through its hits.
 		"blow": null,    # { foe, left, of }: a blow waiting for a block.
 		"queue": [], "exposedAtStart": 0, "effortNext": 0, "played": 0, "bellUsed": false, "struck": false, "foesTurn": false, "hurtHere": false, "nextID": 0, "moments": [],
+		# For each character's own effort rule: skills used this turn, effort bought with oil this turn,
+		# how far the peal has built, and whether a blow got through since your last turn.
+		"usedNow": 0, "bought": 0, "peal": 0, "gotThrough": false,
 	}
+
+## What a fight saved before a rule was added does not have yet.
+const _LATER := {"usedNow": 0, "bought": 0, "peal": 0, "gotThrough": false}
 
 const _FOE := {"id": TYPE_INT, "kind": TYPE_STRING, "elite": TYPE_BOOL, "maxHp": TYPE_INT, "maxPoise": TYPE_INT, "power": TYPE_FLOAT, "hp": TYPE_INT, "poise": TYPE_INT,
 	"ward": TYPE_INT, "burn": TYPE_INT, "weak": TYPE_INT, "exposed": TYPE_INT, "might": TYPE_INT, "broken": TYPE_BOOL, "angry": TYPE_BOOL, "step": TYPE_INT, "breaks": TYPE_INT}
@@ -25,12 +37,19 @@ const _SHAPE := {
 	"swing": {"?": {"skill": TYPE_STRING, "level": TYPE_INT, "target": {"?": TYPE_INT}, "left": TYPE_INT, "of": TYPE_INT}},
 	"blow": {"?": {"foe": TYPE_INT, "left": TYPE_INT, "of": TYPE_INT}},
 	"queue": [TYPE_INT], "exposedAtStart": TYPE_INT, "effortNext": TYPE_INT, "played": TYPE_INT, "bellUsed": TYPE_BOOL, "struck": TYPE_BOOL, "foesTurn": TYPE_BOOL, "hurtHere": TYPE_BOOL, "nextID": TYPE_INT,
+	"usedNow": TYPE_INT, "bought": TYPE_INT, "peal": TYPE_INT, "gotThrough": TYPE_BOOL,
 	"moments": [{"beat": {"k": TYPE_STRING}, "look": {"hp": TYPE_INT, "ward": TYPE_INT, "effort": TYPE_INT, "foes": [_FOE]}}],
 }
 
 ## Whether a dictionary from a file can be used as a fight.
 static func fits(f: Variant) -> bool:
+	if typeof(f) == TYPE_DICTIONARY:
+		for k: String in _LATER:
+			if not f.has(k):
+				f[k] = _LATER[k]
 	if not Core.fits(f, _SHAPE):
+		return false
+	if f.usedNow < 0 or f.bought < 0 or f.peal < 0 or f.peal > 9:
 		return false
 	var ids := {}
 	for e: Dictionary in f.foes:
@@ -135,8 +154,19 @@ static func start_turn(run: Run) -> void:
 	f.foesTurn = false
 	if f.turn > 1:
 		f.ward = int(f.ward / 2.0) if run.has_quirk("keepWard") else 0
-	f.effort = maxi(0, 3 + run.stat("maxEffort") + f.effortNext) + (f.effort if f.turn == 1 else 0)
+	var rule := effort_rule(run)
+	# The peal builds while nothing gets through, and falls silent when something does.
+	if rule.k == "peal" and f.turn > 1:
+		f.peal = 0 if f.gotThrough else mini(rule.most, f.peal + 1)
+	var fresh_effort := maxi(0, 3 + run.stat("maxEffort") + f.effortNext + (f.peal if rule.k == "peal" else 0))
+	if rule.k == "keep":
+		f.effort = mini(maxi(rule.most, fresh_effort), fresh_effort + f.effort)
+	else:
+		f.effort = fresh_effort + (f.effort if f.turn == 1 else 0)
 	f.effortNext = 0
+	f.usedNow = 0
+	f.bought = 0
+	f.gotThrough = false
 	f.bellUsed = false
 	for skill_id: String in f.waits.keys():
 		if f.waits[skill_id] > 1:
@@ -173,7 +203,7 @@ static func plain_damage(run: Run, skill: Dictionary, level: int, target: Varian
 	if target != null:
 		match tk:
 			"burnHits": base = target.burn * trick.v[i]
-			"eatBurn": base = target.burn * 3
+			"eatBurn": base = target.burn * 4
 			"tripleIfBroken": broken_by = maxf(3, broken_by)
 			"halfAgainIfBroken": broken_by *= 1.5
 			"doubleIfFresh":
@@ -213,9 +243,39 @@ static func incoming(run: Run, e: Dictionary) -> int:
 static func oil_cost(run: Run, s: Dictionary) -> int:
 	return 0 if run.has_quirk("freeOil") else s.oil
 
+## How this run's character earns and spends effort: { k, name, text } and the rule's own numbers.
+## "keep" holds unspent effort, "oil" buys effort with oil, "peal" builds while no blow gets through, "third" makes every third skill free.
+static func effort_rule(run: Run) -> Dictionary:
+	return Content.kit(run.kit).effort
+
+## What a skill would cost in effort if it were used now.
+static func cost(run: Run, s: Dictionary) -> int:
+	if effort_rule(run).k == "third" and run.fight.usedNow % 3 == 2:
+		return 0
+	return s.cost
+
 static func can_use(run: Run, s: Dictionary) -> bool:
 	var f := run.fight
-	return run.stage == "fight" and is_yours(f) and f.effort >= s.cost and not f.waits.has(s.id) and run.oil >= oil_cost(run, s)
+	return run.stage == "fight" and is_yours(f) and f.effort >= cost(run, s) and not f.waits.has(s.id) and run.oil >= oil_cost(run, s)
+
+## What the next point of effort costs in oil, or 0 if this character cannot buy any more this turn.
+static func effort_price(run: Run) -> int:
+	var rule := effort_rule(run)
+	if rule.k != "oil" or run.stage != "fight" or run.fight.bought >= rule.prices.size():
+		return 0
+	return rule.prices[run.fight.bought]
+
+static func can_buy_effort(run: Run) -> bool:
+	var price := effort_price(run)
+	return price > 0 and is_yours(run.fight) and run.oil >= price
+
+## Burns oil for one more effort this turn.
+static func buy_effort(run: Run) -> void:
+	if not can_buy_effort(run):
+		return
+	run.add_oil(-effort_price(run))
+	run.fight.bought += 1
+	gain_effort(run, 1)
 
 ## How things stand, for a moment.
 static func look(run: Run) -> Dictionary:
@@ -247,7 +307,8 @@ static func use(run: Run, skill: Dictionary, on: Variant = null) -> void:
 		return
 	var f := run.fight
 	var target: Variant = aimed(run, on) if skill.target == "one" else null
-	f.effort -= skill.cost
+	f.effort -= cost(run, skill)
+	f.usedNow += 1
 	run.add_oil(-oil_cost(run, skill))
 	if skill.wait > 0:
 		f.waits[skill.id] = skill.wait
@@ -300,9 +361,7 @@ static func hit_foe(run: Run, skill: Dictionary, level: int, foe_id: int, timing
 	var e: Dictionary = foe(run.fight, foe_id)
 	var lv := level - 1
 	var tk: String = skill.trick.k if skill.trick != null else ""
-	var times: float = TIMING.hit[timing]
-	if timing == "perfect" and tk == "sharpTiming":
-		times = 2.25
+	var times: float = TIMING.sharp[timing] if tk == "sharpTiming" else TIMING.hit[timing]
 	var amount := Core.whole(plain_damage(run, skill, level, e) * times)
 	if tk == "eatBurn":
 		e.burn = 0
@@ -494,19 +553,21 @@ static func block(run: Run, timing: String) -> void:
 	var held := mini(f.ward, n)
 	f.ward -= held
 	if n > held:
+		f.gotThrough = true
 		wound(run, n - held, {"k": "hurt", "n": n - held, "timing": timing})
 	else:
 		tell(run, {"k": "blocked", "timing": timing})
 	if run.stage == "over":
 		return
-	if timing != "perfect":
+	# Whatever else the blow does reaches you only if some of it got through your ward.
+	if n > held:
 		f.weak = maxi(f.weak, move.weak)
 		f.exposed = maxi(f.exposed, move.exposed)
 		f.burn += move.burn
 		if move.oil > 0:
 			run.add_oil(-move.oil)
 			tell(run, {"k": "oil", "n": -move.oil})
-	else:
+	if timing == "perfect":
 		run.tally.perfectBlocks += 1
 		fire(run, "perfectBlock", from)
 	if run.stage != "fight":

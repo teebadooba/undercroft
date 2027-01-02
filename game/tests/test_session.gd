@@ -63,16 +63,24 @@ func test_export_and_import_carry_the_guild_and_the_run() -> void:
 
 # Saves made by the browser version.
 
+## A save from the first version, with the parts a fight has gained since then at rest.
+func _as_today(save: Dictionary) -> Dictionary:
+	if save.get("run") != null:
+		for k: String in Fight._LATER:
+			if not save.run.fight.has(k):
+				save.run.fight[k] = Fight._LATER[k]
+	return save
+
 func test_browser_saves_load_and_play_on_the_same() -> void:
 	for g: Dictionary in golden("saves"):
 		var label: String = g.name
 		var files := fresh_store()
 		var s := Session.new(files)
 		ok(s.import_text(g.text), label + ": imports")
-		same(Core.from_json(s.export_text()), Core.from_json(g.text), label + ": exports the same again")
+		same(Core.from_json(s.export_text()), _as_today(Core.from_json(g.text)), label + ": exports the same again")
 		same([s.page, s.is_underway(), s.run.stage if s.run != null else null], ["guild", g.stage != null, g.stage], label + ": opens at the Guild with the run waiting")
 		var again := Session.new(Store.new(files.folder))
-		same(Core.from_json(again.export_text()), Core.from_json(g.text), label + ": the same after a restart")
+		same(Core.from_json(again.export_text()), _as_today(Core.from_json(g.text)), label + ": the same after a restart")
 		if s.run == null:
 			continue
 		s.turn_page()

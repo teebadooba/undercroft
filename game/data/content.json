@@ -1,1 +1,3950 @@
-{"schools":[{"id":"hook","name":"Hook","line":"Break their footing, then hit hard."},{"id":"flame","name":"Flame","line":"Set it burning and let the fire work. Costs oil."},{"id":"bell","name":"Bell","line":"Take away their turns and keep your own health."},{"id":"shadow","name":"Shadow","line":"Many small cuts. Pays off good timing."}],"abilities":["might","hands","wits","nerve"],"strike":{"oil":0,"target":"one","hits":1,"damage":[6,6,6],"poise":[1,1,1],"burn":[0,0,0],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":null,"starter":false,"school":null,"id":"strike","name":"Strike","cost":1,"wait":0,"isAttack":true},"guardUp":{"oil":0,"target":"me","hits":1,"damage":[0,0,0],"poise":[0,0,0],"burn":[0,0,0],"ward":[6,6,6],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":null,"starter":false,"school":null,"id":"guard","name":"Guard","cost":1,"wait":0,"isAttack":false},"skills":[{"oil":0,"target":"one","hits":1,"damage":[8,12,16],"poise":[2,2,3],"burn":[0,0,0],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":null,"starter":true,"school":"hook","id":"shoulder","name":"Shoulder Through","icon":"skill-shoulder","cost":1,"wait":1,"isAttack":true},{"oil":0,"target":"one","hits":1,"damage":[5,8,11],"poise":[0,0,0],"burn":[0,0,0],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[2,2,3],"trick":null,"starter":true,"school":"hook","id":"haul","name":"Hook and Haul","icon":"skill-haul","cost":1,"wait":2,"isAttack":true},{"oil":0,"target":"me","hits":1,"damage":[0,0,0],"poise":[0,0,0],"burn":[0,0,0],"ward":[11,16,22],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":null,"starter":true,"school":"hook","id":"brace","name":"Shut the Gate","icon":"skill-brace","cost":1,"wait":2,"isAttack":false},{"oil":0,"target":"all","hits":1,"damage":[9,13,18],"poise":[1,1,2],"burn":[0,0,0],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":null,"starter":false,"school":"hook","id":"sweep","name":"Clear the Walk","icon":"item-boathook","cost":2,"wait":2,"isAttack":true},{"oil":0,"target":"one","hits":1,"damage":[20,29,39],"poise":[3,3,4],"burn":[0,0,0],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":null,"starter":false,"school":"hook","id":"post","name":"Lamp Post","icon":"boon-fullswing","cost":2,"wait":2,"isAttack":true},{"oil":0,"target":"one","hits":1,"damage":[8,12,16],"poise":[0,0,0],"burn":[0,0,0],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":{"k":"tripleIfBroken"},"starter":false,"school":"hook","id":"pry","name":"Pry","icon":"item-wedge","cost":1,"wait":2,"isAttack":true},{"oil":0,"target":"one","hits":1,"damage":[3,5,7],"poise":[4,5,7],"burn":[0,0,0],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":null,"starter":false,"school":"hook","id":"topple","name":"Topple","icon":"boon-followthrough","cost":1,"wait":3,"isAttack":true},{"oil":0,"target":"one","hits":1,"damage":[42,62,84],"poise":[0,0,0],"burn":[0,0,0],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":{"k":"halfAgainIfBroken"},"starter":false,"school":"hook","id":"lastword","name":"The Last Word","icon":"boon-temper","cost":3,"wait":4,"isAttack":true},{"oil":1,"target":"one","hits":1,"damage":[4,6,8],"poise":[0,0,0],"burn":[7,10,13],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":null,"starter":true,"school":"flame","id":"spill","name":"Spill and Spark","icon":"skill-spill","cost":1,"wait":1,"isAttack":true},{"oil":1,"target":"all","hits":1,"damage":[6,9,12],"poise":[0,0,0],"burn":[5,7,10],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":null,"starter":true,"school":"flame","id":"longwick","name":"The Long Wick","icon":"skill-longwick","cost":2,"wait":2,"isAttack":true},{"oil":0,"target":"me","hits":1,"damage":[0,0,0],"poise":[0,0,0],"burn":[0,0,0],"ward":[7,11,16],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":{"k":"oil","v":[4,6,8]},"starter":true,"school":"flame","id":"trim","name":"Trim the Flame","icon":"skill-trim","cost":0,"wait":3,"isAttack":false},{"oil":1,"target":"all","hits":1,"damage":[0,0,0],"poise":[0,0,0],"burn":[7,10,14],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":null,"starter":false,"school":"flame","id":"scatter","name":"Scatter Embers","icon":"item-firejar","cost":1,"wait":2,"isAttack":false},{"oil":0,"target":"one","hits":1,"damage":[0,0,0],"poise":[0,0,0],"burn":[2,4,7],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":{"k":"doubleBurn"},"starter":false,"school":"flame","id":"bellows","name":"Bellows","icon":"boon-dryair","cost":1,"wait":3,"isAttack":false},{"oil":0,"target":"one","hits":1,"damage":[0,0,0],"poise":[0,0,0],"burn":[0,0,0],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":{"k":"burnHits","v":[2,2.5,3]},"starter":false,"school":"flame","id":"flare","name":"Flare","icon":"item-flare","cost":1,"wait":2,"isAttack":true},{"oil":0,"target":"one","hits":1,"damage":[0,0,0],"poise":[0,0,0],"burn":[0,0,0],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":{"k":"eatBurn","v":3},"starter":false,"school":"flame","id":"snuff","name":"Snuff Out","icon":"boon-pilot","cost":1,"wait":2,"isAttack":true},{"oil":0,"target":"me","hits":1,"damage":[0,0,0],"poise":[0,0,0],"burn":[0,0,0],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":{"k":"stoke","v":[3,5,8]},"starter":false,"school":"flame","id":"stoke","name":"Stoke","icon":"boon-hearth","cost":1,"wait":9,"isAttack":false},{"oil":0,"target":"one","hits":1,"damage":[4,6,8],"poise":[3,4,5],"burn":[0,0,0],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":null,"starter":true,"school":"bell","id":"lowbell","name":"Low Bell","icon":"skill-lowbell","cost":1,"wait":2,"isAttack":true},{"oil":0,"target":"me","hits":1,"damage":[0,0,0],"poise":[0,0,0],"burn":[0,0,0],"ward":[8,12,16],"heal":[2,3,5],"weak":[0,0,0],"exposed":[0,0,0],"trick":null,"starter":true,"school":"bell","id":"hymn","name":"Hymn for Walking Home","icon":"skill-hymn","cost":1,"wait":3,"isAttack":false},{"oil":0,"target":"all","hits":1,"damage":[7,10,14],"poise":[0,0,0],"burn":[0,0,0],"ward":[0,0,0],"heal":[0,0,0],"weak":[1,2,2],"exposed":[0,0,0],"trick":null,"starter":true,"school":"bell","id":"carry","name":"Carry the Note","icon":"skill-carry","cost":2,"wait":2,"isAttack":true},{"oil":0,"target":"me","hits":1,"damage":[0,0,0],"poise":[0,0,0],"burn":[0,0,0],"ward":[0,5,10],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":{"k":"echo"},"starter":false,"school":"bell","id":"echo","name":"Room for an Echo","icon":"boon-echo","cost":1,"wait":4,"isAttack":false},{"oil":0,"target":"all","hits":1,"damage":[2,4,6],"poise":[2,3,4],"burn":[0,0,0],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":null,"starter":false,"school":"bell","id":"cracked","name":"Cracked Bell","icon":"item-crackbell","cost":1,"wait":3,"isAttack":true},{"oil":0,"target":"me","hits":1,"damage":[0,0,0],"poise":[0,0,0],"burn":[0,0,0],"ward":[6,10,14],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":{"k":"effortNextTurn","v":1},"starter":false,"school":"bell","id":"descant","name":"Descant","icon":"boon-descant","cost":1,"wait":3,"isAttack":false},{"oil":0,"target":"one","hits":3,"damage":[6,9,12],"poise":[1,1,2],"burn":[0,0,0],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":null,"starter":false,"school":"bell","id":"strokes","name":"Nine Strokes","icon":"boon-countin","cost":2,"wait":3,"isAttack":true},{"oil":0,"target":"all","hits":1,"damage":[0,0,0],"poise":[0,0,0],"burn":[0,0,0],"ward":[12,17,23],"heal":[0,0,0],"weak":[2,2,3],"exposed":[0,0,0],"trick":null,"starter":false,"school":"bell","id":"requiem","name":"Slow Procession","icon":"boon-procession","cost":2,"wait":4,"isAttack":false},{"oil":0,"target":"one","hits":1,"damage":[6,9,12],"poise":[0,0,0],"burn":[0,0,0],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":{"k":"sharpTiming"},"starter":true,"school":"shadow","id":"thincut","name":"Thin Cut","icon":"skill-thincut","cost":1,"wait":1,"isAttack":true},{"oil":0,"target":"me","hits":1,"damage":[0,0,0],"poise":[0,0,0],"burn":[0,0,0],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":{"k":"evade","v":[1,2,2]},"starter":true,"school":"shadow","id":"sidestep","name":"Not Here","icon":"skill-sidestep","cost":1,"wait":3,"isAttack":false},{"oil":0,"target":"one","hits":1,"damage":[2,4,7],"poise":[0,0,0],"burn":[0,0,0],"ward":[0,0,0],"heal":[0,0,0],"weak":[1,2,2],"exposed":[0,0,0],"trick":null,"starter":true,"school":"shadow","id":"grit","name":"Pocket Grit","icon":"skill-grit","cost":0,"wait":3,"isAttack":true},{"oil":0,"target":"one","hits":3,"damage":[3,4,5],"poise":[0,0,0],"burn":[0,0,0],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":null,"starter":false,"school":"shadow","id":"flurry","name":"Flurry","icon":"boon-practice","cost":1,"wait":1,"isAttack":true},{"oil":0,"target":"one","hits":1,"damage":[7,11,15],"poise":[0,0,0],"burn":[0,0,0],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[1,1,2],"trick":null,"starter":false,"school":"shadow","id":"softspot","name":"Soft Spot","icon":"boon-surgeon","cost":1,"wait":2,"isAttack":true},{"oil":0,"target":"me","hits":1,"damage":[0,0,0],"poise":[0,0,0],"burn":[0,0,0],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":{"k":"effort","v":[1,1,2]},"starter":false,"school":"shadow","id":"quick","name":"Quick Hands","icon":"boon-lightpack","cost":0,"wait":3,"isAttack":false},{"oil":0,"target":"one","hits":1,"damage":[9,13,18],"poise":[0,0,0],"burn":[0,0,0],"ward":[0,0,0],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":{"k":"doubleIfFresh"},"starter":false,"school":"shadow","id":"opening","name":"Opening Night","icon":"boon-introduction","cost":1,"wait":2,"isAttack":true},{"oil":0,"target":"me","hits":1,"damage":[0,0,0],"poise":[0,0,0],"burn":[0,0,0],"ward":[4,7,10],"heal":[0,0,0],"weak":[0,0,0],"exposed":[0,0,0],"trick":{"k":"nextHit","v":[75,100,150]},"starter":false,"school":"shadow","id":"vanish","name":"Vanish","icon":"item-shawl","cost":1,"wait":4,"isAttack":false}],"relics":[{"stats":{"maxHp":12},"rules":[],"quirk":null,"starter":true,"id":"soup","name":"A Proper Breakfast","text":"12 more health. Someone made you sit down and finish it.","rarity":1},{"stats":{"maxOil":20},"rules":[],"quirk":null,"starter":true,"id":"reservoir","name":"Deep Reservoir","text":"Your lamp holds 20 more oil. It gurgles when you run.","rarity":1},{"stats":{"strike":3},"rules":[],"quirk":null,"starter":true,"id":"practice","name":"Dull Practice","text":"Strike deals 3 more. You did it until it was boring.","rarity":1},{"stats":{"guardWard":3},"rules":[],"quirk":null,"starter":true,"id":"visor","name":"Smoked Visor","text":"Guard gives 3 more ward. Everything looks like dusk.","rarity":1},{"stats":{"damage":12},"rules":[],"quirk":null,"starter":true,"id":"whetstone","name":"Borrowed Whetstone","text":"You deal 12% more. You do mean to return it.","rarity":1},{"stats":{"window":33},"rules":[],"quirk":null,"starter":true,"id":"steady","name":"Steady Hands","text":"A third more time to land a tap. You slept, for once.","rarity":1},{"stats":{"pocket":2},"rules":[],"quirk":null,"starter":false,"id":"lightpack","name":"Lighter Pack","text":"Room for 2 more items. You left the blanket.","rarity":1},{"stats":{},"rules":[["kill",{"k":"oil","v":3}]],"quirk":null,"starter":true,"id":"moth","name":"Moth's Share","text":"Each foe you put down gives 3 oil.","rarity":1},{"stats":{},"rules":[["fightWon",{"k":"heal","v":4}]],"quirk":null,"starter":true,"id":"hearth","name":"Hearth Habit","text":"Heal 4 after every fight.","rarity":1},{"stats":{},"rules":[["perfectBlock",{"k":"hurtIt","v":6}]],"quirk":null,"starter":true,"id":"nettle","name":"Nettle Lining","text":"A perfect block deals 6 back. It itches, too.","rarity":1},{"stats":{},"rules":[["fightStart",{"k":"ward","v":10}]],"quirk":null,"starter":true,"id":"leadcoat","name":"Lead Coat","text":"Start each fight with 10 ward. You have stopped liking stairs.","rarity":1},{"stats":{},"rules":[["turnStart",{"k":"ward","v":3}]],"quirk":null,"starter":false,"id":"procession","name":"Slow Procession","text":"Gain 3 ward at the start of each turn.","rarity":1},{"stats":{},"rules":[["fightStart",{"k":"effort","v":1}]],"quirk":null,"starter":true,"id":"heron","name":"Heron Boots","text":"1 more effort on the first turn of a fight. Good footing.","rarity":2},{"stats":{},"rules":[["fourthSkill",{"k":"effort","v":1}]],"quirk":null,"starter":true,"id":"restless","name":"Restless Feet","text":"Every fourth skill in a fight gives back 1 effort.","rarity":2},{"stats":{"damage":25,"guardWard":-3},"rules":[],"quirk":null,"starter":false,"id":"temper","name":"Short Temper","text":"You deal 25% more, and Guard gives 3 less ward. You will apologise later.","rarity":2},{"stats":{"damage":40,"maxHp":-15},"rules":[],"quirk":null,"starter":false,"id":"allin","name":"Nothing Held Back","text":"You deal 40% more, with 15 less health. It is a way to live, briefly.","rarity":2},{"stats":{"poise":1},"rules":[],"quirk":null,"starter":true,"id":"followthrough","name":"Follow Through","text":"Every hit does 1 more to footing.","rarity":2},{"stats":{},"rules":[["footingBroken",{"k":"ward","v":9}]],"quirk":null,"starter":false,"id":"gatepost","name":"Gatepost","text":"Breaking a foe's footing gives 9 ward. You are mostly a door now.","rarity":2},{"stats":{"heavy":35},"rules":[],"quirk":null,"starter":false,"id":"fullswing","name":"Full Swing","text":"Skills that cost 2 or more deal 35% more.","rarity":2},{"stats":{},"rules":[["guarded",{"k":"hurtAll","v":4}]],"quirk":null,"starter":false,"id":"spikedplate","name":"Unfriendly Buckles","text":"Guard also deals 4 to every foe.","rarity":2},{"stats":{"exposed":25},"rules":[],"quirk":null,"starter":false,"id":"surgeon","name":"Pickpocket's Eye","text":"Exposed foes take a further 25%.","rarity":2},{"stats":{"school-shadow":35},"rules":[],"quirk":null,"starter":false,"id":"shedcoat","name":"Coat Off","text":"Shadow skills deal 35% more.","rarity":2},{"stats":{},"rules":[["turnStart",{"k":"burnOne","v":2}]],"quirk":null,"starter":true,"id":"pilot","name":"Pilot Light","text":"Each turn, one foe catches 2 burn.","rarity":2},{"stats":{},"rules":[["perfectHit",{"k":"ward","v":2}]],"quirk":null,"starter":false,"id":"descant","name":"Humming Along","text":"A perfect hit gives 2 ward.","rarity":2},{"stats":{"broken":50},"rules":[],"quirk":null,"starter":false,"id":"countin","name":"Count Them In","text":"A foe with broken footing takes double, not half again.","rarity":3},{"stats":{"maxEffort":1,"maxHp":-8},"rules":[],"quirk":null,"starter":false,"id":"hurry","name":"Bright Hurry","text":"1 more effort every turn, with 8 less health.","rarity":3},{"stats":{},"rules":[],"quirk":"revive","starter":true,"id":"notyet","name":"Not Yet","text":"Once a run, a blow that would end you leaves you on a third of your health.","rarity":3},{"stats":{},"rules":[],"quirk":"thrift","starter":false,"id":"thrift","name":"String and Thrift","text":"One time in three, an item is not used up.","rarity":1},{"stats":{},"rules":[],"quirk":"farHearing","starter":true,"id":"longear","name":"Long Ear","text":"You hear each floor before you see it: villains, lamp and stairs are on the map.","rarity":1},{"stats":{},"rules":[],"quirk":"keepWard","starter":false,"id":"shutter","name":"Half-Closed Shutter","text":"Half your ward carries over to the next turn.","rarity":3},{"stats":{},"rules":[],"quirk":"firstBlow","starter":true,"id":"introduction","name":"First Impressions","text":"Your first attack in each fight deals double.","rarity":2},{"stats":{"choices":1},"rules":[],"quirk":null,"starter":false,"id":"finder","name":"Finders, Keepers","text":"One more thing to choose from, every time you choose.","rarity":2},{"stats":{},"rules":[],"quirk":"burnSpreads","starter":false,"id":"dryair","name":"Dry Air","text":"When a burning foe goes down, its burn jumps to the others.","rarity":2},{"stats":{"burn":1},"rules":[],"quirk":"freeOil","starter":false,"id":"bigtank","name":"Second Tank","text":"Skills cost no oil, and your burn is 1 higher.","rarity":2},{"stats":{},"rules":[],"quirk":"twoLessons","starter":false,"id":"workbench","name":"Bench Rules","text":"At a lamp, you may practise two skills instead of one.","rarity":3},{"stats":{},"rules":[],"quirk":"bellRefund","starter":false,"id":"echo","name":"Second Bell","text":"The first bell skill you use each turn gives back 1 effort.","rarity":3}],"items":[{"id":"loaf","name":"Heel of Barley Loaf","text":"Heal 14. Better than it looks, which is lucky.","use":{"k":"heal","v":14},"worksOnMap":true,"worksInFight":true,"needsTarget":false},{"id":"tonic","name":"Night Tonic","text":"Heal 26. Tastes like a railing.","use":{"k":"heal","v":26},"worksOnMap":true,"worksInFight":true,"needsTarget":false},{"id":"linen","name":"Salt and Clean Linen","text":"Heal 8 and shed every ailment.","use":{"k":"cleanse","v":8},"worksOnMap":false,"worksInFight":true,"needsTarget":false},{"id":"flask","name":"Flask of Lamp Oil","text":"Gain 20 oil. The label says do not drink, twice.","use":{"k":"oil","v":20},"worksOnMap":true,"worksInFight":true,"needsTarget":false},{"id":"firejar","name":"Fire Jar","text":"6 burn on every foe.","use":{"k":"burnAll","v":6},"worksOnMap":false,"worksInFight":true,"needsTarget":false},{"id":"shot","name":"Foundry Shot","text":"Deal 24 to one foe. Heavy, plain, final.","use":{"k":"hurt","v":24},"worksOnMap":false,"worksInFight":true,"needsTarget":true},{"id":"sandbag","name":"Sock of Wet Sand","text":"Every foe is weak for 2 turns.","use":{"k":"weakAll","v":2},"worksOnMap":false,"worksInFight":true,"needsTarget":false},{"id":"crackbell","name":"Cracked Handbell","text":"4 to every foe's footing. It only rings the once.","use":{"k":"poiseAll","v":4},"worksOnMap":false,"worksInFight":true,"needsTarget":false},{"id":"chalk","name":"Tally Chalk","text":"One foe is exposed for 3 turns.","use":{"k":"expose","v":3},"worksOnMap":false,"worksInFight":true,"needsTarget":true},{"id":"stub","name":"Saint's Candle Stub","text":"Gain 16 ward.","use":{"k":"ward","v":16},"worksOnMap":false,"worksInFight":true,"needsTarget":false},{"id":"shawl","name":"Grey Shawl","text":"The next 2 hits miss you.","use":{"k":"evade","v":2},"worksOnMap":false,"worksInFight":true,"needsTarget":false},{"id":"map","name":"Surveyor's Sketch","text":"Shows the whole floor. The handwriting is worried.","use":{"k":"reveal"},"worksOnMap":true,"worksInFight":false,"needsTarget":false}],"villains":[{"angry":[],"id":"nipper","name":"Sump Nipper","region":1,"size":1,"hp":31,"poise":2,"moves":[{"kind":"attack","damage":12,"hits":1,"tempo":"quick","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Nip","text":"Means to nip your ankle."},{"kind":"attack","damage":12,"hits":1,"tempo":"quick","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Nip","text":"Means to nip your ankle."},{"kind":"brace","damage":0,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":8,"heal":0,"might":0,"calls":null,"name":"Scurry","text":"Looks for somewhere to be small."}],"isBoss":false},{"angry":[],"id":"spitter","name":"Gutter Spitter","region":1,"size":1,"hp":42,"poise":3,"moves":[{"kind":"attack","damage":14,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Spit","text":"Fills its cheeks."},{"kind":"attack","damage":10,"hits":1,"tempo":"slow","heavy":false,"weak":1,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Long Dribble","text":"Gathers something thicker."}],"isBoss":false},{"angry":[],"id":"reader","name":"Drip Reader","region":1,"size":1,"hp":45,"poise":3,"moves":[{"kind":"rouse","damage":0,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":2,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Foretell","text":"Reads your name in the drips."},{"kind":"attack","damage":15,"hits":1,"tempo":"quick","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Cold Drop","text":"Lets one cold drop fall your way."}],"isBoss":false},{"angry":[],"id":"hound","name":"Lockside Hound","region":1,"size":2,"hp":67,"poise":4,"moves":[{"kind":"attack","damage":15,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Worry","text":"Lowers its head to bite."},{"kind":"attack","damage":15,"hits":1,"tempo":"quick","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Worry","text":"Lowers its head to bite."},{"kind":"attack","damage":25,"hits":1,"tempo":"slow","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Bowl Over","text":"Crouches to charge."}],"isBoss":false},{"angry":[],"id":"thief","name":"Wick Thief","region":1,"size":2,"hp":59,"poise":3,"moves":[{"kind":"attack","damage":14,"hits":1,"tempo":"quick","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":4,"ward":0,"heal":0,"might":0,"calls":null,"name":"Siphon","text":"Reaches for your lamp."},{"kind":"attack","damage":10,"hits":2,"tempo":"quick","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Snatch","text":"Reaches with the other hand."},{"kind":"brace","damage":0,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":17,"heal":0,"might":0,"calls":null,"name":"Duck Away","text":"Hugs its bottle."}],"isBoss":false},{"angry":[],"id":"eel","name":"Rope Eel","region":1,"size":2,"hp":73,"poise":4,"moves":[{"kind":"ready","damage":0,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Coil","text":"Coils up. The next one will hurt."},{"kind":"attack","damage":32,"hits":1,"tempo":"slow","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Clamp","text":"Opens its mouth, and keeps opening it."}],"isBoss":false},{"angry":[],"id":"bailiff","name":"Moss Bailiff","region":1,"size":3,"hp":101,"poise":5,"moves":[{"kind":"attack","damage":17,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Serve Notice","text":"Raises one heavy hand."},{"kind":"ready","damage":0,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Raise Both Arms","text":"Lifts both arms. Break its footing or brace."},{"kind":"attack","damage":31,"hits":1,"tempo":"slow","heavy":true,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Evict","text":"Brings both arms down."}],"isBoss":false},{"angry":[{"kind":"attack","damage":17,"hits":1,"tempo":"quick","heavy":false,"weak":1,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Undertow","text":"Breathes in, and the water comes too."},{"kind":"attack","damage":10,"hits":3,"tempo":"quick","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"High Water","text":"The whole room rises, three times."},{"kind":"attack","damage":23,"hits":1,"tempo":"quick","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Crank","text":"Swings the iron crank, faster."},{"kind":"ready","damage":0,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Hold the Valve","text":"The pipes begin to knock."},{"kind":"attack","damage":30,"hits":1,"tempo":"slow","heavy":true,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Burst Main","text":"The pipes let go."}],"id":"penstock","name":"Old Mother Penstock","region":1,"size":9,"hp":258,"poise":7,"moves":[{"kind":"attack","damage":19,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Crank","text":"Swings the iron crank."},{"kind":"attack","damage":13,"hits":2,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Open the Gate","text":"Hauls a gate up. Two waves."},{"kind":"call","damage":0,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":"nipper","name":"Call to Supper","text":"Bangs a pipe. Something small is on its way."},{"kind":"ready","damage":0,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Hold the Valve","text":"The pipes begin to knock."},{"kind":"attack","damage":30,"hits":1,"tempo":"slow","heavy":true,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Burst Main","text":"The pipes let go."}],"isBoss":true},{"angry":[],"id":"choir","name":"Knuckle Choir","region":2,"size":1,"hp":70,"poise":3,"moves":[{"kind":"attack","damage":11,"hits":2,"tempo":"quick","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Rap","text":"Raps for attention, twice."},{"kind":"attack","damage":11,"hits":2,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Rap","text":"Raps for attention, twice."}],"isBoss":false},{"angry":[],"id":"notary","name":"Dust Notary","region":2,"size":1,"hp":96,"poise":3,"moves":[{"kind":"attack","damage":19,"hits":1,"tempo":"slow","heavy":false,"weak":2,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Blot","text":"Shakes out its sleeve."},{"kind":"attack","damage":9,"hits":3,"tempo":"quick","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Fine Print","text":"Flicks three pages."}],"isBoss":false},{"angry":[],"id":"goose","name":"Barrow Goose","region":2,"size":2,"hp":134,"poise":4,"moves":[{"kind":"attack","damage":28,"hits":1,"tempo":"quick","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Beak","text":"Stretches its neck out, very level."},{"kind":"attack","damage":16,"hits":2,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Wings","text":"Spreads both wings."},{"kind":"rouse","damage":0,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":6,"calls":null,"name":"Hiss","text":"Hisses. It means it more every time."}],"isBoss":false},{"angry":[],"id":"fletcher","name":"Rib Fletcher","region":2,"size":2,"hp":115,"poise":3,"moves":[{"kind":"attack","damage":30,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Loose","text":"Draws a long pale arrow."},{"kind":"attack","damage":25,"hits":1,"tempo":"quick","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Loose","text":"Has another ready already."},{"kind":"brace","damage":0,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":29,"heal":0,"might":0,"calls":null,"name":"Withdraw","text":"Looks for somewhere else to stand."}],"isBoss":false},{"angry":[],"id":"sleeper","name":"Shelf Sleeper","region":2,"size":2,"hp":154,"poise":4,"moves":[{"kind":"rest","damage":0,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Asleep","text":"Asleep. One eye is open."},{"kind":"ready","damage":0,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Stirring","text":"Starts to sit up."},{"kind":"attack","damage":51,"hits":1,"tempo":"slow","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Wake Badly","text":"Sits up fast, both arms out."}],"isBoss":false},{"angry":[],"id":"sexton","name":"Quiet Sexton","region":2,"size":2,"hp":128,"poise":4,"moves":[{"kind":"call","damage":0,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":"choir","name":"Wake the Row","text":"Taps the shelves. A Knuckle Choir will rise."},{"kind":"attack","damage":25,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Spade","text":"Turns the spade edge on."},{"kind":"attack","damage":25,"hits":1,"tempo":"slow","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Spade","text":"Turns the spade edge on."}],"isBoss":false},{"angry":[],"id":"kindly","name":"Kindly Light","region":2,"size":2,"hp":122,"poise":4,"moves":[{"kind":"rouse","damage":0,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":2,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Beckon","text":"Glows a little warmer."},{"kind":"attack","damage":25,"hits":1,"tempo":"slow","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":5,"ward":0,"heal":0,"might":0,"calls":null,"name":"Gutter","text":"Leans in to share your flame."}],"isBoss":false},{"angry":[],"id":"porter","name":"Crypt Porter","region":2,"size":3,"hp":211,"poise":7,"moves":[{"kind":"attack","damage":32,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Lift","text":"Reaches out to move you like furniture."},{"kind":"attack","damage":20,"hits":2,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Clear the Way","text":"Turns full circle, twice."},{"kind":"brace","damage":0,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":34,"heal":0,"might":0,"calls":null,"name":"Square Up","text":"Sets the coffin lid in front."}],"isBoss":false},{"angry":[{"kind":"attack","damage":11,"hits":4,"tempo":"quick","heavy":false,"weak":1,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Loose Leaves","text":"Every drawer opens."},{"kind":"ready","damage":0,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Take Down the Ledger","text":"Takes down a very large ledger."},{"kind":"attack","damage":51,"hits":1,"tempo":"slow","heavy":true,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Final Notice","text":"Drops it from a height."},{"kind":"attack","damage":36,"hits":1,"tempo":"quick","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Stamp","text":"Inks the great stamp."},{"kind":"brace","damage":0,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":43,"heal":0,"might":0,"calls":null,"name":"Misfile","text":"Closes the book."}],"id":"registrar","name":"The Last Registrar","region":2,"size":9,"hp":538,"poise":9,"moves":[{"kind":"attack","damage":25,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":1,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Citation","text":"Reads out your row."},{"kind":"attack","damage":34,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Stamp","text":"Inks the great stamp."},{"kind":"call","damage":0,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":"choir","name":"Call Witnesses","text":"Clears its throat. A Knuckle Choir will rise."},{"kind":"attack","damage":13,"hits":3,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Carbon Copy","text":"The same again, in triplicate."}],"isBoss":true},{"angry":[],"id":"mite","name":"Cinder Mite","region":3,"size":1,"hp":129,"poise":3,"moves":[{"kind":"attack","damage":15,"hits":2,"tempo":"quick","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Singe","text":"Scuttles in, glowing at the edges."},{"kind":"attack","damage":19,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":2,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Catch Light","text":"Glows white."}],"isBoss":false},{"angry":[],"id":"bellows","name":"Bellows Imp","region":3,"size":1,"hp":167,"poise":4,"moves":[{"kind":"attack","damage":24,"hits":1,"tempo":"slow","heavy":false,"weak":1,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Gust","text":"Breathes in."},{"kind":"attack","damage":34,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Hot Breath","text":"Wheezes. Hot air."}],"isBoss":false},{"angry":[],"id":"slinger","name":"Rivet Slinger","region":3,"size":2,"hp":205,"poise":4,"moves":[{"kind":"attack","damage":38,"hits":1,"tempo":"quick","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Hot Rivet","text":"Whirls the sling."},{"kind":"attack","damage":15,"hits":3,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Whole Handful","text":"Throws a whole handful."}],"isBoss":false},{"angry":[],"id":"hoist","name":"Chain Hoist","region":3,"size":2,"hp":243,"poise":5,"moves":[{"kind":"attack","damage":24,"hits":1,"tempo":"quick","heavy":false,"weak":0,"exposed":2,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Reel","text":"Swings the hook."},{"kind":"attack","damage":48,"hits":1,"tempo":"slow","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Drop the Load","text":"Lets go of something heavy."}],"isBoss":false},{"angry":[],"id":"mould","name":"Mould Man","region":3,"size":2,"hp":266,"poise":5,"moves":[{"kind":"attack","damage":36,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Press","text":"Leans its weight toward you."},{"kind":"attack","damage":38,"hits":1,"tempo":"slow","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Press","text":"Leans its weight toward you."},{"kind":"mend","damage":0,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":37,"might":0,"calls":null,"name":"Recast","text":"Starts to set again. It will mend itself."}],"isBoss":false},{"angry":[],"id":"triphammer","name":"Trip Hammer","region":3,"size":2,"hp":236,"poise":5,"moves":[{"kind":"attack","damage":26,"hits":1,"tempo":"quick","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Small Beat","text":"Taps. Counts one."},{"kind":"attack","damage":48,"hits":1,"tempo":"slow","heavy":true,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Large Beat","text":"Counts two. Brace, or break it."}],"isBoss":false},{"angry":[],"id":"hauler","name":"Slag Hauler","region":3,"size":3,"hp":365,"poise":8,"moves":[{"kind":"attack","damage":43,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Ladle","text":"Draws the long ladle back."},{"kind":"attack","damage":29,"hits":1,"tempo":"slow","heavy":false,"weak":0,"exposed":0,"burn":3,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Tip the Pot","text":"Tilts the pot."},{"kind":"brace","damage":0,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":51,"heal":0,"might":0,"calls":null,"name":"Set Down","text":"Puts the pot between you."}],"isBoss":false},{"angry":[{"kind":"attack","damage":24,"hits":3,"tempo":"quick","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Clear the Floor","text":"Sweeps every tile beside him."},{"kind":"attack","damage":33,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":1,"burn":0,"oil":6,"ward":0,"heal":0,"might":0,"calls":null,"name":"Lights Out","text":"Closes his fist. Every lamp dims."},{"kind":"ready","damage":0,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Shoulder the Maul","text":"Takes the long way up."},{"kind":"attack","damage":64,"hits":1,"tempo":"slow","heavy":true,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Quitting Time","text":"Brings it all the way down."},{"kind":"attack","damage":48,"hits":1,"tempo":"quick","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Maul","text":"Shoulders the maul."}],"id":"foreman","name":"The Unlit Foreman","region":3,"size":9,"hp":980,"poise":11,"moves":[{"kind":"attack","damage":44,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Maul","text":"Shoulders the maul."},{"kind":"attack","damage":26,"hits":1,"tempo":"slow","heavy":false,"weak":0,"exposed":0,"burn":4,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Pour","text":"Signals the pour."},{"kind":"attack","damage":26,"hits":2,"tempo":"quick","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":null,"name":"Inspection","text":"Points at the floor, twice."},{"kind":"call","damage":0,"hits":1,"tempo":"steady","heavy":false,"weak":0,"exposed":0,"burn":0,"oil":0,"ward":0,"heal":0,"might":0,"calls":"mite","name":"Overtime","text":"Blows the whistle. A Cinder Mite clocks on."}],"isBoss":true}],"regions":[{"id":1,"name":"The Cisterns","line":"The city drinks from here and prefers not to think about it.","floors":[["The First Landing","The stairs end and the dripping begins. Behind you, somebody closes the hatch as kindly as a hatch can be closed."],["Low Water","The ceiling has come down to meet you. Old rings on the walls show where boats were tied, back when this was a street."],["The Great Sluice","A gate the height of a church, and someone sitting in front of it. She has kept the water in all these years. No one said thank you."]]},{"id":2,"name":"The Ossuary","line":"Everyone the city ran out of room for, filed by date.","floors":[["The Long Shelves","Dry air at last. The shelves run on past your light, full on both sides, all of them labelled by somebody who cared."],["The Quiet Rows","Your footsteps come back a moment late, as if someone were trying them on. Ahead, a light you did not light."],["The Reading Room","One desk, one ledger, one chair pulled close. The clerk looks up, finds your page, and uncaps the ink."]]},{"id":3,"name":"The Foundry","line":"It made every lamp in the city. Then it was asked to stop.","floors":[["The Cold Gate","Warmth, which you had missed, and a glow, which you had not. The time clock by the gate is still running. You are late."],["The Casting Floor","Channels of dull red cross the floor like a map of somewhere worse. Every tool is hung up. Every hook is swinging."],["The Ninth Lamp","It is smaller than you expected. A great shape stands over it with its back to you, the way you stand over something you broke."]]}],"lastFloor":9,"checks":[{"id":"wishingtank","region":1,"title":"The Wishing Tank","text":"Coins wink at the bottom of a black tank, and among them a sealed flask. People wished hard here. Nobody has come back to say how it went.","ways":[{"label":"Reach in for the flask","ability":"hands","target":11,"oil":0,"good":{"text":"Your arm goes numb to the shoulder. The flask is full.","effects":[{"k":"item","v":"flask"},{"k":"embers","v":4}],"summary":"Gain Flask of Lamp Oil, gain 4 embers."},"bad":{"text":"The cold has teeth. You come up with a coin and no feeling in your fingers.","effects":[{"k":"hurt","v":6},{"k":"embers","v":2}],"summary":"Lose 6 health, gain 2 embers."}},{"label":"Make a wish and mean it","ability":"nerve","target":14,"oil":0,"good":{"text":"It sinks without a ripple. Something decides you meant it.","effects":[{"k":"relic"}],"summary":"Choose a relic."},"bad":{"text":"The tank keeps your wish, and a little of your warmth.","effects":[{"k":"hurt","v":8}],"summary":"Lose 8 health."}},{"label":"Leave the wishes to their owners","ability":null,"target":0,"oil":0,"good":{"text":"You step around the damp coins. It seems polite.","effects":[],"summary":"Nothing changes."},"bad":null}]},{"id":"twocups","region":1,"title":"Two Cups","text":"The lockkeeper's table is laid for two, and the tea is still warm. One chair is pulled out. The lamp beside it has a little oil left.","ways":[{"label":"Smell the tea, then drink it","ability":"wits","target":9,"oil":0,"good":{"text":"Too much sugar. It is the kindest thing to happen all day.","effects":[{"k":"heal","v":16}],"summary":"Heal 16."},"bad":{"text":"It was not tea, and it had been waiting some time.","effects":[{"k":"hurt","v":7}],"summary":"Lose 7 health."}},{"label":"Pour out the lamp","ability":null,"target":0,"oil":0,"good":{"text":"The room gets darker behind you. You push the chair in.","effects":[{"k":"oil","v":12}],"summary":"Gain 12 oil."},"bad":null}]},{"id":"grate","region":1,"title":"A Voice Under the Grate","text":"\"Is it light up there?\" someone asks, from below a grate you could not lift. The voice is patient. It has asked this before.","ways":[{"label":"Pour some light down","ability":null,"target":0,"oil":14,"good":{"text":"\"Oh,\" says the voice. \"It is just how I left it.\"","effects":[{"k":"skill"}],"summary":"Choose a skill."},"bad":null},{"label":"Ask it the way","ability":"nerve","target":10,"oil":0,"good":{"text":"It tells you everything, and quietly.","effects":[{"k":"reveal"},{"k":"oil","v":6}],"summary":"See the whole floor, gain 6 oil."},"bad":{"text":"It tells you everything, loudly. Something else was listening.","effects":[{"k":"reveal"},{"k":"foes","v":["hound"]}],"summary":"See the whole floor, Lockside Hound attacks."}},{"label":"Say yes, and keep walking","ability":null,"target":0,"oil":0,"good":{"text":"\"Good,\" it says. You walk a little faster.","effects":[],"summary":"Nothing changes."},"bad":null}]},{"id":"waterline","region":1,"title":"The Painted Waterline","text":"Flood marks climb the wall, each with a year and a list of names. The highest is above your head. Below it, someone has drawn a small duck.","ways":[{"label":"Read every name","ability":null,"target":0,"oil":10,"good":{"text":"It takes a while. You stand a little straighter after.","effects":[{"k":"maxHp","v":5}],"summary":"5 more full health."},"bad":null},{"label":"Work out where the next flood comes in","ability":"wits","target":12,"oil":0,"good":{"text":"There is a dry cupboard, exactly where you would have put one.","effects":[{"k":"item","v":null},{"k":"item","v":null}],"summary":"Gain an item, gain an item."},"bad":{"text":"You were nearly right, and you are wet to the knee.","effects":[{"k":"hurt","v":4}],"summary":"Lose 4 health."}},{"label":"Touch the duck for luck","ability":null,"target":0,"oil":0,"good":{"text":"The paint is worn smooth there. You are not the first.","effects":[{"k":"heal","v":5}],"summary":"Heal 5."},"bad":null}]},{"id":"supper","region":1,"title":"Nippers at Supper","text":"Three Sump Nippers sit round two loaves, waiting for the smallest to finish chewing. They have better manners than the Guild.","ways":[{"label":"Lift a loaf while they chew","ability":"hands","target":12,"oil":0,"good":{"text":"The smallest one saw. It has decided to respect you.","effects":[{"k":"item","v":"loaf"},{"k":"item","v":"loaf"}],"summary":"Gain Heel of Barley Loaf, gain Heel of Barley Loaf."},"bad":{"text":"They object, as a group.","effects":[{"k":"item","v":"loaf"},{"k":"foes","v":["nipper","nipper","nipper"]}],"summary":"Gain Heel of Barley Loaf, 3 villains attack."}},{"label":"Trade them some light for a map","ability":null,"target":0,"oil":8,"good":{"text":"They confer. One of them draws a map in the wet.","effects":[{"k":"reveal"},{"k":"embers","v":5}],"summary":"See the whole floor, gain 5 embers."},"bad":null},{"label":"Let them eat","ability":null,"target":0,"oil":0,"good":{"text":"The smallest one waves.","effects":[],"summary":"Nothing changes."},"bad":null}]},{"id":"brokenstair","region":1,"title":"The Broken Stair","text":"Nine steps, then a gap, then nine more. A knotted rope hangs on the far side. Whoever tied it left a pack up there.","ways":[{"label":"Jump for the rope","ability":"might","target":12,"oil":0,"good":{"text":"You land it. There is nobody to tell.","effects":[{"k":"relic"}],"summary":"Choose a relic."},"bad":{"text":"You find out how deep the gap is. Medium.","effects":[{"k":"hurt","v":9}],"summary":"Lose 9 health."}},{"label":"Hook the pack across","ability":"hands","target":10,"oil":0,"good":{"text":"It swings over like it had been waiting.","effects":[{"k":"item","v":null}],"summary":"Gain an item."},"bad":{"text":"It swings, thinks about it, and goes down the gap.","effects":[],"summary":"Nothing changes."}},{"label":"Turn back","ability":null,"target":0,"oil":0,"good":{"text":"The rope sways a little, as if it understood.","effects":[],"summary":"Nothing changes."},"bad":null}]},{"id":"cork","region":1,"title":"A Cork the Size of a Door","text":"Somebody has stopped a hole in the wall with an enormous cork. It hums. A chalk note reads: DO NOT. The rest has washed off.","ways":[{"label":"Pull it","ability":"might","target":13,"oil":0,"good":{"text":"Old lamp oil, a whole cellar of it. You fill everything you own.","effects":[{"k":"oil","v":40},{"k":"embers","v":5}],"summary":"Gain 40 oil, gain 5 embers."},"bad":{"text":"The rest of the note probably said EEL.","effects":[{"k":"foes","v":["eel","nipper"]}],"summary":"2 villains attack."}},{"label":"Listen until you know what it is humming","ability":"wits","target":11,"oil":0,"good":{"text":"It is a working song. You had been doing that swing wrong for years.","effects":[{"k":"practise"}],"summary":"Practise a skill."},"bad":{"text":"It is not a song. You have a headache now.","effects":[{"k":"hurt","v":4}],"summary":"Lose 4 health."}},{"label":"Do not","ability":null,"target":0,"oil":0,"good":{"text":"You do not. It goes on humming.","effects":[],"summary":"Nothing changes."},"bad":null}]},{"id":"colleague","region":1,"title":"The One Before You","text":"A lamplighter sits against the wall with a cold lamp, quite at peace and long past hurry. Same badge as yours. Their notebook is open beside them.","ways":[{"label":"Sit with them a while","ability":null,"target":0,"oil":12,"good":{"text":"You talk about the job. It helps one of you.","effects":[{"k":"practise"}],"summary":"Practise a skill."},"bad":null},{"label":"Finish the page they were writing","ability":"nerve","target":13,"oil":0,"good":{"text":"You know the last line. You both did.","effects":[{"k":"skill"},{"k":"embers","v":6}],"summary":"Choose a skill, gain 6 embers."},"bad":{"text":"You cannot find the word. Neither could they.","effects":[{"k":"hurt","v":5}],"summary":"Lose 5 health."}},{"label":"Take what is in the lamp","ability":null,"target":0,"oil":0,"good":{"text":"They would have done the same. You hope they did.","effects":[{"k":"oil","v":14}],"summary":"Gain 14 oil."},"bad":null}]},{"id":"drawer","region":2,"title":"The Drawer With Your Name","text":"The shelves here have drawers, and the drawers have labels. One is yours. It is spelled correctly, which has never happened before.","ways":[{"label":"Open it","ability":"nerve","target":13,"oil":0,"good":{"text":"Empty, except for a note, \"Not needed yet,\" and something wrapped in it.","effects":[{"k":"relic"}],"summary":"Choose a relic."},"bad":{"text":"Empty, and exactly your size.","effects":[{"k":"maxHp","v":-4}],"summary":"Lose 4 of your full health for good."}},{"label":"Alter the label so it is nobody","ability":"hands","target":12,"oil":0,"good":{"text":"The drawer slides shut, confused.","effects":[{"k":"maxHp","v":6}],"summary":"6 more full health."},"bad":{"text":"You misspell it as somebody else. Somebody else knocks.","effects":[{"k":"foes","v":["notary","choir"]}],"summary":"2 villains attack."}},{"label":"Leave it shut","ability":null,"target":0,"oil":0,"good":{"text":"Some post can wait.","effects":[],"summary":"Nothing changes."},"bad":null}]},{"id":"practiceroom","region":2,"title":"Choir Practice","text":"A shelf of skulls is humming in four parts. The third part is missing, and has been for some time. They stop and wait for you.","ways":[{"label":"Improvise","ability":"nerve","target":14,"oil":0,"good":{"text":"A long silence, then the back row joins in. You will be humming that for years.","effects":[{"k":"practise"},{"k":"heal","v":8}],"summary":"Practise a skill, heal 8."},"bad":{"text":"They have notes for you.","effects":[{"k":"foes","v":["choir","choir"]}],"summary":"2 villains attack."}},{"label":"Learn the missing part","ability":null,"target":0,"oil":10,"good":{"text":"You hold the low line. For a minute nobody in the room is dead.","effects":[{"k":"heal","v":20}],"summary":"Heal 20."},"bad":null},{"label":"Applaud from the door","ability":null,"target":0,"oil":0,"good":{"text":"They resume. The gap in the tune follows you out.","effects":[],"summary":"Nothing changes."},"bad":null}]},{"id":"scales","region":2,"title":"The Weighing Room","text":"A brass scale taller than you, one pan empty, the other holding something wrapped in cloth. A card says FAIR EXCHANGE. The dust says nobody has argued.","ways":[{"label":"Weigh your years","ability":null,"target":0,"oil":0,"good":{"text":"The pan dips. You feel lighter, and not in the good way.","effects":[{"k":"maxHp","v":-7},{"k":"relic"}],"summary":"Lose 7 of your full health for good, choose a relic."},"bad":null},{"label":"Weigh your light","ability":null,"target":0,"oil":28,"good":{"text":"The pan dips. The corners of the room come closer.","effects":[{"k":"relic"}],"summary":"Choose a relic."},"bad":null},{"label":"Lean on the pan","ability":"might","target":15,"oil":0,"good":{"text":"The scale looks at you. You look at the scale.","effects":[{"k":"relic"}],"summary":"Choose a relic."},"bad":{"text":"It weighs you back.","effects":[{"k":"hurt","v":12}],"summary":"Lose 12 health."}},{"label":"Weigh nothing","ability":null,"target":0,"oil":0,"good":{"text":"The scale does not move. It has all the time there is.","effects":[],"summary":"Nothing changes."},"bad":null}]},{"id":"sparekey","region":2,"title":"The Sexton's Cupboard","text":"A caretaker's cupboard, unlocked: broom, bucket, a bottle of tonic, a ring of keys. The kettle is hot. The Sexton cannot be far.","ways":[{"label":"Take the tonic and the keys, quietly","ability":"hands","target":13,"oil":0,"good":{"text":"The keys know every door. The kettle never even sang.","effects":[{"k":"item","v":"tonic"},{"k":"reveal"}],"summary":"Gain Night Tonic, see the whole floor."},"bad":{"text":"The keys know every door. So do the footsteps behind you.","effects":[{"k":"item","v":"tonic"},{"k":"foes","v":["sexton"]}],"summary":"Gain Night Tonic, Quiet Sexton attacks."}},{"label":"Make the tea before the owner gets back","ability":"wits","target":11,"oil":0,"good":{"text":"You leave a cup for the Sexton. There is a coin under it later.","effects":[{"k":"heal","v":12},{"k":"embers","v":8}],"summary":"Heal 12, gain 8 embers."},"bad":{"text":"You find the salt, not the sugar.","effects":[{"k":"hurt","v":4}],"summary":"Lose 4 health."}},{"label":"Close the cupboard","ability":null,"target":0,"oil":0,"good":{"text":"You turn the kettle down. It was about to boil.","effects":[],"summary":"Nothing changes."},"bad":null}]},{"id":"letters","region":2,"title":"Letters Never Sent","text":"A niche full of letters, all sealed, all addressed to the city above. The paper is dry. It would burn well. That is not the only thing it would do.","ways":[{"label":"Read them all","ability":null,"target":0,"oil":14,"good":{"text":"Mostly apologies. Some recipes. You keep both in mind.","effects":[{"k":"maxHp","v":7}],"summary":"7 more full health."},"bad":null},{"label":"Burn them","ability":null,"target":0,"oil":0,"good":{"text":"A bright, quick heat. The shelves have gone very quiet.","effects":[{"k":"oil","v":26},{"k":"hurt","v":5}],"summary":"Gain 26 oil, lose 5 health."},"bad":null},{"label":"Find the one that matters","ability":"wits","target":13,"oil":0,"good":{"text":"It is a set of instructions, and it is addressed to whoever finds it.","effects":[{"k":"skill"}],"summary":"Choose a skill."},"bad":{"text":"They all matter. That is rather the trouble.","effects":[],"summary":"Nothing changes."}}]},{"id":"narrowshelf","region":2,"title":"The Narrow Way","text":"The passage squeezes between two full shelves. Something soft and grey hangs at the far end, next to a tin.","ways":[{"label":"Squeeze through","ability":"hands","target":12,"oil":0,"good":{"text":"You breathe out, and out, and through.","effects":[{"k":"item","v":"shawl"},{"k":"item","v":null}],"summary":"Gain Grey Shawl, gain an item."},"bad":{"text":"The shelves settle. They had been meaning to.","effects":[{"k":"hurt","v":10}],"summary":"Lose 10 health."}},{"label":"Hold the shelves apart","ability":"might","target":14,"oil":0,"good":{"text":"They are heavier than you, and less stubborn.","effects":[{"k":"ability","v":"might"},{"k":"item","v":"shawl"}],"summary":"+1 Might, gain Grey Shawl."},"bad":{"text":"They are heavier than you, and more stubborn.","effects":[{"k":"hurt","v":12}],"summary":"Lose 12 health."}},{"label":"Find another corridor","ability":null,"target":0,"oil":0,"good":{"text":"There are plenty. That is rather the trouble with the place.","effects":[],"summary":"Nothing changes."},"bad":null}]},{"id":"deaddice","region":2,"title":"Dice With the Departed","text":"A skeleton in a good waistcoat sits at a table, dice in hand. Its last opponent sits across from it, also a skeleton. It pats the empty third chair.","ways":[{"label":"Play it straight, for oil","ability":"nerve","target":11,"oil":10,"good":{"text":"It pays at once, and looks delighted to have lost to someone.","effects":[{"k":"oil","v":30},{"k":"embers","v":6}],"summary":"Gain 30 oil, gain 6 embers."},"bad":{"text":"It rakes the light toward itself, a little ashamed.","effects":[],"summary":"Nothing changes."}},{"label":"Count its fingers while you play","ability":"wits","target":14,"oil":0,"good":{"text":"Eleven. It slides over a warm red coin and says nothing.","effects":[{"k":"maxHp","v":8},{"k":"embers","v":8}],"summary":"8 more full health, gain 8 embers."},"bad":{"text":"It tips its hat. You did shake on it.","effects":[{"k":"hurt","v":10}],"summary":"Lose 10 health."}},{"label":"Decline, but straighten its collar","ability":null,"target":0,"oil":0,"good":{"text":"It holds still for you. It has been a long game.","effects":[{"k":"heal","v":4}],"summary":"Heal 4."},"bad":null}]},{"id":"blankstone","region":2,"title":"The Unfinished Stone","text":"A headstone with a border of ivy, very fine, and no name. The chisel lies on top. The mason seems to have stepped away, then kept going.","ways":[{"label":"Carve someone you miss","ability":null,"target":0,"oil":12,"good":{"text":"The letters come out crooked. They would have laughed.","effects":[{"k":"heal","v":24}],"summary":"Heal 24."},"bad":null},{"label":"Carve your own name","ability":"nerve","target":14,"oil":0,"good":{"text":"There. That is done, so it need not be done again.","effects":[{"k":"maxHp","v":10}],"summary":"10 more full health."},"bad":{"text":"It looks very natural there.","effects":[{"k":"maxHp","v":-5}],"summary":"Lose 5 of your full health for good."}},{"label":"Finish the ivy","ability":"hands","target":12,"oil":0,"good":{"text":"Your hands remember something they were never taught.","effects":[{"k":"ability","v":"hands"},{"k":"practise"}],"summary":"+1 Hands, practise a skill."},"bad":{"text":"The chisel slips. The ivy does not forgive you.","effects":[{"k":"hurt","v":6}],"summary":"Lose 6 health."}}]},{"id":"trough","region":3,"title":"The Cooling Trough","text":"A long trough of black water where the hot iron went to calm down. It smells of pennies. A tin cup hangs beside it on a chain, for the thirsty or the reckless.","ways":[{"label":"Drink","ability":"might","target":12,"oil":0,"good":{"text":"Tastes like a railing. Holds you up like one, too.","effects":[{"k":"heal","v":24},{"k":"maxHp","v":3}],"summary":"Heal 24, 3 more full health."},"bad":{"text":"Tastes like a railing. Sits in you like one, too.","effects":[{"k":"hurt","v":11}],"summary":"Lose 11 health."}},{"label":"Bottle some for later","ability":null,"target":0,"oil":0,"good":{"text":"It is not from a well, but the bottle does not judge.","effects":[{"k":"item","v":"tonic"}],"summary":"Gain Night Tonic."},"bad":null}]},{"id":"suggestions","region":3,"title":"The Suggestion Box","text":"It is bolted to the wall and stuffed full. The newest slip reads \"more windows\". So does the oldest. A pencil stub hangs on a string.","ways":[{"label":"Post your own, politely","ability":"wits","target":14,"oil":0,"good":{"text":"The box clears its throat. Approved.","effects":[{"k":"relic"}],"summary":"Choose a relic."},"bad":{"text":"Management has read it, and has opened the hatch.","effects":[{"k":"foes","v":["mite","mite"]}],"summary":"2 villains attack."}},{"label":"Read them all","ability":null,"target":0,"oil":6,"good":{"text":"Complaints are the best maps. Every bad stair is listed.","effects":[{"k":"reveal"},{"k":"embers","v":8}],"summary":"See the whole floor, gain 8 embers."},"bad":null},{"label":"Take the pencil","ability":null,"target":0,"oil":0,"good":{"text":"It is chalk painted to look like a pencil. That was slip forty.","effects":[{"k":"item","v":"chalk"}],"summary":"Gain Tally Chalk."},"bad":null}]},{"id":"warmfurnace","region":3,"title":"A Furnace Still Warm","text":"Nobody has fed it in a century, and it is still warm. It ticks as it cools, very slowly, like something trying not to fall asleep before you arrive.","ways":[{"label":"Sleep against it","ability":null,"target":0,"oil":16,"good":{"text":"It keeps the dark off your back. You leave it a little cooler.","effects":[{"k":"heal","v":30}],"summary":"Heal 30."},"bad":null},{"label":"Feed it by hand","ability":"nerve","target":14,"oil":0,"good":{"text":"The door glows. Somewhere overhead, a pipe sings.","effects":[{"k":"relic"},{"k":"ability","v":"nerve"}],"summary":"Choose a relic, +1 Nerve."},"bad":{"text":"It was hungrier than you thought.","effects":[{"k":"hurt","v":14}],"summary":"Lose 14 health."}},{"label":"Warm your hands","ability":null,"target":0,"oil":0,"good":{"text":"You say thank you. It ticks.","effects":[{"k":"heal","v":8}],"summary":"Heal 8."},"bad":null}]},{"id":"wages","region":3,"title":"The Unpaid Wages","text":"A wall of small tins, each with a name and a final week inside. Tools, tonic, a can of oil: they were paid in kind. The list has no ticks on it.","ways":[{"label":"Take a few and settle it later","ability":"nerve","target":13,"oil":0,"good":{"text":"You sign for them. The ink is somehow wet.","effects":[{"k":"item","v":"shot"},{"k":"item","v":"tonic"},{"k":"oil","v":20}],"summary":"Gain Foundry Shot, gain Night Tonic, gain 20 oil."},"bad":{"text":"The owners have come to discuss it.","effects":[{"k":"item","v":"shot"},{"k":"foes","v":["mould","mite"]}],"summary":"Gain Foundry Shot, 2 villains attack."}},{"label":"Tick off the names","ability":null,"target":0,"oil":12,"good":{"text":"It is not payment. It is the next best thing.","effects":[{"k":"maxHp","v":6},{"k":"embers","v":10}],"summary":"6 more full health, gain 10 embers."},"bad":null},{"label":"Leave them be","ability":null,"target":0,"oil":0,"good":{"text":"You touch your cap. It is the only currency you have.","effects":[],"summary":"Nothing changes."},"bad":null}]},{"id":"handmould","region":3,"title":"The Shape of a Hand","text":"A casting mould, open on the bench, in the shape of a hand. It is about your size. Beside it is a smaller one, never used.","ways":[{"label":"Put your hand in","ability":null,"target":0,"oil":0,"good":{"text":"It closes, gently, and it is very hot. Then it lets go.","effects":[{"k":"hurt","v":14},{"k":"relic"}],"summary":"Lose 14 health, choose a relic."},"bad":null},{"label":"Pour a tool in the shape of your grip","ability":"hands","target":13,"oil":10,"good":{"text":"What comes out fits you better than anything you own.","effects":[{"k":"practise"},{"k":"ability","v":"hands"}],"summary":"Practise a skill, +1 Hands."},"bad":{"text":"What comes out is a doorstop.","effects":[],"summary":"Nothing changes."}},{"label":"Close both moulds","ability":null,"target":0,"oil":0,"good":{"text":"They fit together. You had not expected that.","effects":[{"k":"embers","v":4}],"summary":"Gain 4 embers."},"bad":null}]},{"id":"whistle","region":3,"title":"The Shift Whistle","text":"A brass whistle on a nail, polished by a thousand mornings. One blast sent everyone home. Two sent everyone back. You cannot recall which is which.","ways":[{"label":"Work it out, then blow it","ability":"wits","target":13,"oil":0,"good":{"text":"Home time. The whole floor turns its back, and somebody drops their lunch.","effects":[{"k":"reveal"},{"k":"item","v":null},{"k":"embers","v":8}],"summary":"See the whole floor, gain an item, gain 8 embers."},"bad":{"text":"Ah. Two, then.","effects":[{"k":"foes","v":["triphammer"]}],"summary":"Trip Hammer attacks."}},{"label":"Hang it straight and go","ability":null,"target":0,"oil":0,"good":{"text":"Somebody would have wanted it straight.","effects":[{"k":"embers","v":4}],"summary":"Gain 4 embers."},"bad":null}]},{"id":"longdrop","region":3,"title":"The Long Drop","text":"A chain runs down a shaft into warm red dark. An oil drum sits on the ledge below. So does a crate with the Guild's stamp on it.","ways":[{"label":"Climb down the chain","ability":"might","target":14,"oil":0,"good":{"text":"You arrive quickly. Your gloves come along later.","effects":[{"k":"oil","v":35},{"k":"relic"}],"summary":"Gain 35 oil, choose a relic."},"bad":{"text":"You arrive very quickly.","effects":[{"k":"hurt","v":16},{"k":"oil","v":20}],"summary":"Lose 16 health, gain 20 oil."}},{"label":"Fish for the crate","ability":"hands","target":12,"oil":0,"good":{"text":"It comes up on the third try, still sealed.","effects":[{"k":"item","v":null},{"k":"item","v":null}],"summary":"Gain an item, gain an item."},"bad":{"text":"It comes up most of the way.","effects":[],"summary":"Nothing changes."}},{"label":"Step back from the edge","ability":null,"target":0,"oil":0,"good":{"text":"The chain swings once. The dark has a good deal of patience.","effects":[],"summary":"Nothing changes."},"bad":null}]},{"id":"moths","region":3,"title":"Moths at the Glass","text":"Soot-grey moths find your lamp and settle on it, dozens, wing over wing. They must have been waiting a long time for something to be drawn to.","ways":[{"label":"Let them drink","ability":null,"target":0,"oil":18,"good":{"text":"They leave together. The air feels kinder where they were.","effects":[{"k":"maxHp","v":9}],"summary":"9 more full health."},"bad":null},{"label":"Hold very still","ability":"nerve","target":12,"oil":0,"good":{"text":"One of them shows you a way of moving that you had not thought of.","effects":[{"k":"skill"}],"summary":"Choose a skill."},"bad":{"text":"You sneeze. It is a very old, very dusty panic.","effects":[{"k":"hurt","v":8},{"k":"oil","v":-8}],"summary":"Lose 8 health, spend 8 oil."}},{"label":"Shoo them, softly","ability":null,"target":0,"oil":0,"good":{"text":"They go. One comes back, thinks about it, and goes again.","effects":[],"summary":"Nothing changes."},"bad":null}]}],"kits":[{"id":"hook","name":"The Long Hook","text":"Shoulder Through and Shut the Gate. Strong arms.","skills":["shoulder","brace"],"items":["loaf"],"abilities":{"might":4,"hands":2,"wits":1,"nerve":2}},{"id":"flame","name":"The Spare Wick","text":"Spill and Spark, and The Long Wick. Sharp wits.","skills":["spill","longwick"],"items":["flask"],"abilities":{"might":1,"hands":2,"wits":4,"nerve":2}},{"id":"bell","name":"The Hand Bell","text":"Low Bell and Hymn for Walking Home. Steady nerve.","skills":["lowbell","hymn"],"items":["loaf"],"abilities":{"might":2,"hands":1,"wits":2,"nerve":4}},{"id":"shadow","name":"The Soft Shoes","text":"Thin Cut and Not Here. Quick hands.","skills":["thincut","sidestep"],"items":["shawl"],"abilities":{"might":2,"hands":4,"wits":2,"nerve":1}}],"training":[{"id":"health","name":"Longer Breath","text":"8 more health.","kind":{"k":"training"},"prices":[20,45,80,130]},{"id":"hits","name":"Heavier Hands","text":"You deal 6% more.","kind":{"k":"training"},"prices":[30,60,95,140]},{"id":"oil","name":"Bigger Can","text":"Your lamp holds 10 more oil.","kind":{"k":"training"},"prices":[20,45,80]},{"id":"second","name":"Second Look","text":"Once more in each run, change what you are offered.","kind":{"k":"training"},"prices":[25,60,110]},{"id":"ready","name":"Packed Lunch","text":"Begin each run with one more item.","kind":{"k":"training"},"prices":[35,90]},{"id":"pocket","name":"Deeper Pocket","text":"Room for 1 more item.","kind":{"k":"training"},"prices":[50]},{"id":"might","name":"Carry the Ladder","text":"1 more Might in every check.","kind":{"k":"training"},"prices":[25,60]},{"id":"hands","name":"Mend the Nets","text":"1 more Hands in every check.","kind":{"k":"training"},"prices":[25,60]},{"id":"wits","name":"Read the Ledgers","text":"1 more Wits in every check.","kind":{"k":"training"},"prices":[25,60]},{"id":"nerve","name":"Walk the Night Round","text":"1 more Nerve in every check.","kind":{"k":"training"},"prices":[25,60]},{"id":"head","name":"Head Start","text":"Begin each run by choosing a skill.","kind":{"k":"training"},"prices":[80]},{"id":"drill","name":"Drilled Until Dull","text":"Your first two skills begin at level 2.","kind":{"k":"training"},"prices":[120]},{"id":"keepsake","name":"Something From Home","text":"Begin each run by choosing a relic.","kind":{"k":"training"},"prices":[150]}],"depthRules":["Villains have 12% more health.","Villains hit 12% harder.","Lamps give half as much oil.","A hardened villain on every floor.","The ring closes 15% faster.","Resting at a lamp heals half as much.","Bosses change their habits at three quarters of their health.","Villains have 2 more footing and hit harder still."],"feats":[{"id":"down1","name":"Still Dripping","text":"Reach the Ossuary.","embers":20},{"id":"down2","name":"Warmer Below","text":"Reach the Foundry.","embers":40},{"id":"won","name":"Nine Lamps Lit","text":"Light the ninth lamp.","embers":80},{"id":"deep4","name":"Overtime","text":"Win at depth 4 or deeper.","embers":120},{"id":"deep8","name":"Night Shift","text":"Win at depth 8.","embers":250},{"id":"clean","name":"Not a Scratch","text":"Win five fights in one run without losing health.","embers":25},{"id":"blocks","name":"Good Manners","text":"Land 25 perfect blocks in one run.","embers":25},{"id":"hits","name":"On the Beat","text":"Land 40 perfect hits in one run.","embers":25},{"id":"big","name":"The Whole Weight","text":"Deal 80 with one hit.","embers":30},{"id":"broken","name":"Mind Your Footing","text":"Break 12 footings in one run.","embers":25},{"id":"fire","name":"Left the Stove On","text":"Do 250 damage with burn in one run.","embers":25},{"id":"checks","name":"Good Company","text":"Pass 8 checks in one run.","embers":25},{"id":"bare","name":"Travelling Light","text":"Beat a boss without using an item all run.","embers":30},{"id":"master","name":"By Heart","text":"Bring a skill to level 3.","embers":20}],"tally":{"kills":0,"elites":0,"bosses":0,"perfectHits":0,"perfectBlocks":0,"bestHit":0,"broken":0,"burned":0,"checksPassed":0,"lamps":0,"steps":0,"fights":0,"turns":0,"untouched":0,"itemsUsed":0},"timing":{"hit":{"miss":1,"good":1.25,"perfect":1.5},"block":{"miss":1,"good":0.65,"perfect":0.35}},"tempo":{"quick":0.75,"steady":1.05,"slow":1.5},"settings":{"timing":true,"slow":false,"seenHelp":false},"run":{"slots":5,"topLevel":3,"lampOil":5,"lampBonus":3},"floor":{"width":9,"height":13},"hands":{"poor":{"miss":0.4,"good":0.48,"careless":0.35},"average":{"miss":0.18,"good":0.56,"careless":0.22},"skilled":{"miss":0.05,"good":0.42,"careless":0.05}}}
+{
+  "schools": [
+    {"id": "hook", "name": "Hook", "line": "Break their footing, then hit hard."},
+    {"id": "flame", "name": "Flame", "line": "Set it burning and let the fire work. Costs oil."},
+    {"id": "bell", "name": "Bell", "line": "Take away their turns and keep your own health."},
+    {"id": "shadow", "name": "Shadow", "line": "Many small cuts. Pays off good timing."}
+  ],
+  "abilities": ["might", "hands", "wits", "nerve"],
+  "strike": {
+    "oil": 0,
+    "target": "one",
+    "hits": 1,
+    "damage": [8, 8, 8],
+    "poise": [1, 1, 1],
+    "burn": [0, 0, 0],
+    "ward": [0, 0, 0],
+    "heal": [0, 0, 0],
+    "weak": [0, 0, 0],
+    "exposed": [0, 0, 0],
+    "trick": null,
+    "starter": false,
+    "school": null,
+    "id": "strike",
+    "name": "Strike",
+    "cost": 1,
+    "wait": 0,
+    "isAttack": true
+  },
+  "guardUp": {
+    "oil": 0,
+    "target": "me",
+    "hits": 1,
+    "damage": [0, 0, 0],
+    "poise": [0, 0, 0],
+    "burn": [0, 0, 0],
+    "ward": [6, 6, 6],
+    "heal": [0, 0, 0],
+    "weak": [0, 0, 0],
+    "exposed": [0, 0, 0],
+    "trick": null,
+    "starter": false,
+    "school": null,
+    "id": "guard",
+    "name": "Guard",
+    "cost": 1,
+    "wait": 0,
+    "isAttack": false
+  },
+  "skills": [
+    {
+      "oil": 0,
+      "target": "one",
+      "hits": 1,
+      "damage": [10, 15, 20],
+      "poise": [2, 2, 3],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": null,
+      "starter": true,
+      "school": "hook",
+      "id": "shoulder",
+      "name": "Shoulder Through",
+      "icon": "skill-shoulder",
+      "cost": 1,
+      "wait": 1,
+      "isAttack": true
+    },
+    {
+      "oil": 0,
+      "target": "one",
+      "hits": 1,
+      "damage": [6, 10, 14],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [2, 2, 3],
+      "trick": null,
+      "starter": true,
+      "school": "hook",
+      "id": "haul",
+      "name": "Hook and Haul",
+      "icon": "skill-haul",
+      "cost": 1,
+      "wait": 2,
+      "isAttack": true
+    },
+    {
+      "oil": 0,
+      "target": "me",
+      "hits": 1,
+      "damage": [0, 0, 0],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [11, 16, 22],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": null,
+      "starter": true,
+      "school": "hook",
+      "id": "brace",
+      "name": "Shut the Gate",
+      "icon": "skill-brace",
+      "cost": 1,
+      "wait": 2,
+      "isAttack": false
+    },
+    {
+      "oil": 0,
+      "target": "all",
+      "hits": 1,
+      "damage": [11, 16, 23],
+      "poise": [1, 1, 2],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": null,
+      "starter": false,
+      "school": "hook",
+      "id": "sweep",
+      "name": "Clear the Walk",
+      "icon": "item-boathook",
+      "cost": 2,
+      "wait": 2,
+      "isAttack": true
+    },
+    {
+      "oil": 0,
+      "target": "one",
+      "hits": 1,
+      "damage": [25, 36, 49],
+      "poise": [3, 3, 4],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": null,
+      "starter": false,
+      "school": "hook",
+      "id": "post",
+      "name": "Lamp Post",
+      "icon": "boon-fullswing",
+      "cost": 2,
+      "wait": 2,
+      "isAttack": true
+    },
+    {
+      "oil": 0,
+      "target": "one",
+      "hits": 1,
+      "damage": [10, 15, 20],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": {"k": "tripleIfBroken"},
+      "starter": false,
+      "school": "hook",
+      "id": "pry",
+      "name": "Pry",
+      "icon": "item-wedge",
+      "cost": 1,
+      "wait": 2,
+      "isAttack": true
+    },
+    {
+      "oil": 0,
+      "target": "one",
+      "hits": 1,
+      "damage": [4, 6, 9],
+      "poise": [4, 5, 7],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": null,
+      "starter": false,
+      "school": "hook",
+      "id": "topple",
+      "name": "Topple",
+      "icon": "boon-followthrough",
+      "cost": 1,
+      "wait": 3,
+      "isAttack": true
+    },
+    {
+      "oil": 0,
+      "target": "one",
+      "hits": 1,
+      "damage": [53, 78, 105],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": {"k": "halfAgainIfBroken"},
+      "starter": false,
+      "school": "hook",
+      "id": "lastword",
+      "name": "The Last Word",
+      "icon": "boon-temper",
+      "cost": 3,
+      "wait": 4,
+      "isAttack": true
+    },
+    {
+      "oil": 1,
+      "target": "one",
+      "hits": 1,
+      "damage": [5, 8, 10],
+      "poise": [0, 0, 0],
+      "burn": [7, 10, 13],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": null,
+      "starter": true,
+      "school": "flame",
+      "id": "spill",
+      "name": "Spill and Spark",
+      "icon": "skill-spill",
+      "cost": 1,
+      "wait": 1,
+      "isAttack": true
+    },
+    {
+      "oil": 1,
+      "target": "all",
+      "hits": 1,
+      "damage": [8, 11, 15],
+      "poise": [0, 0, 0],
+      "burn": [5, 7, 10],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": null,
+      "starter": true,
+      "school": "flame",
+      "id": "longwick",
+      "name": "The Long Wick",
+      "icon": "skill-longwick",
+      "cost": 2,
+      "wait": 2,
+      "isAttack": true
+    },
+    {
+      "oil": 0,
+      "target": "me",
+      "hits": 1,
+      "damage": [0, 0, 0],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [7, 11, 16],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": {"k": "oil", "v": [4, 6, 8]},
+      "starter": true,
+      "school": "flame",
+      "id": "trim",
+      "name": "Trim the Flame",
+      "icon": "skill-trim",
+      "cost": 0,
+      "wait": 3,
+      "isAttack": false
+    },
+    {
+      "oil": 1,
+      "target": "all",
+      "hits": 1,
+      "damage": [0, 0, 0],
+      "poise": [0, 0, 0],
+      "burn": [7, 10, 14],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": null,
+      "starter": false,
+      "school": "flame",
+      "id": "scatter",
+      "name": "Scatter Embers",
+      "icon": "item-firejar",
+      "cost": 1,
+      "wait": 2,
+      "isAttack": false
+    },
+    {
+      "oil": 0,
+      "target": "one",
+      "hits": 1,
+      "damage": [0, 0, 0],
+      "poise": [0, 0, 0],
+      "burn": [2, 4, 7],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": {"k": "doubleBurn"},
+      "starter": false,
+      "school": "flame",
+      "id": "bellows",
+      "name": "Bellows",
+      "icon": "boon-dryair",
+      "cost": 1,
+      "wait": 3,
+      "isAttack": false
+    },
+    {
+      "oil": 0,
+      "target": "one",
+      "hits": 1,
+      "damage": [0, 0, 0],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": {"k": "burnHits", "v": [2.5, 3, 4]},
+      "starter": false,
+      "school": "flame",
+      "id": "flare",
+      "name": "Flare",
+      "icon": "item-flare",
+      "cost": 1,
+      "wait": 2,
+      "isAttack": true
+    },
+    {
+      "oil": 0,
+      "target": "one",
+      "hits": 1,
+      "damage": [0, 0, 0],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": {"k": "eatBurn", "v": 3},
+      "starter": false,
+      "school": "flame",
+      "id": "snuff",
+      "name": "Snuff Out",
+      "icon": "boon-pilot",
+      "cost": 1,
+      "wait": 2,
+      "isAttack": true
+    },
+    {
+      "oil": 0,
+      "target": "me",
+      "hits": 1,
+      "damage": [0, 0, 0],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": {"k": "stoke", "v": [3, 5, 8]},
+      "starter": false,
+      "school": "flame",
+      "id": "stoke",
+      "name": "Stoke",
+      "icon": "boon-hearth",
+      "cost": 1,
+      "wait": 9,
+      "isAttack": false
+    },
+    {
+      "oil": 0,
+      "target": "one",
+      "hits": 1,
+      "damage": [5, 8, 10],
+      "poise": [3, 4, 5],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": null,
+      "starter": true,
+      "school": "bell",
+      "id": "lowbell",
+      "name": "Low Bell",
+      "icon": "skill-lowbell",
+      "cost": 1,
+      "wait": 2,
+      "isAttack": true
+    },
+    {
+      "oil": 0,
+      "target": "me",
+      "hits": 1,
+      "damage": [0, 0, 0],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [8, 12, 16],
+      "heal": [2, 3, 5],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": null,
+      "starter": true,
+      "school": "bell",
+      "id": "hymn",
+      "name": "Hymn for Walking Home",
+      "icon": "skill-hymn",
+      "cost": 1,
+      "wait": 3,
+      "isAttack": false
+    },
+    {
+      "oil": 0,
+      "target": "all",
+      "hits": 1,
+      "damage": [9, 13, 18],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [1, 2, 2],
+      "exposed": [0, 0, 0],
+      "trick": null,
+      "starter": true,
+      "school": "bell",
+      "id": "carry",
+      "name": "Carry the Note",
+      "icon": "skill-carry",
+      "cost": 2,
+      "wait": 2,
+      "isAttack": true
+    },
+    {
+      "oil": 0,
+      "target": "me",
+      "hits": 1,
+      "damage": [0, 0, 0],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [0, 5, 10],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": {"k": "echo"},
+      "starter": false,
+      "school": "bell",
+      "id": "echo",
+      "name": "Room for an Echo",
+      "icon": "boon-echo",
+      "cost": 1,
+      "wait": 4,
+      "isAttack": false
+    },
+    {
+      "oil": 0,
+      "target": "all",
+      "hits": 1,
+      "damage": [3, 5, 8],
+      "poise": [2, 3, 4],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": null,
+      "starter": false,
+      "school": "bell",
+      "id": "cracked",
+      "name": "Cracked Bell",
+      "icon": "item-crackbell",
+      "cost": 1,
+      "wait": 3,
+      "isAttack": true
+    },
+    {
+      "oil": 0,
+      "target": "me",
+      "hits": 1,
+      "damage": [0, 0, 0],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [6, 10, 14],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": {"k": "effortNextTurn", "v": 1},
+      "starter": false,
+      "school": "bell",
+      "id": "descant",
+      "name": "Descant",
+      "icon": "boon-descant",
+      "cost": 1,
+      "wait": 3,
+      "isAttack": false
+    },
+    {
+      "oil": 0,
+      "target": "one",
+      "hits": 3,
+      "damage": [8, 11, 15],
+      "poise": [1, 1, 2],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": null,
+      "starter": false,
+      "school": "bell",
+      "id": "strokes",
+      "name": "Nine Strokes",
+      "icon": "boon-countin",
+      "cost": 2,
+      "wait": 3,
+      "isAttack": true
+    },
+    {
+      "oil": 0,
+      "target": "all",
+      "hits": 1,
+      "damage": [0, 0, 0],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [12, 17, 23],
+      "heal": [0, 0, 0],
+      "weak": [2, 2, 3],
+      "exposed": [0, 0, 0],
+      "trick": null,
+      "starter": false,
+      "school": "bell",
+      "id": "requiem",
+      "name": "Slow Procession",
+      "icon": "boon-procession",
+      "cost": 2,
+      "wait": 4,
+      "isAttack": false
+    },
+    {
+      "oil": 0,
+      "target": "one",
+      "hits": 1,
+      "damage": [8, 11, 15],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": {"k": "sharpTiming"},
+      "starter": true,
+      "school": "shadow",
+      "id": "thincut",
+      "name": "Thin Cut",
+      "icon": "skill-thincut",
+      "cost": 1,
+      "wait": 1,
+      "isAttack": true
+    },
+    {
+      "oil": 0,
+      "target": "me",
+      "hits": 1,
+      "damage": [0, 0, 0],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": {"k": "evade", "v": [1, 2, 2]},
+      "starter": true,
+      "school": "shadow",
+      "id": "sidestep",
+      "name": "Not Here",
+      "icon": "skill-sidestep",
+      "cost": 1,
+      "wait": 3,
+      "isAttack": false
+    },
+    {
+      "oil": 0,
+      "target": "one",
+      "hits": 1,
+      "damage": [3, 5, 9],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [1, 2, 2],
+      "exposed": [0, 0, 0],
+      "trick": null,
+      "starter": true,
+      "school": "shadow",
+      "id": "grit",
+      "name": "Pocket Grit",
+      "icon": "skill-grit",
+      "cost": 0,
+      "wait": 3,
+      "isAttack": true
+    },
+    {
+      "oil": 0,
+      "target": "one",
+      "hits": 3,
+      "damage": [4, 5, 6],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": null,
+      "starter": false,
+      "school": "shadow",
+      "id": "flurry",
+      "name": "Flurry",
+      "icon": "boon-practice",
+      "cost": 1,
+      "wait": 1,
+      "isAttack": true
+    },
+    {
+      "oil": 0,
+      "target": "one",
+      "hits": 1,
+      "damage": [9, 14, 19],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [1, 1, 2],
+      "trick": null,
+      "starter": false,
+      "school": "shadow",
+      "id": "softspot",
+      "name": "Soft Spot",
+      "icon": "boon-surgeon",
+      "cost": 1,
+      "wait": 2,
+      "isAttack": true
+    },
+    {
+      "oil": 0,
+      "target": "me",
+      "hits": 1,
+      "damage": [0, 0, 0],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": {"k": "effort", "v": [1, 1, 2]},
+      "starter": false,
+      "school": "shadow",
+      "id": "quick",
+      "name": "Quick Hands",
+      "icon": "boon-lightpack",
+      "cost": 0,
+      "wait": 3,
+      "isAttack": false
+    },
+    {
+      "oil": 0,
+      "target": "one",
+      "hits": 1,
+      "damage": [11, 16, 23],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": {"k": "doubleIfFresh"},
+      "starter": false,
+      "school": "shadow",
+      "id": "opening",
+      "name": "Opening Night",
+      "icon": "boon-introduction",
+      "cost": 1,
+      "wait": 2,
+      "isAttack": true
+    },
+    {
+      "oil": 0,
+      "target": "me",
+      "hits": 1,
+      "damage": [0, 0, 0],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [4, 7, 10],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": {"k": "nextHit", "v": [75, 100, 150]},
+      "starter": false,
+      "school": "shadow",
+      "id": "vanish",
+      "name": "Vanish",
+      "icon": "item-shawl",
+      "cost": 1,
+      "wait": 4,
+      "isAttack": false
+    }
+  ],
+  "relics": [
+    {
+      "stats": {"maxHp": 12},
+      "rules": [],
+      "quirk": null,
+      "starter": true,
+      "id": "soup",
+      "name": "A Proper Breakfast",
+      "text": "12 more health. Someone made you sit down and finish it.",
+      "rarity": 1
+    },
+    {
+      "stats": {"maxOil": 20},
+      "rules": [],
+      "quirk": null,
+      "starter": true,
+      "id": "reservoir",
+      "name": "Deep Reservoir",
+      "text": "Your lamp holds 20 more oil. It gurgles when you run.",
+      "rarity": 1
+    },
+    {
+      "stats": {"strike": 4},
+      "rules": [],
+      "quirk": null,
+      "starter": true,
+      "id": "practice",
+      "name": "Dull Practice",
+      "text": "Strike deals 4 more. You did it until it was boring.",
+      "rarity": 1
+    },
+    {
+      "stats": {"guardWard": 3},
+      "rules": [],
+      "quirk": null,
+      "starter": true,
+      "id": "visor",
+      "name": "Smoked Visor",
+      "text": "Guard gives 3 more ward. Everything looks like dusk.",
+      "rarity": 1
+    },
+    {
+      "stats": {"damage": 12},
+      "rules": [],
+      "quirk": null,
+      "starter": true,
+      "id": "whetstone",
+      "name": "Borrowed Whetstone",
+      "text": "You deal 12% more. You do mean to return it.",
+      "rarity": 1
+    },
+    {
+      "stats": {"window": 33},
+      "rules": [],
+      "quirk": null,
+      "starter": true,
+      "id": "steady",
+      "name": "Steady Hands",
+      "text": "A third more time to land a tap. You slept, for once.",
+      "rarity": 1
+    },
+    {
+      "stats": {"pocket": 2},
+      "rules": [],
+      "quirk": null,
+      "starter": false,
+      "id": "lightpack",
+      "name": "Lighter Pack",
+      "text": "Room for 2 more items. You left the blanket.",
+      "rarity": 1
+    },
+    {
+      "stats": {},
+      "rules": [["kill", {"k": "oil", "v": 3}]],
+      "quirk": null,
+      "starter": true,
+      "id": "moth",
+      "name": "Moth's Share",
+      "text": "Each foe you put down gives 3 oil.",
+      "rarity": 1
+    },
+    {
+      "stats": {},
+      "rules": [["fightWon", {"k": "heal", "v": 4}]],
+      "quirk": null,
+      "starter": true,
+      "id": "hearth",
+      "name": "Hearth Habit",
+      "text": "Heal 4 after every fight.",
+      "rarity": 1
+    },
+    {
+      "stats": {},
+      "rules": [["perfectBlock", {"k": "hurtIt", "v": 6}]],
+      "quirk": null,
+      "starter": true,
+      "id": "nettle",
+      "name": "Nettle Lining",
+      "text": "A perfect block deals 6 back. It itches, too.",
+      "rarity": 1
+    },
+    {
+      "stats": {},
+      "rules": [["fightStart", {"k": "ward", "v": 10}]],
+      "quirk": null,
+      "starter": true,
+      "id": "leadcoat",
+      "name": "Lead Coat",
+      "text": "Start each fight with 10 ward. You have stopped liking stairs.",
+      "rarity": 1
+    },
+    {
+      "stats": {},
+      "rules": [["turnStart", {"k": "ward", "v": 3}]],
+      "quirk": null,
+      "starter": false,
+      "id": "procession",
+      "name": "Slow Procession",
+      "text": "Gain 3 ward at the start of each turn.",
+      "rarity": 1
+    },
+    {
+      "stats": {},
+      "rules": [["fightStart", {"k": "effort", "v": 1}]],
+      "quirk": null,
+      "starter": true,
+      "id": "heron",
+      "name": "Heron Boots",
+      "text": "1 more effort on the first turn of a fight. Good footing.",
+      "rarity": 2
+    },
+    {
+      "stats": {},
+      "rules": [["fourthSkill", {"k": "effort", "v": 1}]],
+      "quirk": null,
+      "starter": true,
+      "id": "restless",
+      "name": "Restless Feet",
+      "text": "Every fourth skill in a fight gives back 1 effort.",
+      "rarity": 2
+    },
+    {
+      "stats": {"damage": 25, "guardWard": -3},
+      "rules": [],
+      "quirk": null,
+      "starter": false,
+      "id": "temper",
+      "name": "Short Temper",
+      "text": "You deal 25% more, and Guard gives 3 less ward. You will apologise later.",
+      "rarity": 2
+    },
+    {
+      "stats": {"damage": 40, "maxHp": -15},
+      "rules": [],
+      "quirk": null,
+      "starter": false,
+      "id": "allin",
+      "name": "Nothing Held Back",
+      "text": "You deal 40% more, with 15 less health. It is a way to live, briefly.",
+      "rarity": 2
+    },
+    {
+      "stats": {"poise": 1},
+      "rules": [],
+      "quirk": null,
+      "starter": true,
+      "id": "followthrough",
+      "name": "Follow Through",
+      "text": "Every hit does 1 more to footing.",
+      "rarity": 2
+    },
+    {
+      "stats": {},
+      "rules": [["footingBroken", {"k": "ward", "v": 9}]],
+      "quirk": null,
+      "starter": false,
+      "id": "gatepost",
+      "name": "Gatepost",
+      "text": "Breaking a foe's footing gives 9 ward. You are mostly a door now.",
+      "rarity": 2
+    },
+    {
+      "stats": {"heavy": 35},
+      "rules": [],
+      "quirk": null,
+      "starter": false,
+      "id": "fullswing",
+      "name": "Full Swing",
+      "text": "Skills that cost 2 or more deal 35% more.",
+      "rarity": 2
+    },
+    {
+      "stats": {},
+      "rules": [["guarded", {"k": "hurtAll", "v": 4}]],
+      "quirk": null,
+      "starter": false,
+      "id": "spikedplate",
+      "name": "Unfriendly Buckles",
+      "text": "Guard also deals 4 to every foe.",
+      "rarity": 2
+    },
+    {
+      "stats": {"exposed": 25},
+      "rules": [],
+      "quirk": null,
+      "starter": false,
+      "id": "surgeon",
+      "name": "Pickpocket's Eye",
+      "text": "Exposed foes take a further 25%.",
+      "rarity": 2
+    },
+    {
+      "stats": {"school-shadow": 35},
+      "rules": [],
+      "quirk": null,
+      "starter": false,
+      "id": "shedcoat",
+      "name": "Coat Off",
+      "text": "Shadow skills deal 35% more.",
+      "rarity": 2
+    },
+    {
+      "stats": {},
+      "rules": [["turnStart", {"k": "burnOne", "v": 2}]],
+      "quirk": null,
+      "starter": true,
+      "id": "pilot",
+      "name": "Pilot Light",
+      "text": "Each turn, one foe catches 2 burn.",
+      "rarity": 2
+    },
+    {
+      "stats": {},
+      "rules": [["perfectHit", {"k": "ward", "v": 2}]],
+      "quirk": null,
+      "starter": false,
+      "id": "descant",
+      "name": "Humming Along",
+      "text": "A perfect hit gives 2 ward.",
+      "rarity": 2
+    },
+    {
+      "stats": {"broken": 50},
+      "rules": [],
+      "quirk": null,
+      "starter": false,
+      "id": "countin",
+      "name": "Count Them In",
+      "text": "A foe with broken footing takes double, not half again.",
+      "rarity": 3
+    },
+    {
+      "stats": {"maxEffort": 1, "maxHp": -8},
+      "rules": [],
+      "quirk": null,
+      "starter": false,
+      "id": "hurry",
+      "name": "Bright Hurry",
+      "text": "1 more effort every turn, with 8 less health.",
+      "rarity": 3
+    },
+    {
+      "stats": {},
+      "rules": [],
+      "quirk": "revive",
+      "starter": true,
+      "id": "notyet",
+      "name": "Not Yet",
+      "text": "Once a run, a blow that would end you leaves you on a third of your health.",
+      "rarity": 3
+    },
+    {
+      "stats": {},
+      "rules": [],
+      "quirk": "thrift",
+      "starter": false,
+      "id": "thrift",
+      "name": "String and Thrift",
+      "text": "One time in three, an item is not used up.",
+      "rarity": 1
+    },
+    {
+      "stats": {},
+      "rules": [],
+      "quirk": "farHearing",
+      "starter": true,
+      "id": "longear",
+      "name": "Long Ear",
+      "text": "You hear each floor before you see it: villains, lamp and stairs are on the map.",
+      "rarity": 1
+    },
+    {
+      "stats": {},
+      "rules": [],
+      "quirk": "keepWard",
+      "starter": false,
+      "id": "shutter",
+      "name": "Half-Closed Shutter",
+      "text": "Half your ward carries over to the next turn.",
+      "rarity": 3
+    },
+    {
+      "stats": {},
+      "rules": [],
+      "quirk": "firstBlow",
+      "starter": true,
+      "id": "introduction",
+      "name": "First Impressions",
+      "text": "Your first attack in each fight deals double.",
+      "rarity": 2
+    },
+    {
+      "stats": {"choices": 1},
+      "rules": [],
+      "quirk": null,
+      "starter": false,
+      "id": "finder",
+      "name": "Finders, Keepers",
+      "text": "One more thing to choose from, every time you choose.",
+      "rarity": 2
+    },
+    {
+      "stats": {},
+      "rules": [],
+      "quirk": "burnSpreads",
+      "starter": false,
+      "id": "dryair",
+      "name": "Dry Air",
+      "text": "When a burning foe goes down, its burn jumps to the others.",
+      "rarity": 2
+    },
+    {
+      "stats": {"burn": 1},
+      "rules": [],
+      "quirk": "freeOil",
+      "starter": false,
+      "id": "bigtank",
+      "name": "Second Tank",
+      "text": "Skills cost no oil, and your burn is 1 higher.",
+      "rarity": 2
+    },
+    {
+      "stats": {},
+      "rules": [],
+      "quirk": "twoLessons",
+      "starter": false,
+      "id": "workbench",
+      "name": "Bench Rules",
+      "text": "At a lamp, you may practise two skills instead of one.",
+      "rarity": 3
+    },
+    {
+      "stats": {},
+      "rules": [],
+      "quirk": "bellRefund",
+      "starter": false,
+      "id": "echo",
+      "name": "Second Bell",
+      "text": "The first bell skill you use each turn gives back 1 effort.",
+      "rarity": 3
+    }
+  ],
+  "items": [
+    {
+      "id": "loaf",
+      "name": "Heel of Barley Loaf",
+      "text": "Heal 14. Better than it looks, which is lucky.",
+      "use": {"k": "heal", "v": 14},
+      "worksOnMap": true,
+      "worksInFight": true,
+      "needsTarget": false
+    },
+    {
+      "id": "tonic",
+      "name": "Night Tonic",
+      "text": "Heal 26. Tastes like a railing.",
+      "use": {"k": "heal", "v": 26},
+      "worksOnMap": true,
+      "worksInFight": true,
+      "needsTarget": false
+    },
+    {
+      "id": "linen",
+      "name": "Salt and Clean Linen",
+      "text": "Heal 8 and shed every ailment.",
+      "use": {"k": "cleanse", "v": 8},
+      "worksOnMap": false,
+      "worksInFight": true,
+      "needsTarget": false
+    },
+    {
+      "id": "flask",
+      "name": "Flask of Lamp Oil",
+      "text": "Gain 20 oil. The label says do not drink, twice.",
+      "use": {"k": "oil", "v": 20},
+      "worksOnMap": true,
+      "worksInFight": true,
+      "needsTarget": false
+    },
+    {
+      "id": "firejar",
+      "name": "Fire Jar",
+      "text": "6 burn on every foe.",
+      "use": {"k": "burnAll", "v": 6},
+      "worksOnMap": false,
+      "worksInFight": true,
+      "needsTarget": false
+    },
+    {
+      "id": "shot",
+      "name": "Foundry Shot",
+      "text": "Deal 24 to one foe. Heavy, plain, final.",
+      "use": {"k": "hurt", "v": 24},
+      "worksOnMap": false,
+      "worksInFight": true,
+      "needsTarget": true
+    },
+    {
+      "id": "sandbag",
+      "name": "Sock of Wet Sand",
+      "text": "Every foe is weak for 2 turns.",
+      "use": {"k": "weakAll", "v": 2},
+      "worksOnMap": false,
+      "worksInFight": true,
+      "needsTarget": false
+    },
+    {
+      "id": "crackbell",
+      "name": "Cracked Handbell",
+      "text": "4 to every foe's footing. It only rings the once.",
+      "use": {"k": "poiseAll", "v": 4},
+      "worksOnMap": false,
+      "worksInFight": true,
+      "needsTarget": false
+    },
+    {
+      "id": "chalk",
+      "name": "Tally Chalk",
+      "text": "One foe is exposed for 3 turns.",
+      "use": {"k": "expose", "v": 3},
+      "worksOnMap": false,
+      "worksInFight": true,
+      "needsTarget": true
+    },
+    {
+      "id": "stub",
+      "name": "Saint's Candle Stub",
+      "text": "Gain 16 ward.",
+      "use": {"k": "ward", "v": 16},
+      "worksOnMap": false,
+      "worksInFight": true,
+      "needsTarget": false
+    },
+    {
+      "id": "shawl",
+      "name": "Grey Shawl",
+      "text": "The next 2 hits miss you.",
+      "use": {"k": "evade", "v": 2},
+      "worksOnMap": false,
+      "worksInFight": true,
+      "needsTarget": false
+    },
+    {
+      "id": "map",
+      "name": "Surveyor's Sketch",
+      "text": "Shows the whole floor. The handwriting is worried.",
+      "use": {"k": "reveal"},
+      "worksOnMap": true,
+      "worksInFight": false,
+      "needsTarget": false
+    }
+  ],
+  "villains": [
+    {
+      "angry": [],
+      "id": "nipper",
+      "name": "Sump Nipper",
+      "region": 1,
+      "size": 1,
+      "hp": 31,
+      "poise": 2,
+      "moves": [
+        {
+          "kind": "attack",
+          "damage": 8,
+          "hits": 1,
+          "tempo": "quick",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Nip",
+          "text": "Means to nip your ankle."
+        },
+        {
+          "kind": "attack",
+          "damage": 8,
+          "hits": 1,
+          "tempo": "quick",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Nip",
+          "text": "Means to nip your ankle."
+        },
+        {
+          "kind": "brace",
+          "damage": 0,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 8,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Scurry",
+          "text": "Looks for somewhere to be small."
+        }
+      ],
+      "isBoss": false
+    },
+    {
+      "angry": [],
+      "id": "spitter",
+      "name": "Gutter Spitter",
+      "region": 1,
+      "size": 1,
+      "hp": 42,
+      "poise": 3,
+      "moves": [
+        {
+          "kind": "attack",
+          "damage": 9,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Spit",
+          "text": "Fills its cheeks."
+        },
+        {
+          "kind": "attack",
+          "damage": 7,
+          "hits": 1,
+          "tempo": "slow",
+          "heavy": false,
+          "weak": 1,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Long Dribble",
+          "text": "Gathers something thicker."
+        }
+      ],
+      "isBoss": false
+    },
+    {
+      "angry": [],
+      "id": "reader",
+      "name": "Drip Reader",
+      "region": 1,
+      "size": 1,
+      "hp": 45,
+      "poise": 3,
+      "moves": [
+        {
+          "kind": "rouse",
+          "damage": 0,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 2,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Foretell",
+          "text": "Reads your name in the drips."
+        },
+        {
+          "kind": "attack",
+          "damage": 10,
+          "hits": 1,
+          "tempo": "quick",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Cold Drop",
+          "text": "Lets one cold drop fall your way."
+        }
+      ],
+      "isBoss": false
+    },
+    {
+      "angry": [],
+      "id": "hound",
+      "name": "Lockside Hound",
+      "region": 1,
+      "size": 2,
+      "hp": 67,
+      "poise": 4,
+      "moves": [
+        {
+          "kind": "attack",
+          "damage": 10,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Worry",
+          "text": "Lowers its head to bite."
+        },
+        {
+          "kind": "attack",
+          "damage": 10,
+          "hits": 1,
+          "tempo": "quick",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Worry",
+          "text": "Lowers its head to bite."
+        },
+        {
+          "kind": "attack",
+          "damage": 16,
+          "hits": 1,
+          "tempo": "slow",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Bowl Over",
+          "text": "Crouches to charge."
+        }
+      ],
+      "isBoss": false
+    },
+    {
+      "angry": [],
+      "id": "thief",
+      "name": "Wick Thief",
+      "region": 1,
+      "size": 2,
+      "hp": 59,
+      "poise": 3,
+      "moves": [
+        {
+          "kind": "attack",
+          "damage": 9,
+          "hits": 1,
+          "tempo": "quick",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 4,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Siphon",
+          "text": "Reaches for your lamp."
+        },
+        {
+          "kind": "attack",
+          "damage": 7,
+          "hits": 2,
+          "tempo": "quick",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Snatch",
+          "text": "Reaches with the other hand."
+        },
+        {
+          "kind": "brace",
+          "damage": 0,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 17,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Duck Away",
+          "text": "Hugs its bottle."
+        }
+      ],
+      "isBoss": false
+    },
+    {
+      "angry": [],
+      "id": "eel",
+      "name": "Rope Eel",
+      "region": 1,
+      "size": 2,
+      "hp": 73,
+      "poise": 4,
+      "moves": [
+        {
+          "kind": "ready",
+          "damage": 0,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Coil",
+          "text": "Coils up. The next one will hurt."
+        },
+        {
+          "kind": "attack",
+          "damage": 21,
+          "hits": 1,
+          "tempo": "slow",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Clamp",
+          "text": "Opens its mouth, and keeps opening it."
+        }
+      ],
+      "isBoss": false
+    },
+    {
+      "angry": [],
+      "id": "bailiff",
+      "name": "Moss Bailiff",
+      "region": 1,
+      "size": 3,
+      "hp": 101,
+      "poise": 5,
+      "moves": [
+        {
+          "kind": "attack",
+          "damage": 11,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Serve Notice",
+          "text": "Raises one heavy hand."
+        },
+        {
+          "kind": "ready",
+          "damage": 0,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Raise Both Arms",
+          "text": "Lifts both arms. Break its footing or brace."
+        },
+        {
+          "kind": "attack",
+          "damage": 31,
+          "hits": 1,
+          "tempo": "slow",
+          "heavy": true,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Evict",
+          "text": "Brings both arms down."
+        }
+      ],
+      "isBoss": false
+    },
+    {
+      "angry": [
+        {
+          "kind": "attack",
+          "damage": 11,
+          "hits": 1,
+          "tempo": "quick",
+          "heavy": false,
+          "weak": 1,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Undertow",
+          "text": "Breathes in, and the water comes too."
+        },
+        {
+          "kind": "attack",
+          "damage": 7,
+          "hits": 3,
+          "tempo": "quick",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "High Water",
+          "text": "The whole room rises, three times."
+        },
+        {
+          "kind": "attack",
+          "damage": 15,
+          "hits": 1,
+          "tempo": "quick",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Crank",
+          "text": "Swings the iron crank, faster."
+        },
+        {
+          "kind": "ready",
+          "damage": 0,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Hold the Valve",
+          "text": "The pipes begin to knock."
+        },
+        {
+          "kind": "attack",
+          "damage": 30,
+          "hits": 1,
+          "tempo": "slow",
+          "heavy": true,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Burst Main",
+          "text": "The pipes let go."
+        }
+      ],
+      "id": "penstock",
+      "name": "Old Mother Penstock",
+      "region": 1,
+      "size": 9,
+      "hp": 258,
+      "poise": 7,
+      "moves": [
+        {
+          "kind": "attack",
+          "damage": 12,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Crank",
+          "text": "Swings the iron crank."
+        },
+        {
+          "kind": "attack",
+          "damage": 8,
+          "hits": 2,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Open the Gate",
+          "text": "Hauls a gate up. Two waves."
+        },
+        {
+          "kind": "call",
+          "damage": 0,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": "nipper",
+          "name": "Call to Supper",
+          "text": "Bangs a pipe. Something small is on its way."
+        },
+        {
+          "kind": "ready",
+          "damage": 0,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Hold the Valve",
+          "text": "The pipes begin to knock."
+        },
+        {
+          "kind": "attack",
+          "damage": 30,
+          "hits": 1,
+          "tempo": "slow",
+          "heavy": true,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Burst Main",
+          "text": "The pipes let go."
+        }
+      ],
+      "isBoss": true
+    },
+    {
+      "angry": [],
+      "id": "choir",
+      "name": "Knuckle Choir",
+      "region": 2,
+      "size": 1,
+      "hp": 70,
+      "poise": 3,
+      "moves": [
+        {
+          "kind": "attack",
+          "damage": 7,
+          "hits": 2,
+          "tempo": "quick",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Rap",
+          "text": "Raps for attention, twice."
+        },
+        {
+          "kind": "attack",
+          "damage": 7,
+          "hits": 2,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Rap",
+          "text": "Raps for attention, twice."
+        }
+      ],
+      "isBoss": false
+    },
+    {
+      "angry": [],
+      "id": "notary",
+      "name": "Dust Notary",
+      "region": 2,
+      "size": 1,
+      "hp": 96,
+      "poise": 3,
+      "moves": [
+        {
+          "kind": "attack",
+          "damage": 12,
+          "hits": 1,
+          "tempo": "slow",
+          "heavy": false,
+          "weak": 2,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Blot",
+          "text": "Shakes out its sleeve."
+        },
+        {
+          "kind": "attack",
+          "damage": 6,
+          "hits": 3,
+          "tempo": "quick",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Fine Print",
+          "text": "Flicks three pages."
+        }
+      ],
+      "isBoss": false
+    },
+    {
+      "angry": [],
+      "id": "goose",
+      "name": "Barrow Goose",
+      "region": 2,
+      "size": 2,
+      "hp": 134,
+      "poise": 4,
+      "moves": [
+        {
+          "kind": "attack",
+          "damage": 18,
+          "hits": 1,
+          "tempo": "quick",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Beak",
+          "text": "Stretches its neck out, very level."
+        },
+        {
+          "kind": "attack",
+          "damage": 10,
+          "hits": 2,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Wings",
+          "text": "Spreads both wings."
+        },
+        {
+          "kind": "rouse",
+          "damage": 0,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 4,
+          "calls": null,
+          "name": "Hiss",
+          "text": "Hisses. It means it more every time."
+        }
+      ],
+      "isBoss": false
+    },
+    {
+      "angry": [],
+      "id": "fletcher",
+      "name": "Rib Fletcher",
+      "region": 2,
+      "size": 2,
+      "hp": 115,
+      "poise": 3,
+      "moves": [
+        {
+          "kind": "attack",
+          "damage": 20,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Loose",
+          "text": "Draws a long pale arrow."
+        },
+        {
+          "kind": "attack",
+          "damage": 16,
+          "hits": 1,
+          "tempo": "quick",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Loose",
+          "text": "Has another ready already."
+        },
+        {
+          "kind": "brace",
+          "damage": 0,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 29,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Withdraw",
+          "text": "Looks for somewhere else to stand."
+        }
+      ],
+      "isBoss": false
+    },
+    {
+      "angry": [],
+      "id": "sleeper",
+      "name": "Shelf Sleeper",
+      "region": 2,
+      "size": 2,
+      "hp": 154,
+      "poise": 4,
+      "moves": [
+        {
+          "kind": "rest",
+          "damage": 0,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Asleep",
+          "text": "Asleep. One eye is open."
+        },
+        {
+          "kind": "ready",
+          "damage": 0,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Stirring",
+          "text": "Starts to sit up."
+        },
+        {
+          "kind": "attack",
+          "damage": 33,
+          "hits": 1,
+          "tempo": "slow",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Wake Badly",
+          "text": "Sits up fast, both arms out."
+        }
+      ],
+      "isBoss": false
+    },
+    {
+      "angry": [],
+      "id": "sexton",
+      "name": "Quiet Sexton",
+      "region": 2,
+      "size": 2,
+      "hp": 128,
+      "poise": 4,
+      "moves": [
+        {
+          "kind": "call",
+          "damage": 0,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": "choir",
+          "name": "Wake the Row",
+          "text": "Taps the shelves. A Knuckle Choir will rise."
+        },
+        {
+          "kind": "attack",
+          "damage": 16,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Spade",
+          "text": "Turns the spade edge on."
+        },
+        {
+          "kind": "attack",
+          "damage": 16,
+          "hits": 1,
+          "tempo": "slow",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Spade",
+          "text": "Turns the spade edge on."
+        }
+      ],
+      "isBoss": false
+    },
+    {
+      "angry": [],
+      "id": "kindly",
+      "name": "Kindly Light",
+      "region": 2,
+      "size": 2,
+      "hp": 122,
+      "poise": 4,
+      "moves": [
+        {
+          "kind": "rouse",
+          "damage": 0,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 2,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Beckon",
+          "text": "Glows a little warmer."
+        },
+        {
+          "kind": "attack",
+          "damage": 16,
+          "hits": 1,
+          "tempo": "slow",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 5,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Gutter",
+          "text": "Leans in to share your flame."
+        }
+      ],
+      "isBoss": false
+    },
+    {
+      "angry": [],
+      "id": "porter",
+      "name": "Crypt Porter",
+      "region": 2,
+      "size": 3,
+      "hp": 211,
+      "poise": 7,
+      "moves": [
+        {
+          "kind": "attack",
+          "damage": 21,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Lift",
+          "text": "Reaches out to move you like furniture."
+        },
+        {
+          "kind": "attack",
+          "damage": 13,
+          "hits": 2,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Clear the Way",
+          "text": "Turns full circle, twice."
+        },
+        {
+          "kind": "brace",
+          "damage": 0,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 34,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Square Up",
+          "text": "Sets the coffin lid in front."
+        }
+      ],
+      "isBoss": false
+    },
+    {
+      "angry": [
+        {
+          "kind": "attack",
+          "damage": 7,
+          "hits": 4,
+          "tempo": "quick",
+          "heavy": false,
+          "weak": 1,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Loose Leaves",
+          "text": "Every drawer opens."
+        },
+        {
+          "kind": "ready",
+          "damage": 0,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Take Down the Ledger",
+          "text": "Takes down a very large ledger."
+        },
+        {
+          "kind": "attack",
+          "damage": 51,
+          "hits": 1,
+          "tempo": "slow",
+          "heavy": true,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Final Notice",
+          "text": "Drops it from a height."
+        },
+        {
+          "kind": "attack",
+          "damage": 23,
+          "hits": 1,
+          "tempo": "quick",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Stamp",
+          "text": "Inks the great stamp."
+        },
+        {
+          "kind": "brace",
+          "damage": 0,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 43,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Misfile",
+          "text": "Closes the book."
+        }
+      ],
+      "id": "registrar",
+      "name": "The Last Registrar",
+      "region": 2,
+      "size": 9,
+      "hp": 538,
+      "poise": 9,
+      "moves": [
+        {
+          "kind": "attack",
+          "damage": 16,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 1,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Citation",
+          "text": "Reads out your row."
+        },
+        {
+          "kind": "attack",
+          "damage": 22,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Stamp",
+          "text": "Inks the great stamp."
+        },
+        {
+          "kind": "call",
+          "damage": 0,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": "choir",
+          "name": "Call Witnesses",
+          "text": "Clears its throat. A Knuckle Choir will rise."
+        },
+        {
+          "kind": "attack",
+          "damage": 8,
+          "hits": 3,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Carbon Copy",
+          "text": "The same again, in triplicate."
+        }
+      ],
+      "isBoss": true
+    },
+    {
+      "angry": [],
+      "id": "mite",
+      "name": "Cinder Mite",
+      "region": 3,
+      "size": 1,
+      "hp": 129,
+      "poise": 3,
+      "moves": [
+        {
+          "kind": "attack",
+          "damage": 10,
+          "hits": 2,
+          "tempo": "quick",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Singe",
+          "text": "Scuttles in, glowing at the edges."
+        },
+        {
+          "kind": "attack",
+          "damage": 12,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 2,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Catch Light",
+          "text": "Glows white."
+        }
+      ],
+      "isBoss": false
+    },
+    {
+      "angry": [],
+      "id": "bellows",
+      "name": "Bellows Imp",
+      "region": 3,
+      "size": 1,
+      "hp": 167,
+      "poise": 4,
+      "moves": [
+        {
+          "kind": "attack",
+          "damage": 16,
+          "hits": 1,
+          "tempo": "slow",
+          "heavy": false,
+          "weak": 1,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Gust",
+          "text": "Breathes in."
+        },
+        {
+          "kind": "attack",
+          "damage": 22,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Hot Breath",
+          "text": "Wheezes. Hot air."
+        }
+      ],
+      "isBoss": false
+    },
+    {
+      "angry": [],
+      "id": "slinger",
+      "name": "Rivet Slinger",
+      "region": 3,
+      "size": 2,
+      "hp": 205,
+      "poise": 4,
+      "moves": [
+        {
+          "kind": "attack",
+          "damage": 25,
+          "hits": 1,
+          "tempo": "quick",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Hot Rivet",
+          "text": "Whirls the sling."
+        },
+        {
+          "kind": "attack",
+          "damage": 10,
+          "hits": 3,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Whole Handful",
+          "text": "Throws a whole handful."
+        }
+      ],
+      "isBoss": false
+    },
+    {
+      "angry": [],
+      "id": "hoist",
+      "name": "Chain Hoist",
+      "region": 3,
+      "size": 2,
+      "hp": 243,
+      "poise": 5,
+      "moves": [
+        {
+          "kind": "attack",
+          "damage": 16,
+          "hits": 1,
+          "tempo": "quick",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 2,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Reel",
+          "text": "Swings the hook."
+        },
+        {
+          "kind": "attack",
+          "damage": 31,
+          "hits": 1,
+          "tempo": "slow",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Drop the Load",
+          "text": "Lets go of something heavy."
+        }
+      ],
+      "isBoss": false
+    },
+    {
+      "angry": [],
+      "id": "mould",
+      "name": "Mould Man",
+      "region": 3,
+      "size": 2,
+      "hp": 266,
+      "poise": 5,
+      "moves": [
+        {
+          "kind": "attack",
+          "damage": 23,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Press",
+          "text": "Leans its weight toward you."
+        },
+        {
+          "kind": "attack",
+          "damage": 25,
+          "hits": 1,
+          "tempo": "slow",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Press",
+          "text": "Leans its weight toward you."
+        },
+        {
+          "kind": "mend",
+          "damage": 0,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 37,
+          "might": 0,
+          "calls": null,
+          "name": "Recast",
+          "text": "Starts to set again. It will mend itself."
+        }
+      ],
+      "isBoss": false
+    },
+    {
+      "angry": [],
+      "id": "triphammer",
+      "name": "Trip Hammer",
+      "region": 3,
+      "size": 2,
+      "hp": 236,
+      "poise": 5,
+      "moves": [
+        {
+          "kind": "attack",
+          "damage": 17,
+          "hits": 1,
+          "tempo": "quick",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Small Beat",
+          "text": "Taps. Counts one."
+        },
+        {
+          "kind": "attack",
+          "damage": 48,
+          "hits": 1,
+          "tempo": "slow",
+          "heavy": true,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Large Beat",
+          "text": "Counts two. Brace, or break it."
+        }
+      ],
+      "isBoss": false
+    },
+    {
+      "angry": [],
+      "id": "hauler",
+      "name": "Slag Hauler",
+      "region": 3,
+      "size": 3,
+      "hp": 365,
+      "poise": 8,
+      "moves": [
+        {
+          "kind": "attack",
+          "damage": 28,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Ladle",
+          "text": "Draws the long ladle back."
+        },
+        {
+          "kind": "attack",
+          "damage": 19,
+          "hits": 1,
+          "tempo": "slow",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 3,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Tip the Pot",
+          "text": "Tilts the pot."
+        },
+        {
+          "kind": "brace",
+          "damage": 0,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 51,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Set Down",
+          "text": "Puts the pot between you."
+        }
+      ],
+      "isBoss": false
+    },
+    {
+      "angry": [
+        {
+          "kind": "attack",
+          "damage": 16,
+          "hits": 3,
+          "tempo": "quick",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Clear the Floor",
+          "text": "Sweeps every tile beside him."
+        },
+        {
+          "kind": "attack",
+          "damage": 21,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 1,
+          "burn": 0,
+          "oil": 6,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Lights Out",
+          "text": "Closes his fist. Every lamp dims."
+        },
+        {
+          "kind": "ready",
+          "damage": 0,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Shoulder the Maul",
+          "text": "Takes the long way up."
+        },
+        {
+          "kind": "attack",
+          "damage": 64,
+          "hits": 1,
+          "tempo": "slow",
+          "heavy": true,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Quitting Time",
+          "text": "Brings it all the way down."
+        },
+        {
+          "kind": "attack",
+          "damage": 31,
+          "hits": 1,
+          "tempo": "quick",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Maul",
+          "text": "Shoulders the maul."
+        }
+      ],
+      "id": "foreman",
+      "name": "The Unlit Foreman",
+      "region": 3,
+      "size": 9,
+      "hp": 980,
+      "poise": 11,
+      "moves": [
+        {
+          "kind": "attack",
+          "damage": 29,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Maul",
+          "text": "Shoulders the maul."
+        },
+        {
+          "kind": "attack",
+          "damage": 17,
+          "hits": 1,
+          "tempo": "slow",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 4,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Pour",
+          "text": "Signals the pour."
+        },
+        {
+          "kind": "attack",
+          "damage": 17,
+          "hits": 2,
+          "tempo": "quick",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": null,
+          "name": "Inspection",
+          "text": "Points at the floor, twice."
+        },
+        {
+          "kind": "call",
+          "damage": 0,
+          "hits": 1,
+          "tempo": "steady",
+          "heavy": false,
+          "weak": 0,
+          "exposed": 0,
+          "burn": 0,
+          "oil": 0,
+          "ward": 0,
+          "heal": 0,
+          "might": 0,
+          "calls": "mite",
+          "name": "Overtime",
+          "text": "Blows the whistle. A Cinder Mite clocks on."
+        }
+      ],
+      "isBoss": true
+    }
+  ],
+  "regions": [
+    {
+      "id": 1,
+      "name": "The Cisterns",
+      "line": "The city drinks from here and prefers not to think about it.",
+      "floors": [
+        ["The First Landing", "The stairs end and the dripping begins. Behind you, somebody closes the hatch as kindly as a hatch can be closed."],
+        ["Low Water", "The ceiling has come down to meet you. Old rings on the walls show where boats were tied, back when this was a street."],
+        [
+          "The Great Sluice",
+          "A gate the height of a church, and someone sitting in front of it. She has kept the water in all these years. No one said thank you."
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "name": "The Ossuary",
+      "line": "Everyone the city ran out of room for, filed by date.",
+      "floors": [
+        ["The Long Shelves", "Dry air at last. The shelves run on past your light, full on both sides, all of them labelled by somebody who cared."],
+        ["The Quiet Rows", "Your footsteps come back a moment late, as if someone were trying them on. Ahead, a light you did not light."],
+        ["The Reading Room", "One desk, one ledger, one chair pulled close. The clerk looks up, finds your page, and uncaps the ink."]
+      ]
+    },
+    {
+      "id": 3,
+      "name": "The Foundry",
+      "line": "It made every lamp in the city. Then it was asked to stop.",
+      "floors": [
+        ["The Cold Gate", "Warmth, which you had missed, and a glow, which you had not. The time clock by the gate is still running. You are late."],
+        ["The Casting Floor", "Channels of dull red cross the floor like a map of somewhere worse. Every tool is hung up. Every hook is swinging."],
+        ["The Ninth Lamp", "It is smaller than you expected. A great shape stands over it with its back to you, the way you stand over something you broke."]
+      ]
+    }
+  ],
+  "lastFloor": 9,
+  "checks": [
+    {
+      "id": "wishingtank",
+      "region": 1,
+      "title": "The Wishing Tank",
+      "text": "Coins wink at the bottom of a black tank, and among them a sealed flask. People wished hard here. Nobody has come back to say how it went.",
+      "ways": [
+        {
+          "label": "Reach in for the flask",
+          "ability": "hands",
+          "target": 11,
+          "oil": 0,
+          "good": {
+            "text": "Your arm goes numb to the shoulder. The flask is full.",
+            "effects": [{"k": "item", "v": "flask"}, {"k": "embers", "v": 4}],
+            "summary": "Gain Flask of Lamp Oil, gain 4 embers."
+          },
+          "bad": {
+            "text": "The cold has teeth. You come up with a coin and no feeling in your fingers.",
+            "effects": [{"k": "hurt", "v": 6}, {"k": "embers", "v": 2}],
+            "summary": "Lose 6 health, gain 2 embers."
+          }
+        },
+        {
+          "label": "Make a wish and mean it",
+          "ability": "nerve",
+          "target": 14,
+          "oil": 0,
+          "good": {"text": "It sinks without a ripple. Something decides you meant it.", "effects": [{"k": "relic"}], "summary": "Choose a relic."},
+          "bad": {"text": "The tank keeps your wish, and a little of your warmth.", "effects": [{"k": "hurt", "v": 8}], "summary": "Lose 8 health."}
+        },
+        {
+          "label": "Leave the wishes to their owners",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {"text": "You step around the damp coins. It seems polite.", "effects": [], "summary": "Nothing changes."},
+          "bad": null
+        }
+      ]
+    },
+    {
+      "id": "twocups",
+      "region": 1,
+      "title": "Two Cups",
+      "text": "The lockkeeper's table is laid for two, and the tea is still warm. One chair is pulled out. The lamp beside it has a little oil left.",
+      "ways": [
+        {
+          "label": "Smell the tea, then drink it",
+          "ability": "wits",
+          "target": 9,
+          "oil": 0,
+          "good": {"text": "Too much sugar. It is the kindest thing to happen all day.", "effects": [{"k": "heal", "v": 16}], "summary": "Heal 16."},
+          "bad": {"text": "It was not tea, and it had been waiting some time.", "effects": [{"k": "hurt", "v": 7}], "summary": "Lose 7 health."}
+        },
+        {
+          "label": "Pour out the lamp",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {"text": "The room gets darker behind you. You push the chair in.", "effects": [{"k": "oil", "v": 12}], "summary": "Gain 12 oil."},
+          "bad": null
+        }
+      ]
+    },
+    {
+      "id": "grate",
+      "region": 1,
+      "title": "A Voice Under the Grate",
+      "text": "\"Is it light up there?\" someone asks, from below a grate you could not lift. The voice is patient. It has asked this before.",
+      "ways": [
+        {
+          "label": "Pour some light down",
+          "ability": null,
+          "target": 0,
+          "oil": 14,
+          "good": {"text": "\"Oh,\" says the voice. \"It is just how I left it.\"", "effects": [{"k": "skill"}], "summary": "Choose a skill."},
+          "bad": null
+        },
+        {
+          "label": "Ask it the way",
+          "ability": "nerve",
+          "target": 10,
+          "oil": 0,
+          "good": {"text": "It tells you everything, and quietly.", "effects": [{"k": "reveal"}, {"k": "oil", "v": 6}], "summary": "See the whole floor, gain 6 oil."},
+          "bad": {
+            "text": "It tells you everything, loudly. Something else was listening.",
+            "effects": [{"k": "reveal"}, {"k": "foes", "v": ["hound"]}],
+            "summary": "See the whole floor, Lockside Hound attacks."
+          }
+        },
+        {
+          "label": "Say yes, and keep walking",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {"text": "\"Good,\" it says. You walk a little faster.", "effects": [], "summary": "Nothing changes."},
+          "bad": null
+        }
+      ]
+    },
+    {
+      "id": "waterline",
+      "region": 1,
+      "title": "The Painted Waterline",
+      "text": "Flood marks climb the wall, each with a year and a list of names. The highest is above your head. Below it, someone has drawn a small duck.",
+      "ways": [
+        {
+          "label": "Read every name",
+          "ability": null,
+          "target": 0,
+          "oil": 10,
+          "good": {"text": "It takes a while. You stand a little straighter after.", "effects": [{"k": "maxHp", "v": 5}], "summary": "5 more full health."},
+          "bad": null
+        },
+        {
+          "label": "Work out where the next flood comes in",
+          "ability": "wits",
+          "target": 12,
+          "oil": 0,
+          "good": {
+            "text": "There is a dry cupboard, exactly where you would have put one.",
+            "effects": [{"k": "item", "v": null}, {"k": "item", "v": null}],
+            "summary": "Gain an item, gain an item."
+          },
+          "bad": {"text": "You were nearly right, and you are wet to the knee.", "effects": [{"k": "hurt", "v": 4}], "summary": "Lose 4 health."}
+        },
+        {
+          "label": "Touch the duck for luck",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {"text": "The paint is worn smooth there. You are not the first.", "effects": [{"k": "heal", "v": 5}], "summary": "Heal 5."},
+          "bad": null
+        }
+      ]
+    },
+    {
+      "id": "supper",
+      "region": 1,
+      "title": "Nippers at Supper",
+      "text": "Three Sump Nippers sit round two loaves, waiting for the smallest to finish chewing. They have better manners than the Guild.",
+      "ways": [
+        {
+          "label": "Lift a loaf while they chew",
+          "ability": "hands",
+          "target": 12,
+          "oil": 0,
+          "good": {
+            "text": "The smallest one saw. It has decided to respect you.",
+            "effects": [{"k": "item", "v": "loaf"}, {"k": "item", "v": "loaf"}],
+            "summary": "Gain Heel of Barley Loaf, gain Heel of Barley Loaf."
+          },
+          "bad": {
+            "text": "They object, as a group.",
+            "effects": [{"k": "item", "v": "loaf"}, {"k": "foes", "v": ["nipper", "nipper", "nipper"]}],
+            "summary": "Gain Heel of Barley Loaf, 3 villains attack."
+          }
+        },
+        {
+          "label": "Trade them some light for a map",
+          "ability": null,
+          "target": 0,
+          "oil": 8,
+          "good": {
+            "text": "They confer. One of them draws a map in the wet.",
+            "effects": [{"k": "reveal"}, {"k": "embers", "v": 5}],
+            "summary": "See the whole floor, gain 5 embers."
+          },
+          "bad": null
+        },
+        {
+          "label": "Let them eat",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {"text": "The smallest one waves.", "effects": [], "summary": "Nothing changes."},
+          "bad": null
+        }
+      ]
+    },
+    {
+      "id": "brokenstair",
+      "region": 1,
+      "title": "The Broken Stair",
+      "text": "Nine steps, then a gap, then nine more. A knotted rope hangs on the far side. Whoever tied it left a pack up there.",
+      "ways": [
+        {
+          "label": "Jump for the rope",
+          "ability": "might",
+          "target": 12,
+          "oil": 0,
+          "good": {"text": "You land it. There is nobody to tell.", "effects": [{"k": "relic"}], "summary": "Choose a relic."},
+          "bad": {"text": "You find out how deep the gap is. Medium.", "effects": [{"k": "hurt", "v": 9}], "summary": "Lose 9 health."}
+        },
+        {
+          "label": "Hook the pack across",
+          "ability": "hands",
+          "target": 10,
+          "oil": 0,
+          "good": {"text": "It swings over like it had been waiting.", "effects": [{"k": "item", "v": null}], "summary": "Gain an item."},
+          "bad": {"text": "It swings, thinks about it, and goes down the gap.", "effects": [], "summary": "Nothing changes."}
+        },
+        {
+          "label": "Turn back",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {"text": "The rope sways a little, as if it understood.", "effects": [], "summary": "Nothing changes."},
+          "bad": null
+        }
+      ]
+    },
+    {
+      "id": "cork",
+      "region": 1,
+      "title": "A Cork the Size of a Door",
+      "text": "Somebody has stopped a hole in the wall with an enormous cork. It hums. A chalk note reads: DO NOT. The rest has washed off.",
+      "ways": [
+        {
+          "label": "Pull it",
+          "ability": "might",
+          "target": 13,
+          "oil": 0,
+          "good": {
+            "text": "Old lamp oil, a whole cellar of it. You fill everything you own.",
+            "effects": [{"k": "oil", "v": 40}, {"k": "embers", "v": 5}],
+            "summary": "Gain 40 oil, gain 5 embers."
+          },
+          "bad": {"text": "The rest of the note probably said EEL.", "effects": [{"k": "foes", "v": ["eel", "nipper"]}], "summary": "2 villains attack."}
+        },
+        {
+          "label": "Listen until you know what it is humming",
+          "ability": "wits",
+          "target": 11,
+          "oil": 0,
+          "good": {"text": "It is a working song. You had been doing that swing wrong for years.", "effects": [{"k": "practise"}], "summary": "Practise a skill."},
+          "bad": {"text": "It is not a song. You have a headache now.", "effects": [{"k": "hurt", "v": 4}], "summary": "Lose 4 health."}
+        },
+        {
+          "label": "Do not",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {"text": "You do not. It goes on humming.", "effects": [], "summary": "Nothing changes."},
+          "bad": null
+        }
+      ]
+    },
+    {
+      "id": "colleague",
+      "region": 1,
+      "title": "The One Before You",
+      "text": "A lamplighter sits against the wall with a cold lamp, quite at peace and long past hurry. Same badge as yours. Their notebook is open beside them.",
+      "ways": [
+        {
+          "label": "Sit with them a while",
+          "ability": null,
+          "target": 0,
+          "oil": 12,
+          "good": {"text": "You talk about the job. It helps one of you.", "effects": [{"k": "practise"}], "summary": "Practise a skill."},
+          "bad": null
+        },
+        {
+          "label": "Finish the page they were writing",
+          "ability": "nerve",
+          "target": 13,
+          "oil": 0,
+          "good": {"text": "You know the last line. You both did.", "effects": [{"k": "skill"}, {"k": "embers", "v": 6}], "summary": "Choose a skill, gain 6 embers."},
+          "bad": {"text": "You cannot find the word. Neither could they.", "effects": [{"k": "hurt", "v": 5}], "summary": "Lose 5 health."}
+        },
+        {
+          "label": "Take what is in the lamp",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {"text": "They would have done the same. You hope they did.", "effects": [{"k": "oil", "v": 14}], "summary": "Gain 14 oil."},
+          "bad": null
+        }
+      ]
+    },
+    {
+      "id": "drawer",
+      "region": 2,
+      "title": "The Drawer With Your Name",
+      "text": "The shelves here have drawers, and the drawers have labels. One is yours. It is spelled correctly, which has never happened before.",
+      "ways": [
+        {
+          "label": "Open it",
+          "ability": "nerve",
+          "target": 13,
+          "oil": 0,
+          "good": {"text": "Empty, except for a note, \"Not needed yet,\" and something wrapped in it.", "effects": [{"k": "relic"}], "summary": "Choose a relic."},
+          "bad": {"text": "Empty, and exactly your size.", "effects": [{"k": "maxHp", "v": -4}], "summary": "Lose 4 of your full health for good."}
+        },
+        {
+          "label": "Alter the label so it is nobody",
+          "ability": "hands",
+          "target": 12,
+          "oil": 0,
+          "good": {"text": "The drawer slides shut, confused.", "effects": [{"k": "maxHp", "v": 6}], "summary": "6 more full health."},
+          "bad": {
+            "text": "You misspell it as somebody else. Somebody else knocks.",
+            "effects": [{"k": "foes", "v": ["notary", "choir"]}],
+            "summary": "2 villains attack."
+          }
+        },
+        {
+          "label": "Leave it shut",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {"text": "Some post can wait.", "effects": [], "summary": "Nothing changes."},
+          "bad": null
+        }
+      ]
+    },
+    {
+      "id": "practiceroom",
+      "region": 2,
+      "title": "Choir Practice",
+      "text": "A shelf of skulls is humming in four parts. The third part is missing, and has been for some time. They stop and wait for you.",
+      "ways": [
+        {
+          "label": "Improvise",
+          "ability": "nerve",
+          "target": 14,
+          "oil": 0,
+          "good": {
+            "text": "A long silence, then the back row joins in. You will be humming that for years.",
+            "effects": [{"k": "practise"}, {"k": "heal", "v": 8}],
+            "summary": "Practise a skill, heal 8."
+          },
+          "bad": {"text": "They have notes for you.", "effects": [{"k": "foes", "v": ["choir", "choir"]}], "summary": "2 villains attack."}
+        },
+        {
+          "label": "Learn the missing part",
+          "ability": null,
+          "target": 0,
+          "oil": 10,
+          "good": {"text": "You hold the low line. For a minute nobody in the room is dead.", "effects": [{"k": "heal", "v": 20}], "summary": "Heal 20."},
+          "bad": null
+        },
+        {
+          "label": "Applaud from the door",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {"text": "They resume. The gap in the tune follows you out.", "effects": [], "summary": "Nothing changes."},
+          "bad": null
+        }
+      ]
+    },
+    {
+      "id": "scales",
+      "region": 2,
+      "title": "The Weighing Room",
+      "text": "A brass scale taller than you, one pan empty, the other holding something wrapped in cloth. A card says FAIR EXCHANGE. The dust says nobody has argued.",
+      "ways": [
+        {
+          "label": "Weigh your years",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {
+            "text": "The pan dips. You feel lighter, and not in the good way.",
+            "effects": [{"k": "maxHp", "v": -7}, {"k": "relic"}],
+            "summary": "Lose 7 of your full health for good, choose a relic."
+          },
+          "bad": null
+        },
+        {
+          "label": "Weigh your light",
+          "ability": null,
+          "target": 0,
+          "oil": 28,
+          "good": {"text": "The pan dips. The corners of the room come closer.", "effects": [{"k": "relic"}], "summary": "Choose a relic."},
+          "bad": null
+        },
+        {
+          "label": "Lean on the pan",
+          "ability": "might",
+          "target": 15,
+          "oil": 0,
+          "good": {"text": "The scale looks at you. You look at the scale.", "effects": [{"k": "relic"}], "summary": "Choose a relic."},
+          "bad": {"text": "It weighs you back.", "effects": [{"k": "hurt", "v": 12}], "summary": "Lose 12 health."}
+        },
+        {
+          "label": "Weigh nothing",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {"text": "The scale does not move. It has all the time there is.", "effects": [], "summary": "Nothing changes."},
+          "bad": null
+        }
+      ]
+    },
+    {
+      "id": "sparekey",
+      "region": 2,
+      "title": "The Sexton's Cupboard",
+      "text": "A caretaker's cupboard, unlocked: broom, bucket, a bottle of tonic, a ring of keys. The kettle is hot. The Sexton cannot be far.",
+      "ways": [
+        {
+          "label": "Take the tonic and the keys, quietly",
+          "ability": "hands",
+          "target": 13,
+          "oil": 0,
+          "good": {
+            "text": "The keys know every door. The kettle never even sang.",
+            "effects": [{"k": "item", "v": "tonic"}, {"k": "reveal"}],
+            "summary": "Gain Night Tonic, see the whole floor."
+          },
+          "bad": {
+            "text": "The keys know every door. So do the footsteps behind you.",
+            "effects": [{"k": "item", "v": "tonic"}, {"k": "foes", "v": ["sexton"]}],
+            "summary": "Gain Night Tonic, Quiet Sexton attacks."
+          }
+        },
+        {
+          "label": "Make the tea before the owner gets back",
+          "ability": "wits",
+          "target": 11,
+          "oil": 0,
+          "good": {
+            "text": "You leave a cup for the Sexton. There is a coin under it later.",
+            "effects": [{"k": "heal", "v": 12}, {"k": "embers", "v": 8}],
+            "summary": "Heal 12, gain 8 embers."
+          },
+          "bad": {"text": "You find the salt, not the sugar.", "effects": [{"k": "hurt", "v": 4}], "summary": "Lose 4 health."}
+        },
+        {
+          "label": "Close the cupboard",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {"text": "You turn the kettle down. It was about to boil.", "effects": [], "summary": "Nothing changes."},
+          "bad": null
+        }
+      ]
+    },
+    {
+      "id": "letters",
+      "region": 2,
+      "title": "Letters Never Sent",
+      "text": "A niche full of letters, all sealed, all addressed to the city above. The paper is dry. It would burn well. That is not the only thing it would do.",
+      "ways": [
+        {
+          "label": "Read them all",
+          "ability": null,
+          "target": 0,
+          "oil": 14,
+          "good": {"text": "Mostly apologies. Some recipes. You keep both in mind.", "effects": [{"k": "maxHp", "v": 7}], "summary": "7 more full health."},
+          "bad": null
+        },
+        {
+          "label": "Burn them",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {
+            "text": "A bright, quick heat. The shelves have gone very quiet.",
+            "effects": [{"k": "oil", "v": 26}, {"k": "hurt", "v": 5}],
+            "summary": "Gain 26 oil, lose 5 health."
+          },
+          "bad": null
+        },
+        {
+          "label": "Find the one that matters",
+          "ability": "wits",
+          "target": 13,
+          "oil": 0,
+          "good": {"text": "It is a set of instructions, and it is addressed to whoever finds it.", "effects": [{"k": "skill"}], "summary": "Choose a skill."},
+          "bad": {"text": "They all matter. That is rather the trouble.", "effects": [], "summary": "Nothing changes."}
+        }
+      ]
+    },
+    {
+      "id": "narrowshelf",
+      "region": 2,
+      "title": "The Narrow Way",
+      "text": "The passage squeezes between two full shelves. Something soft and grey hangs at the far end, next to a tin.",
+      "ways": [
+        {
+          "label": "Squeeze through",
+          "ability": "hands",
+          "target": 12,
+          "oil": 0,
+          "good": {
+            "text": "You breathe out, and out, and through.",
+            "effects": [{"k": "item", "v": "shawl"}, {"k": "item", "v": null}],
+            "summary": "Gain Grey Shawl, gain an item."
+          },
+          "bad": {"text": "The shelves settle. They had been meaning to.", "effects": [{"k": "hurt", "v": 10}], "summary": "Lose 10 health."}
+        },
+        {
+          "label": "Hold the shelves apart",
+          "ability": "might",
+          "target": 14,
+          "oil": 0,
+          "good": {
+            "text": "They are heavier than you, and less stubborn.",
+            "effects": [{"k": "ability", "v": "might"}, {"k": "item", "v": "shawl"}],
+            "summary": "+1 Might, gain Grey Shawl."
+          },
+          "bad": {"text": "They are heavier than you, and more stubborn.", "effects": [{"k": "hurt", "v": 12}], "summary": "Lose 12 health."}
+        },
+        {
+          "label": "Find another corridor",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {"text": "There are plenty. That is rather the trouble with the place.", "effects": [], "summary": "Nothing changes."},
+          "bad": null
+        }
+      ]
+    },
+    {
+      "id": "deaddice",
+      "region": 2,
+      "title": "Dice With the Departed",
+      "text": "A skeleton in a good waistcoat sits at a table, dice in hand. Its last opponent sits across from it, also a skeleton. It pats the empty third chair.",
+      "ways": [
+        {
+          "label": "Play it straight, for oil",
+          "ability": "nerve",
+          "target": 11,
+          "oil": 10,
+          "good": {
+            "text": "It pays at once, and looks delighted to have lost to someone.",
+            "effects": [{"k": "oil", "v": 30}, {"k": "embers", "v": 6}],
+            "summary": "Gain 30 oil, gain 6 embers."
+          },
+          "bad": {"text": "It rakes the light toward itself, a little ashamed.", "effects": [], "summary": "Nothing changes."}
+        },
+        {
+          "label": "Count its fingers while you play",
+          "ability": "wits",
+          "target": 14,
+          "oil": 0,
+          "good": {
+            "text": "Eleven. It slides over a warm red coin and says nothing.",
+            "effects": [{"k": "maxHp", "v": 8}, {"k": "embers", "v": 8}],
+            "summary": "8 more full health, gain 8 embers."
+          },
+          "bad": {"text": "It tips its hat. You did shake on it.", "effects": [{"k": "hurt", "v": 10}], "summary": "Lose 10 health."}
+        },
+        {
+          "label": "Decline, but straighten its collar",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {"text": "It holds still for you. It has been a long game.", "effects": [{"k": "heal", "v": 4}], "summary": "Heal 4."},
+          "bad": null
+        }
+      ]
+    },
+    {
+      "id": "blankstone",
+      "region": 2,
+      "title": "The Unfinished Stone",
+      "text": "A headstone with a border of ivy, very fine, and no name. The chisel lies on top. The mason seems to have stepped away, then kept going.",
+      "ways": [
+        {
+          "label": "Carve someone you miss",
+          "ability": null,
+          "target": 0,
+          "oil": 12,
+          "good": {"text": "The letters come out crooked. They would have laughed.", "effects": [{"k": "heal", "v": 24}], "summary": "Heal 24."},
+          "bad": null
+        },
+        {
+          "label": "Carve your own name",
+          "ability": "nerve",
+          "target": 14,
+          "oil": 0,
+          "good": {"text": "There. That is done, so it need not be done again.", "effects": [{"k": "maxHp", "v": 10}], "summary": "10 more full health."},
+          "bad": {"text": "It looks very natural there.", "effects": [{"k": "maxHp", "v": -5}], "summary": "Lose 5 of your full health for good."}
+        },
+        {
+          "label": "Finish the ivy",
+          "ability": "hands",
+          "target": 12,
+          "oil": 0,
+          "good": {
+            "text": "Your hands remember something they were never taught.",
+            "effects": [{"k": "ability", "v": "hands"}, {"k": "practise"}],
+            "summary": "+1 Hands, practise a skill."
+          },
+          "bad": {"text": "The chisel slips. The ivy does not forgive you.", "effects": [{"k": "hurt", "v": 6}], "summary": "Lose 6 health."}
+        }
+      ]
+    },
+    {
+      "id": "trough",
+      "region": 3,
+      "title": "The Cooling Trough",
+      "text": "A long trough of black water where the hot iron went to calm down. It smells of pennies. A tin cup hangs beside it on a chain, for the thirsty or the reckless.",
+      "ways": [
+        {
+          "label": "Drink",
+          "ability": "might",
+          "target": 12,
+          "oil": 0,
+          "good": {
+            "text": "Tastes like a railing. Holds you up like one, too.",
+            "effects": [{"k": "heal", "v": 24}, {"k": "maxHp", "v": 3}],
+            "summary": "Heal 24, 3 more full health."
+          },
+          "bad": {"text": "Tastes like a railing. Sits in you like one, too.", "effects": [{"k": "hurt", "v": 11}], "summary": "Lose 11 health."}
+        },
+        {
+          "label": "Bottle some for later",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {"text": "It is not from a well, but the bottle does not judge.", "effects": [{"k": "item", "v": "tonic"}], "summary": "Gain Night Tonic."},
+          "bad": null
+        }
+      ]
+    },
+    {
+      "id": "suggestions",
+      "region": 3,
+      "title": "The Suggestion Box",
+      "text": "It is bolted to the wall and stuffed full. The newest slip reads \"more windows\". So does the oldest. A pencil stub hangs on a string.",
+      "ways": [
+        {
+          "label": "Post your own, politely",
+          "ability": "wits",
+          "target": 14,
+          "oil": 0,
+          "good": {"text": "The box clears its throat. Approved.", "effects": [{"k": "relic"}], "summary": "Choose a relic."},
+          "bad": {"text": "Management has read it, and has opened the hatch.", "effects": [{"k": "foes", "v": ["mite", "mite"]}], "summary": "2 villains attack."}
+        },
+        {
+          "label": "Read them all",
+          "ability": null,
+          "target": 0,
+          "oil": 6,
+          "good": {
+            "text": "Complaints are the best maps. Every bad stair is listed.",
+            "effects": [{"k": "reveal"}, {"k": "embers", "v": 8}],
+            "summary": "See the whole floor, gain 8 embers."
+          },
+          "bad": null
+        },
+        {
+          "label": "Take the pencil",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {"text": "It is chalk painted to look like a pencil. That was slip forty.", "effects": [{"k": "item", "v": "chalk"}], "summary": "Gain Tally Chalk."},
+          "bad": null
+        }
+      ]
+    },
+    {
+      "id": "warmfurnace",
+      "region": 3,
+      "title": "A Furnace Still Warm",
+      "text": "Nobody has fed it in a century, and it is still warm. It ticks as it cools, very slowly, like something trying not to fall asleep before you arrive.",
+      "ways": [
+        {
+          "label": "Sleep against it",
+          "ability": null,
+          "target": 0,
+          "oil": 16,
+          "good": {"text": "It keeps the dark off your back. You leave it a little cooler.", "effects": [{"k": "heal", "v": 30}], "summary": "Heal 30."},
+          "bad": null
+        },
+        {
+          "label": "Feed it by hand",
+          "ability": "nerve",
+          "target": 14,
+          "oil": 0,
+          "good": {
+            "text": "The door glows. Somewhere overhead, a pipe sings.",
+            "effects": [{"k": "relic"}, {"k": "ability", "v": "nerve"}],
+            "summary": "Choose a relic, +1 Nerve."
+          },
+          "bad": {"text": "It was hungrier than you thought.", "effects": [{"k": "hurt", "v": 14}], "summary": "Lose 14 health."}
+        },
+        {
+          "label": "Warm your hands",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {"text": "You say thank you. It ticks.", "effects": [{"k": "heal", "v": 8}], "summary": "Heal 8."},
+          "bad": null
+        }
+      ]
+    },
+    {
+      "id": "wages",
+      "region": 3,
+      "title": "The Unpaid Wages",
+      "text": "A wall of small tins, each with a name and a final week inside. Tools, tonic, a can of oil: they were paid in kind. The list has no ticks on it.",
+      "ways": [
+        {
+          "label": "Take a few and settle it later",
+          "ability": "nerve",
+          "target": 13,
+          "oil": 0,
+          "good": {
+            "text": "You sign for them. The ink is somehow wet.",
+            "effects": [{"k": "item", "v": "shot"}, {"k": "item", "v": "tonic"}, {"k": "oil", "v": 20}],
+            "summary": "Gain Foundry Shot, gain Night Tonic, gain 20 oil."
+          },
+          "bad": {
+            "text": "The owners have come to discuss it.",
+            "effects": [{"k": "item", "v": "shot"}, {"k": "foes", "v": ["mould", "mite"]}],
+            "summary": "Gain Foundry Shot, 2 villains attack."
+          }
+        },
+        {
+          "label": "Tick off the names",
+          "ability": null,
+          "target": 0,
+          "oil": 12,
+          "good": {
+            "text": "It is not payment. It is the next best thing.",
+            "effects": [{"k": "maxHp", "v": 6}, {"k": "embers", "v": 10}],
+            "summary": "6 more full health, gain 10 embers."
+          },
+          "bad": null
+        },
+        {
+          "label": "Leave them be",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {"text": "You touch your cap. It is the only currency you have.", "effects": [], "summary": "Nothing changes."},
+          "bad": null
+        }
+      ]
+    },
+    {
+      "id": "handmould",
+      "region": 3,
+      "title": "The Shape of a Hand",
+      "text": "A casting mould, open on the bench, in the shape of a hand. It is about your size. Beside it is a smaller one, never used.",
+      "ways": [
+        {
+          "label": "Put your hand in",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {
+            "text": "It closes, gently, and it is very hot. Then it lets go.",
+            "effects": [{"k": "hurt", "v": 14}, {"k": "relic"}],
+            "summary": "Lose 14 health, choose a relic."
+          },
+          "bad": null
+        },
+        {
+          "label": "Pour a tool in the shape of your grip",
+          "ability": "hands",
+          "target": 13,
+          "oil": 10,
+          "good": {
+            "text": "What comes out fits you better than anything you own.",
+            "effects": [{"k": "practise"}, {"k": "ability", "v": "hands"}],
+            "summary": "Practise a skill, +1 Hands."
+          },
+          "bad": {"text": "What comes out is a doorstop.", "effects": [], "summary": "Nothing changes."}
+        },
+        {
+          "label": "Close both moulds",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {"text": "They fit together. You had not expected that.", "effects": [{"k": "embers", "v": 4}], "summary": "Gain 4 embers."},
+          "bad": null
+        }
+      ]
+    },
+    {
+      "id": "whistle",
+      "region": 3,
+      "title": "The Shift Whistle",
+      "text": "A brass whistle on a nail, polished by a thousand mornings. One blast sent everyone home. Two sent everyone back. You cannot recall which is which.",
+      "ways": [
+        {
+          "label": "Work it out, then blow it",
+          "ability": "wits",
+          "target": 13,
+          "oil": 0,
+          "good": {
+            "text": "Home time. The whole floor turns its back, and somebody drops their lunch.",
+            "effects": [{"k": "reveal"}, {"k": "item", "v": null}, {"k": "embers", "v": 8}],
+            "summary": "See the whole floor, gain an item, gain 8 embers."
+          },
+          "bad": {"text": "Ah. Two, then.", "effects": [{"k": "foes", "v": ["triphammer"]}], "summary": "Trip Hammer attacks."}
+        },
+        {
+          "label": "Hang it straight and go",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {"text": "Somebody would have wanted it straight.", "effects": [{"k": "embers", "v": 4}], "summary": "Gain 4 embers."},
+          "bad": null
+        }
+      ]
+    },
+    {
+      "id": "longdrop",
+      "region": 3,
+      "title": "The Long Drop",
+      "text": "A chain runs down a shaft into warm red dark. An oil drum sits on the ledge below. So does a crate with the Guild's stamp on it.",
+      "ways": [
+        {
+          "label": "Climb down the chain",
+          "ability": "might",
+          "target": 14,
+          "oil": 0,
+          "good": {
+            "text": "You arrive quickly. Your gloves come along later.",
+            "effects": [{"k": "oil", "v": 35}, {"k": "relic"}],
+            "summary": "Gain 35 oil, choose a relic."
+          },
+          "bad": {"text": "You arrive very quickly.", "effects": [{"k": "hurt", "v": 16}, {"k": "oil", "v": 20}], "summary": "Lose 16 health, gain 20 oil."}
+        },
+        {
+          "label": "Fish for the crate",
+          "ability": "hands",
+          "target": 12,
+          "oil": 0,
+          "good": {
+            "text": "It comes up on the third try, still sealed.",
+            "effects": [{"k": "item", "v": null}, {"k": "item", "v": null}],
+            "summary": "Gain an item, gain an item."
+          },
+          "bad": {"text": "It comes up most of the way.", "effects": [], "summary": "Nothing changes."}
+        },
+        {
+          "label": "Step back from the edge",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {"text": "The chain swings once. The dark has a good deal of patience.", "effects": [], "summary": "Nothing changes."},
+          "bad": null
+        }
+      ]
+    },
+    {
+      "id": "moths",
+      "region": 3,
+      "title": "Moths at the Glass",
+      "text": "Soot-grey moths find your lamp and settle on it, dozens, wing over wing. They must have been waiting a long time for something to be drawn to.",
+      "ways": [
+        {
+          "label": "Let them drink",
+          "ability": null,
+          "target": 0,
+          "oil": 18,
+          "good": {"text": "They leave together. The air feels kinder where they were.", "effects": [{"k": "maxHp", "v": 9}], "summary": "9 more full health."},
+          "bad": null
+        },
+        {
+          "label": "Hold very still",
+          "ability": "nerve",
+          "target": 12,
+          "oil": 0,
+          "good": {"text": "One of them shows you a way of moving that you had not thought of.", "effects": [{"k": "skill"}], "summary": "Choose a skill."},
+          "bad": {
+            "text": "You sneeze. It is a very old, very dusty panic.",
+            "effects": [{"k": "hurt", "v": 8}, {"k": "oil", "v": -8}],
+            "summary": "Lose 8 health, spend 8 oil."
+          }
+        },
+        {
+          "label": "Shoo them, softly",
+          "ability": null,
+          "target": 0,
+          "oil": 0,
+          "good": {"text": "They go. One comes back, thinks about it, and goes again.", "effects": [], "summary": "Nothing changes."},
+          "bad": null
+        }
+      ]
+    }
+  ],
+  "kits": [
+    {
+      "id": "hook",
+      "name": "The Long Hook",
+      "text": "Shoulder Through and Shut the Gate. Strong arms.",
+      "skills": ["shoulder", "brace"],
+      "items": ["loaf"],
+      "abilities": {"might": 4, "hands": 2, "wits": 1, "nerve": 2},
+      "effort": {"k": "keep", "most": 6, "name": "Wind-up", "text": "Effort you do not spend is kept for the next turn, up to 6."}
+    },
+    {
+      "id": "flame",
+      "name": "The Spare Wick",
+      "text": "Spill and Spark, and The Long Wick. Sharp wits.",
+      "skills": ["spill", "longwick"],
+      "items": ["flask"],
+      "abilities": {"might": 1, "hands": 2, "wits": 4, "nerve": 2},
+      "effort": {"k": "oil", "prices": [4, 8, 12], "name": "Burn the lamp", "text": "Oil buys more effort: 4 oil for the first point in a turn, then 8, then 12."}
+    },
+    {
+      "id": "bell",
+      "name": "The Hand Bell",
+      "text": "Low Bell and Hymn for Walking Home. Steady nerve.",
+      "skills": ["lowbell", "hymn"],
+      "items": ["loaf"],
+      "abilities": {"might": 2, "hands": 1, "wits": 2, "nerve": 4},
+      "effort": {
+        "k": "peal",
+        "most": 2,
+        "name": "The peal",
+        "text": "Each turn that no blow gets through your ward adds 1 effort a turn, up to 5. A blow that gets through drops it back to 3."
+      }
+    },
+    {
+      "id": "shadow",
+      "name": "The Soft Shoes",
+      "text": "Thin Cut and Not Here. Quick hands.",
+      "skills": ["thincut", "sidestep"],
+      "items": ["shawl"],
+      "abilities": {"might": 2, "hands": 4, "wits": 2, "nerve": 1},
+      "effort": {"k": "third", "name": "Quick hands", "text": "Every third skill you use in a turn costs no effort."}
+    }
+  ],
+  "training": [
+    {"id": "health", "name": "Longer Breath", "text": "8 more health.", "kind": {"k": "training"}, "prices": [20, 45, 80, 130]},
+    {"id": "hits", "name": "Heavier Hands", "text": "You deal 6% more.", "kind": {"k": "training"}, "prices": [30, 60, 95, 140]},
+    {"id": "oil", "name": "Bigger Can", "text": "Your lamp holds 10 more oil.", "kind": {"k": "training"}, "prices": [20, 45, 80]},
+    {
+      "id": "second",
+      "name": "Second Look",
+      "text": "Once more in each run, change what you are offered.",
+      "kind": {"k": "training"},
+      "prices": [25, 60, 110]
+    },
+    {"id": "ready", "name": "Packed Lunch", "text": "Begin each run with one more item.", "kind": {"k": "training"}, "prices": [35, 90]},
+    {"id": "pocket", "name": "Deeper Pocket", "text": "Room for 1 more item.", "kind": {"k": "training"}, "prices": [50]},
+    {"id": "might", "name": "Carry the Ladder", "text": "1 more Might in every check.", "kind": {"k": "training"}, "prices": [25, 60]},
+    {"id": "hands", "name": "Mend the Nets", "text": "1 more Hands in every check.", "kind": {"k": "training"}, "prices": [25, 60]},
+    {"id": "wits", "name": "Read the Ledgers", "text": "1 more Wits in every check.", "kind": {"k": "training"}, "prices": [25, 60]},
+    {"id": "nerve", "name": "Walk the Night Round", "text": "1 more Nerve in every check.", "kind": {"k": "training"}, "prices": [25, 60]},
+    {"id": "head", "name": "Head Start", "text": "Begin each run by choosing a skill.", "kind": {"k": "training"}, "prices": [80]},
+    {"id": "drill", "name": "Drilled Until Dull", "text": "Your first two skills begin at level 2.", "kind": {"k": "training"}, "prices": [120]},
+    {"id": "keepsake", "name": "Something From Home", "text": "Begin each run by choosing a relic.", "kind": {"k": "training"}, "prices": [150]}
+  ],
+  "depthRules": [
+    "Villains have 12% more health.",
+    "Villains hit 12% harder.",
+    "Lamps give half as much oil.",
+    "A hardened villain on every floor.",
+    "The ring closes 15% faster.",
+    "Resting at a lamp heals half as much.",
+    "Bosses change their habits at three quarters of their health.",
+    "Villains have 2 more footing and hit harder still."
+  ],
+  "feats": [
+    {"id": "down1", "name": "Still Dripping", "text": "Reach the Ossuary.", "embers": 20},
+    {"id": "down2", "name": "Warmer Below", "text": "Reach the Foundry.", "embers": 40},
+    {"id": "won", "name": "Nine Lamps Lit", "text": "Light the ninth lamp.", "embers": 80},
+    {"id": "deep4", "name": "Overtime", "text": "Win at depth 4 or deeper.", "embers": 120},
+    {"id": "deep8", "name": "Night Shift", "text": "Win at depth 8.", "embers": 250},
+    {"id": "clean", "name": "Not a Scratch", "text": "Win five fights in one run without losing health.", "embers": 25},
+    {"id": "blocks", "name": "Good Manners", "text": "Land 25 perfect blocks in one run.", "embers": 25},
+    {"id": "hits", "name": "On the Beat", "text": "Land 40 perfect hits in one run.", "embers": 25},
+    {"id": "big", "name": "The Whole Weight", "text": "Deal 80 with one hit.", "embers": 30},
+    {"id": "broken", "name": "Mind Your Footing", "text": "Break 12 footings in one run.", "embers": 25},
+    {"id": "fire", "name": "Left the Stove On", "text": "Do 250 damage with burn in one run.", "embers": 25},
+    {"id": "checks", "name": "Good Company", "text": "Pass 8 checks in one run.", "embers": 25},
+    {"id": "bare", "name": "Travelling Light", "text": "Beat a boss without using an item all run.", "embers": 30},
+    {"id": "master", "name": "By Heart", "text": "Bring a skill to level 3.", "embers": 20}
+  ],
+  "tally": {
+    "kills": 0,
+    "elites": 0,
+    "bosses": 0,
+    "perfectHits": 0,
+    "perfectBlocks": 0,
+    "bestHit": 0,
+    "broken": 0,
+    "burned": 0,
+    "checksPassed": 0,
+    "lamps": 0,
+    "steps": 0,
+    "fights": 0,
+    "turns": 0,
+    "untouched": 0,
+    "itemsUsed": 0
+  },
+  "timing": {
+    "hit": {"miss": 0.94, "good": 1, "perfect": 1.06},
+    "block": {"miss": 1.06, "good": 1, "perfect": 0.94},
+    "sharp": {"miss": 0.8, "good": 1, "perfect": 1.8}
+  },
+  "tempo": {"quick": 0.75, "steady": 1.05, "slow": 1.5},
+  "settings": {"timing": true, "slow": false, "seenHelp": false},
+  "run": {"slots": 5, "topLevel": 3, "lampOil": 5, "lampBonus": 3},
+  "floor": {"width": 9, "height": 13},
+  "hands": {
+    "poor": {"miss": 0.4, "good": 0.48, "careless": 0.35},
+    "average": {"miss": 0.18, "good": 0.56, "careless": 0.22},
+    "skilled": {"miss": 0.05, "good": 0.42, "careless": 0.05}
+  }
+}

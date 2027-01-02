@@ -1,6 +1,6 @@
 # Undercroft
 
-A solo roguelite. There are two versions of the same game in this repository.
+A solo roguelite. The Windows version is the one that moves forward. The browser version is kept as the game stood on 2027-01-01.
 
 ## The Windows version (Godot)
 
@@ -11,10 +11,12 @@ Download the newest `Undercroft-windows.zip` from the [Releases page](https://gi
 - To bring progress over from the browser version: there, open "Save file" and press Export (or Copy save text). In the Windows version, open "Save file" and press "Import a save file", or paste the text and press "Load pasted text".
 - F11 switches between a window and the whole screen. H shows how to play.
 
-The source is in `game/` (Godot 4.8, GDScript). The rules in `game/rules/` are a port of the browser version's `rules/`, and are checked against it: the same seed must give the same run, move for move.
+The source is in `game/` (Godot 4.8, GDScript). The rules are in `game/rules/`, and every number in the game (skills, relics, villains, kits, timing) is in `game/data/content.json`, one thing per line. The rules began as a port of the browser version's and matched it move for move; since version 0.2 they have moved on by themselves.
 
 - `tools/test.sh` runs the rules tests without a window (about two minutes). `tools/test-screens.sh` plays the real screens: whole runs by keys, the mouse, the ring, saves, and small and wide windows.
-- `tools/golden.cjs` writes the files those tests compare against, from the browser version's rules (Node).
+- The run tests compare against recorded runs. After changing a rule or a number on purpose, `tools/record.sh` records them again and prints how many runs changed and how far each kind of player gets (`--look` prints without writing).
+- `tools/measure.sh` is the measure of how deep the fights are: each character played by a player that reads the villain and by one that repeats a routine.
+- `tools/tidy-content.py` lays `content.json` out again after it has been edited by hand.
 - `tests/shots.gd` saves a picture of every screen; the command is at the top of the file.
 - `tools/godot.sh` fetches Godot 4.8 the first time it is used. To open the project in the editor, open `game/project.godot`.
 - Every push that touches `game/` is tested and built by `.github/workflows/godot.yml`, which puts the zip on the Releases page.

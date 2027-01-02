@@ -25,6 +25,8 @@ class Luck:
 
 var hands: Dictionary
 var luck: Luck
+## A routine player never looks at the villain: every turn it uses its skills in the order they sit in, then Strike.
+var routine := false
 
 func _init(how_good: Dictionary, seed_value: int) -> void:
 	hands = how_good
@@ -205,17 +207,38 @@ func fight(run: Run) -> void:
 		return
 	Fight.take_moments(run)
 	var m: Variant = plan(run)
-	if m == null:
+	if m == null and _would_buy_effort(run):
+		Fight.buy_effort(run)
+	elif m == null:
 		Fight.end_turn(run)
 	elif m.has("skill"):
 		Fight.use(run, m.skill, m.target)
 	else:
 		Fight.use_item(run, m.item, m.target)
 
+## Whether a fight is one to spend things on.
+static func is_hard(run: Run) -> bool:
+	return run.fight.foes.any(func(e: Dictionary) -> bool: return e.elite or Fight.villain_of(e).isBoss) or run.hp * 2 < run.max_hp()
+
+## Oil for effort, when the character can: only in a hard fight, with light left to walk by, and with a use for it.
+func _would_buy_effort(run: Run) -> bool:
+	if routine or not Fight.can_buy_effort(run) or not is_hard(run) or run.oil - Fight.effort_price(run) < 20:
+		return false
+	var r := run.clone()
+	r.fight.effort += 1
+	return plan(r) != null
+
 ## The next choice in a fight, or null to end the turn: { skill, target } or { item, target }.
 func plan(run: Run) -> Variant:
 	var moves: Array = []
 	var up := Fight.standing(run.fight)
+	if routine:
+		var order: Array = run.skills.map(func(k: Dictionary) -> Dictionary: return Content.skill(k.id))
+		order.append(Content.strike())
+		for s: Dictionary in order:
+			if Fight.can_use(run, s) and not up.is_empty():
+				return {"skill": s, "target": up[0].id if s.target == "one" else null}
+		return null
 	var book: Array = [Content.strike(), Content.guard_up()]
 	for k: Dictionary in run.skills:
 		book.append(Content.skill(k.id))
@@ -227,8 +250,7 @@ func plan(run: Run) -> Variant:
 				moves.append({"skill": s, "target": e.id})
 		else:
 			moves.append({"skill": s, "target": null})
-	var hard: bool = run.fight.foes.any(func(e: Dictionary) -> bool: return e.elite or Fight.villain_of(e).isBoss) or run.hp * 2 < run.max_hp()
-	if hard:
+	if is_hard(run):
 		for i in run.items.size():
 			if not run.can_use_item(i):
 				continue
@@ -250,7 +272,7 @@ func plan(run: Run) -> Variant:
 			Fight.use_item(r, m.item, m.target)
 		var gain := worth(r) - now
 		if m.has("skill"):
-			gain /= maxi(1, m.skill.cost)
+			gain /= maxi(1, Fight.cost(run, m.skill))
 		else:
 			gain -= 9
 		if gain > 0.5 and gain > most:
@@ -272,7 +294,7 @@ func worth(run: Run) -> float:
 		var burning := mini(e.hp, int(e.burn * (e.burn + 1) / 2.0))
 		foes += 7 + e.hp - 0.75 * burning + (-6.0 if e.broken else 1.2 * e.poise) - (4 if e.exposed > 1 else 0)
 		if not e.broken and e.burn < e.hp and next.kind == "attack":
-			coming += Fight.incoming(run, e) * next.hits * (1.0 if next.heavy else 0.7)
+			coming += Fight.incoming(run, e) * next.hits
 	coming *= maxf(0.2, 1 - 0.45 * f.evade)
 	var taken := maxf(0, coming - f.ward)
 	var fear := 2.6 if run.hp - taken < 12 else 1.3

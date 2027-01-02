@@ -144,17 +144,29 @@ func start(foes: Array, skills: Array = [], relics: Array = []) -> Run:
 func foe0(r: Run) -> Dictionary:
 	return r.fight.foes[0]
 
-func test_timing_decides_how_hard_a_hit_lands() -> void:
-	for pair: Array in [["miss", 6], ["good", 8], ["perfect", 9]]:
-		var r := start(["hound"])
-		Fight.use(r, Content.strike())
+func test_timing_is_a_small_edge_on_a_hit() -> void:
+	for pair: Array in [["miss", 24], ["good", 25], ["perfect", 27]]:
+		var r := start(["hound"], ["post"])
+		Fight.use(r, Content.skill("post"))
 		ok(not Fight.is_yours(r.fight), "a hit waits for its tap")
 		Fight.land(r, pair[0])
 		same(foe0(r).hp, foe0(r).maxHp - pair[1], "a %s hit" % pair[0])
-		same(r.fight.effort, 2, "effort after a strike")
+		same(r.fight.effort, 1, "effort after a skill that costs 2")
+	var r := start(["hound"])
+	Fight.use(r, Content.strike())
+	Fight.land(r, "good")
+	same([foe0(r).hp, r.fight.effort], [foe0(r).maxHp - 8, 2], "a strike on time")
+	same([Fight.TIMING.hit.perfect / Fight.TIMING.hit.miss < 1.15, Fight.TIMING.block.miss / Fight.TIMING.block.perfect < 1.15], [true, true], "the best tap beats the worst by under 15%")
+
+func test_sharp_skills_are_the_ones_the_ring_pays() -> void:
+	for pair: Array in [["miss", 6], ["good", 8], ["perfect", 14]]:
+		var r := start(["hound"], ["thincut"])
+		Fight.use(r, Content.skill("thincut"))
+		Fight.land(r, pair[0])
+		same(foe0(r).hp, foe0(r).maxHp - pair[1], "a %s thin cut" % pair[0])
 
 func test_blocking_softens_a_blow_and_ward_holds_the_rest() -> void:
-	for pair: Array in [["miss", 15], ["good", 10], ["perfect", 5]]:
+	for pair: Array in [["miss", 11], ["good", 10], ["perfect", 9]]:
 		var r := start(["hound"])
 		Fight.end_turn(r)
 		ok(r.fight.blow != null, "a blow waits")
@@ -168,6 +180,128 @@ func test_blocking_softens_a_blow_and_ward_holds_the_rest() -> void:
 	Fight.end_turn(r)
 	Fight.block(r, "miss")
 	ok(r.hp == r.max_hp() and r.fight.ward == 0, "ward held the blow")
+
+func test_ward_stops_what_else_a_blow_does_and_a_perfect_tap_does_not() -> void:
+	# Long Dribble hits for 7 and leaves you weak.
+	var r := start(["spitter"])
+	foe0(r).step = 1
+	Fight.end_turn(r)
+	Fight.block(r, "perfect")
+	same([r.hp, r.fight.weak], [r.max_hp() - 7, 1], "a perfect block with no ward is still weakened")
+	r = start(["spitter"])
+	foe0(r).step = 1
+	Fight.use(r, Content.guard_up())
+	Fight.end_turn(r)
+	Fight.block(r, "miss")
+	same([r.hp, r.fight.weak], [r.max_hp() - 1, 1], "some of it got through 6 ward, and so did the weakness")
+	r = start(["spitter"])
+	foe0(r).step = 1
+	Fight.use(r, Content.guard_up())
+	Fight.use(r, Content.guard_up())
+	Fight.end_turn(r)
+	Fight.block(r, "miss")
+	same([r.hp, r.fight.weak], [r.max_hp(), 0], "12 ward stopped all of it, weakness too")
+
+# Each character earns and spends effort in a way of its own.
+
+func start_as(kit: String, foes: Array, skills: Array = []) -> Run:
+	var r := Run.new(Profile.new(), 1)
+	r.kit = kit
+	r.skills = skills.map(func(s: String) -> Dictionary: return Run.learned(s))
+	r.hp = r.max_hp()
+	Fight.start(r, {"k": "foes", "ids": foes, "elite": false})
+	return r
+
+## Ends the turn and meets every blow on time.
+func pass_turn(r: Run) -> void:
+	Fight.end_turn(r)
+	while r.stage == "fight" and r.fight.blow != null:
+		Fight.block(r, "good")
+
+func test_the_long_hook_keeps_unspent_effort() -> void:
+	var r := start_as("hook", ["porter"])
+	same(Fight.effort_rule(r).k, "keep", "the rule")
+	Fight.use(r, Content.guard_up())
+	pass_turn(r)
+	same(r.fight.effort, 5, "2 kept and 3 new")
+	pass_turn(r)
+	same(r.fight.effort, 6, "kept up to 6")
+	pass_turn(r)
+	same(r.fight.effort, 6, "and no further")
+
+func test_the_spare_wick_buys_effort_with_oil() -> void:
+	var r := start_as("flame", ["porter"])
+	var oil := r.oil
+	same([Fight.effort_price(r), Fight.can_buy_effort(r)], [4, true], "the first point costs 4 oil")
+	Fight.buy_effort(r)
+	Fight.buy_effort(r)
+	same([r.fight.effort, r.oil, Fight.effort_price(r)], [5, oil - 12, 12], "two bought, and the third costs 12")
+	Fight.buy_effort(r)
+	same([r.fight.effort, r.oil, Fight.effort_price(r), Fight.can_buy_effort(r)], [6, oil - 24, 0, false], "three is the most in a turn")
+	Fight.buy_effort(r)
+	same([r.fight.effort, r.oil], [6, oil - 24], "a fourth does nothing")
+	for n in 6:
+		Fight.use(r, Content.guard_up())
+	pass_turn(r)
+	same([r.fight.effort, Fight.effort_price(r)], [3, 4], "the next turn starts over")
+	r.oil = 3
+	Fight.buy_effort(r)
+	same([r.fight.effort, r.oil, Fight.can_buy_effort(r)], [3, 3, false], "no oil, no more effort")
+	r = start_as("hook", ["porter"])
+	Fight.buy_effort(r)
+	same([r.fight.effort, Fight.effort_price(r)], [3, 0], "the others cannot")
+
+func test_the_hand_bell_peals_while_nothing_gets_through() -> void:
+	# The hound hits for 10, then 10, then 16.
+	var r := start_as("bell", ["hound"])
+	pass_turn(r)
+	same([r.fight.effort, r.hp], [3, r.max_hp() - 10], "a blow got through, so 3")
+	Fight.use(r, Content.guard_up())
+	Fight.use(r, Content.guard_up())
+	pass_turn(r)
+	same([r.fight.effort, r.fight.peal], [4, 1], "nothing got through, so 4")
+	for n in 3:
+		Fight.use(r, Content.guard_up())
+	pass_turn(r)
+	same(r.fight.effort, 5, "and again, 5")
+	Fight.use(r, Content.guard_up())
+	Fight.use(r, Content.guard_up())
+	pass_turn(r)
+	same(r.fight.effort, 5, "5 is the most")
+	pass_turn(r)
+	same([r.fight.effort, r.fight.peal], [3, 0], "a blow got through, and it is 3 again")
+	r = start_as("hook", ["hound"])
+	for n in 3:
+		Fight.use(r, Content.guard_up())
+	pass_turn(r)
+	same(r.fight.effort, 3, "the others do not peal")
+
+func test_the_soft_shoes_get_every_third_skill_free() -> void:
+	var r := start_as("shadow", ["porter"], ["post"])
+	var post: Dictionary = Content.skill("post")
+	same([Fight.cost(r, post), Fight.cost(r, Content.strike())], [2, 1], "the first skill costs what it costs")
+	Fight.use(r, Content.guard_up())
+	Fight.use(r, Content.guard_up())
+	same([r.fight.effort, Fight.cost(r, post), Fight.can_use(r, post)], [1, 0, true], "the third is free, whatever it costs")
+	Fight.use(r, post)
+	Fight.land(r, "good")
+	same([r.fight.effort, Fight.cost(r, Content.strike())], [1, 1], "and the fourth is paid for")
+	pass_turn(r)
+	same([r.fight.usedNow, Fight.cost(r, Content.strike())], [0, 1], "the count starts over each turn")
+	r = start_as("hook", ["porter"], ["post"])
+	Fight.use(r, Content.guard_up())
+	Fight.use(r, Content.guard_up())
+	same(Fight.can_use(r, post), false, "the others pay every time")
+
+func test_a_fight_saved_before_the_effort_rules_still_loads() -> void:
+	var r := start(["hound"])
+	var old: Dictionary = r.fight.duplicate(true)
+	for k: String in ["usedNow", "bought", "peal", "gotThrough"]:
+		old.erase(k)
+	ok(Fight.fits(old), "it is taken")
+	same([old.usedNow, old.bought, old.peal, old.gotThrough], [0, 0, 0, false], "with the new parts at rest")
+	old.peal = 40
+	ok(not Fight.fits(old), "but not with a peal that cannot be")
 
 func test_rings_judge_taps() -> void:
 	var ring := Ring.new(1, 1)
@@ -197,7 +331,7 @@ func test_broken_footing_costs_a_move_and_hurts_more() -> void:
 	Fight.use(r, Content.skill("topple"))
 	Fight.land(r, "miss")
 	ok(foe0(r).broken, "broken")
-	same(Fight.damage(r, Content.strike(), foe0(r)), 9, "a strike on broken footing")
+	same(Fight.damage(r, Content.strike(), foe0(r)), 12, "a strike on broken footing")
 	Fight.end_turn(r)
 	ok(r.hp == r.max_hp() and Fight.is_yours(r.fight) and not foe0(r).broken, "it lost its move")
 	same(foe0(r).poise, foe0(r).maxPoise + 1, "footing comes back stronger")
@@ -327,13 +461,3 @@ func test_winning_opens_the_next_depth_once() -> void:
 	r.end(true, "")
 	ok(p.close(r.to_dict()).newDepth and p.deepest == 1, "a new depth")
 	ok(not p.close(r.to_dict()).newDepth, "only once")
-
-func test_a_fixed_seed_gives_a_stable_run() -> void:
-	# The browser version checks a fingerprint of these; here they are, from that version.
-	var r := Run.new(Profile.new(), 5)
-	Player.new(Player.HANDS.average, 9).finish(r)
-	same({"tally": r.tally, "dice": r.dice.state, "embers": r.embers, "floor": r.floor_number, "won": r.won, "skills": r.skills, "relics": r.relics},
-		{"tally": {"kills": 35, "elites": 1, "bosses": 1, "perfectHits": 63, "perfectBlocks": 8, "bestHit": 61, "broken": 37, "burned": 15, "checksPassed": 3, "lamps": 5, "steps": 340, "fights": 16, "turns": 57, "untouched": 9, "itemsUsed": 8},
-		"dice": 597284972, "embers": 138, "floor": 6, "won": false,
-		"skills": [{"id": "shoulder", "level": 3}, {"id": "brace", "level": 3}, {"id": "haul", "level": 3}, {"id": "thincut", "level": 3}, {"id": "grit", "level": 3}],
-		"relics": ["nettle", "hearth", "restless", "notyet", "longear", "reservoir", "whetstone"]}, "seed 5")

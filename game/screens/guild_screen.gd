@@ -62,7 +62,7 @@ func draw(keep_place: bool = false) -> void:
 	for k: Dictionary in Content.all("kits"):
 		if p.has(k.id):
 			var id: String = k.id
-			kits.put(UI.choice("", k.name, "%s %s" % [k.text, Content.school_line(k.id)], "Chosen" if p.kit == k.id else "", func() -> void:
+			kits.put(UI.choice("", k.name, "%s %s\n%s: %s" % [k.text, Content.school_line(k.id), k.effort.name, k.effort.text], "Chosen" if p.kit == k.id else "", func() -> void:
 				session.pick_kit(id)
 				draw(true)
 				main.sfx.play("menu"), "lamp" if p.kit == k.id else null, UI.sprite("hero-" + k.id, 3)))

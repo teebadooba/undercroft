@@ -52,7 +52,7 @@ jobs:
         run: tools/test-screens.sh
 
       - name: Give the build its number
-        run: sed -i "s/^config\/version=.*/config\/version=\"0.1.${{ github.run_number }}\"/" game/project.godot
+        run: sed -i "s/^config\/version=.*/config\/version=\"0.2.${{ github.run_number }}\"/" game/project.godot
 
       - name: Build for Linux and check the package
         run: |
@@ -80,6 +80,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="pc-0.1.${{ github.run_number }}"
-          gh release create "$tag" build/Undercroft-windows.zip --target "$GITHUB_SHA" --title "Undercroft for Windows 0.1.${{ github.run_number }}" --prerelease \
+          tag="pc-0.2.${{ github.run_number }}"
+          gh release create "$tag" build/Undercroft-windows.zip --target "$GITHUB_SHA" --title "Undercroft for Windows 0.2.${{ github.run_number }}" --prerelease \
             --notes "Unzip, then run Undercroft.exe. Windows may say the publisher is unknown: choose More info, then Run anyway. Saves are kept in %APPDATA%\\Undercroft. This build is the same game as the browser version, rebuilt in Godot."

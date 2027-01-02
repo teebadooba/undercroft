@@ -138,9 +138,10 @@ func _foe_card(e: Dictionary, run: Run, ready: bool, chosen: Variant, many: bool
 			words = "Hits %d × %d" % [blow, n.hits] if n.hits > 1 else "Hits %d" % blow
 		var next := UI.centred(UI.text(words, "blood" if attack else "steel", 1.5, "heavy", true))
 		if attack:
-			var good := Core.whole(blow * Fight.TIMING.block.good)
+			var late := Core.whole(blow * Fight.TIMING.block.miss)
 			var perfect := Core.whole(blow * Fight.TIMING.block.perfect)
-			UI.tip(next, "%d damage, less your Ward." % blow if n.heavy else "Missed block %d, good %d, perfect %d%s. Ward comes off that. A perfect block also stops anything else the blow does." % [blow, good, perfect, " for each blow" if n.hits > 1 else ""])
+			var rest := " If your Ward stops all of a blow, nothing else it does reaches you."
+			UI.tip(next, "%d damage, less your Ward. No tap softens this one.%s" % [blow, rest] if n.heavy else "%d damage%s, less your Ward. A perfect block makes it %d, a mistimed one %d.%s" % [blow, " for each blow" if n.hits > 1 else "", perfect, late, rest])
 		inner.add_child(next)
 		inner.add_child(UI.small("%s. " % n.name if attack else "", "faint", n.text, true))
 		if side != "":
@@ -171,11 +172,12 @@ func _skill_button(entry: Dictionary, i: int, run: Run, ready: bool, aimed: Vari
 	elif s.burn[level - 1] > 0:
 		value = "%d" % s.burn[level - 1]
 	var plain: float = Fight.plain_damage(run, s, level, aimed) if s.isAttack and num > 0 else 0.0
-	var best: float = 2.25 if s.trick != null and s.trick.k == "sharpTiming" else Fight.TIMING.hit.perfect
+	var price := Fight.cost(run, s)
+	var taps: Dictionary = Fight.TIMING.sharp if s.trick != null and s.trick.k == "sharpTiming" else Fight.TIMING.hit
 	var why := ""
 	if rest > 0:
 		why = "Ready in %s." % Core.count(rest, "turn")
-	elif f.effort < s.cost:
+	elif f.effort < price:
 		why = "Not enough effort left this turn."
 	elif run.oil < oil:
 		why = "Not enough oil."
@@ -184,7 +186,7 @@ func _skill_button(entry: Dictionary, i: int, run: Run, ready: bool, aimed: Vari
 	btn.tone = s.school
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var head := UI.row(0.35, [UI.key(str(i + 1)), UI.skill_icon(s, 1.3), UI.grow(UI.b(s.name, "", 1.0, true)), UI.text(value, "", 1.3, "heavy", false)])
-	var cost := "Ready in %s. " % Core.count(rest, "turn") if rest > 0 else "%s%s. " % ["Free" if s.cost == 0 else "%d effort" % s.cost, ", %d oil" % oil if oil > 0 else ""]
+	var cost := "Ready in %s. " % Core.count(rest, "turn") if rest > 0 else "%s%s. " % ["Free" if price == 0 else "%d effort" % price, ", %d oil" % oil if oil > 0 else ""]
 	var body := UI.stack(0.1, [head, UI.small(cost, "steel" if rest > 0 else "paper", Content.skill_text(s, level))])
 	btn.put(UI.grow(body))
 	btn.disabled = not ready or not Fight.can_use(run, s)
@@ -193,7 +195,7 @@ func _skill_button(entry: Dictionary, i: int, run: Run, ready: bool, aimed: Vari
 	if ready:
 		var words := UI.skill_tip(s, level)
 		if plain > 0:
-			words += "\n\nMissed ring %d, good %d, perfect %d%s." % [Core.whole(plain), Core.whole(plain * Fight.TIMING.hit.good), Core.whole(plain * best), " for each hit" if s.hits > 1 else ""]
+			words += "\n\nOn time %d, perfect %d, mistimed %d%s." % [Core.whole(plain), Core.whole(plain * taps.perfect), Core.whole(plain * taps.miss), " for each hit" if s.hits > 1 else ""]
 		if why != "":
 			words += "\n\n" + why
 		UI.tip(btn, words)
@@ -245,8 +247,17 @@ func draw() -> void:
 	var end := UI.button("End turn", end_turn, "Enter", "main")
 	end.name = "end-turn"
 	end.disabled = not ready
-	var effort := UI.row(0.6, [UI.tip(UI.b("Effort"), "Effort is what skills cost. It comes back every turn."), dots, UI.text("Turn %d" % turn, "faint", 1.0, "body", false),
-		UI.grow(chips({"ward": look.ward, "burn": f.burn, "weak": f.weak, "exposed": f.exposed}, more)), items, end])
+	var rule := Fight.effort_rule(run)
+	var rule_words := "Effort is what skills cost. It comes back every turn.\n\n%s: %s" % [rule.name, rule.text]
+	var burn: Btn = null
+	if rule.k == "oil":
+		var oil_price := Fight.effort_price(run)
+		burn = UI.button("+1 effort, %d oil" % oil_price if oil_price > 0 else "Lamp burned enough", buy_effort, "E")
+		burn.name = "buy-effort"
+		burn.disabled = not ready or not Fight.can_buy_effort(run)
+		UI.tip(burn, "%s. %s" % [rule.name, rule.text])
+	var effort := UI.row(0.6, [UI.tip(UI.b("Effort"), rule_words), dots, UI.tip(UI.text(_rule_now(rule, f), "lamp", 1.0, "body", false), rule_words), UI.text("Turn %d" % turn, "faint", 1.0, "body", false),
+		UI.grow(chips({"ward": look.ward, "burn": f.burn, "weak": f.weak, "exposed": f.exposed}, more)), burn, items, end])
 
 	_skills = skills_now()
 	var buttons := Shelf.new(13.5, 0.5)
@@ -259,7 +270,7 @@ func draw() -> void:
 	var log := Log.new(fight_log, "What happened")
 	log.custom_minimum_size = Vector2(UI.rem(15.5), maxf(UI.rem(9), size.y - UI.rem(4.8)))
 	log.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	var scroll := page(UI.row(0.8, [_stack, log]), [[UI.range_text(_skills.size()), "Skill"], ["Tab", "Next target"], ["Space", "Ring"], ["Q", "Item"], ["Enter", "End turn"]])
+	var scroll := page(UI.row(0.8, [_stack, log]), [[UI.range_text(_skills.size()), "Skill"], ["Tab", "Next target"], ["Space", "Ring"], ["Q", "Item"]] + ([["E", "Burn oil"]] if rule.k == "oil" else []) + [["Enter", "End turn"]])
 	if not snug:
 		var stack := _stack
 		After.frames(self, 2, func() -> void:
@@ -308,9 +319,33 @@ func use(s: Dictionary) -> void:
 		line = "You use %s." % s.name
 		choose(func(r: Run) -> void: Fight.use(r, s, t), line)
 		return
-	line = "%s is ready in %s." % [s.name, Core.count(rest, "turn")] if rest > 0 else "Not enough %s for %s." % ["effort" if run.fight.effort < s.cost else "oil", s.name]
+	line = "%s is ready in %s." % [s.name, Core.count(rest, "turn")] if rest > 0 else "Not enough %s for %s." % ["effort" if run.fight.effort < Fight.cost(run, s) else "oil", s.name]
 	main.sfx.play("miss")
 	draw()
+
+## Burns oil for one more effort, for the character who can.
+func buy_effort() -> void:
+	if busy:
+		return
+	if Fight.can_buy_effort(session.run):
+		line = "You turn the lamp up."
+		choose(func(r: Run) -> void: Fight.buy_effort(r), line)
+		return
+	if Fight.effort_rule(session.run).k == "oil":
+		line = "Not enough oil for more effort." if Fight.effort_price(session.run) > 0 else "The lamp has burned enough this turn."
+		main.sfx.play("miss")
+		draw()
+
+## A few words on where the character's own effort rule stands right now.
+static func _rule_now(rule: Dictionary, f: Dictionary) -> String:
+	match rule.k:
+		"keep": return "%s: unspent effort is kept" % rule.name
+		"oil": return rule.name
+		"peal": return "%s +%d" % [rule.name, f.peal]
+		"third":
+			var left: int = 2 - f.usedNow % 3
+			return "%s: next skill is free" % rule.name if left == 0 else "%s: free after %s" % [rule.name, Core.count(left, "skill")]
+	return ""
 
 func end_turn() -> void:
 	if not busy:
@@ -414,7 +449,7 @@ func catch_up() -> void:
 	if not is_block:
 		var struck: Variant = Fight.foe(f, f.swing.target) if f.swing.target != null else null
 		on = "foe-%d" % (f.swing.target if struck != null and struck.hp > 0 else target())
-	var words: String = {"miss": "Too early" if tap.early else "Too late", "good": "Good block" if is_block else "Good hit", "perfect": "Perfect block!" if is_block else "Perfect hit!"}[timing]
+	var words: String = {"miss": "Too early" if tap.early else "Too late", "good": "On time", "perfect": "Perfect block!" if is_block else "Perfect hit!"}[timing]
 	fly(on, words, {"miss": "faint", "good": "", "perfect": "lamp"}[timing], timing == "perfect")
 	main.sfx.play("miss" if timing == "miss" else ("perfect" if timing == "perfect" else ("block" if is_block else "hit")))
 	settle(timing, is_block)
@@ -559,6 +594,8 @@ func key(k: String, e: InputEventKey) -> bool:
 		end_turn()
 	elif k == "q":
 		bag()
+	elif k == "e":
+		buy_effort()
 	elif k == "Tab" or k == "ArrowRight" or k == "ArrowLeft":
 		var up := Fight.standing(session.run.fight)
 		var now: Variant = target()

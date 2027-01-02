@@ -35,13 +35,13 @@ static func help(main: Main) -> void:
 	main.open_dialog("How to play", func(_fill: Callable, _close: Callable) -> Array:
 		var pairs := Shelf.new(1, 0.7, 2)
 		pairs.put(_lesson(UI.sprite(main.hero(), 3), "The map", "{Arrows} or {WASD} or click a tile. {E} walks on to somewhere new.", "Each step burns 1 lamp oil. Find the stairs. An unlit lamp gives oil, then a rest or practice."))
-		pairs.put(_lesson(UI.sprite("nipper", 3), "Fights", "You have 3 effort a turn. {1} to {7} use skills, {Tab} changes target, {Enter} ends the turn.", "Each villain shows its next move. Guard gives Ward, which soaks up damage."))
+		pairs.put(_lesson(UI.sprite("nipper", 3), "Fights", "You have 3 effort a turn, and each kit earns or spends it in a way of its own. {1} to {7} use skills, {Tab} changes target, {Enter} ends the turn.", "Each villain shows its next move. Guard gives Ward, which soaks up damage."))
 		pairs.put(_lesson(UI.sprite("triphammer", 3), "Footing", "The pale bars under a villain are its footing. Knock them all out and it loses its next move.", "It also takes half as much damage again until it stands up."))
 		pairs.put(_lesson(UI.sprite("check", 3), "Checks and chests", "Something odd is a choice. You see the odds and both results before you roll.", "Chests hold an item or a relic. Relics work by themselves."))
 		return [
 			_lesson(RingDemo.new(), "The ring: press Space when it reaches the white line",
-				"Every hit and every block opens a closing ring. Press {Space} or click anywhere. On the line is perfect, in the pale band is good, and anything else is a miss.",
-				"A miss still hits, for the number shown. Good hits do a quarter more and perfect hits half more. A good block takes a third off a blow, and a perfect block two thirds. You can slow the rings or turn them off in Settings."),
+				"Every hit and every block opens a closing ring. Press {Space} or click anywhere. On the line is perfect, in the pale band is on time, and anything else is mistimed.",
+				"The ring is a small edge. An on-time tap does the number shown, a perfect one is 6% better and a mistimed one 6% worse. Only a few Shadow skills pay more for a perfect tap. You can slow the rings or turn them off in Settings."),
 			pairs,
 			_lesson(UI.sprite("lit", 3), "What you keep",
 				"When a run ends, skills, relics and items are gone. Embers, and everything you buy with them at the Guild, are yours for good.",
@@ -98,7 +98,7 @@ static func settings(main: Main) -> void:
 				main.set_sound(v)
 				fill.call()),
 			UI.row(0.6, [UI.b("Volume"), volume]),
-			Tick.new("Timing rings", "With rings off, every hit and block counts as a good one, so only your choices matter.", s.timing, false, func(v: bool) -> void:
+			Tick.new("Timing rings", "With rings off, every hit and block counts as on time, so only your choices matter.", s.timing, false, func(v: bool) -> void:
 				session.adjust({"timing": v})
 				fill.call()),
 			Tick.new("Slower rings", "Half as much time again, and a wider band.", s.slow, not s.timing, func(v: bool) -> void:

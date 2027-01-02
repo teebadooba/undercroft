@@ -96,10 +96,10 @@ static func _trick_text(trick: Variant, i: int) -> String:
 		"tripleIfBroken": return "Three times that if its footing is broken."
 		"halfAgainIfBroken": return "Half again if its footing is broken."
 		"doubleIfFresh": return "Double against a foe at full health."
-		"sharpTiming": return "Perfect timing hits for two and a quarter times."
+		"sharpTiming": return "A perfect tap deals 80% more. A mistimed one deals 20% less."
 		"doubleBurn": return "Then double the burn on it."
 		"burnHits": return "Deal %s times the foe's burn. The burn stays." % Core.num(n[i])
-		"eatBurn": return "Put out a foe's burn, deal three times that much, and heal %d." % (n + 2 * i)
+		"eatBurn": return "Put out a foe's burn, deal four times that much, and heal %d." % (n + 2 * i)
 		"stoke": return "For this fight, burn you cause is %s higher." % Core.num(n[i])
 		"echo": return "Your next skill happens twice."
 		"effort": return "Gain %s effort." % Core.num(n[i])

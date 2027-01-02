@@ -3866,7 +3866,7 @@
       "skills": ["thincut", "sidestep"],
       "items": ["shawl"],
       "abilities": {"might": 2, "hands": 4, "wits": 2, "nerve": 1},
-      "effort": {"k": "third", "name": "Quick hands", "text": "Every third skill you use in a turn costs no effort."}
+      "effort": {"k": "third", "base": 2, "less": 9, "name": "Quick hands", "text": "You have 2 effort a turn, and every third skill you use in a turn costs none."}
     }
   ],
   "training": [

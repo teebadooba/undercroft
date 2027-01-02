@@ -158,7 +158,7 @@ static func start_turn(run: Run) -> void:
 	# The peal builds while nothing gets through, and falls silent when something does.
 	if rule.k == "peal" and f.turn > 1:
 		f.peal = 0 if f.gotThrough else mini(rule.most, f.peal + 1)
-	var fresh_effort := maxi(0, 3 + run.stat("maxEffort") + f.effortNext + (f.peal if rule.k == "peal" else 0))
+	var fresh_effort := maxi(0, rule.get("base", 3) + run.stat("maxEffort") + f.effortNext + (f.peal if rule.k == "peal" else 0))
 	if rule.k == "keep":
 		f.effort = mini(maxi(rule.most, fresh_effort), fresh_effort + f.effort)
 	else:
@@ -244,14 +244,15 @@ static func oil_cost(run: Run, s: Dictionary) -> int:
 	return 0 if run.has_quirk("freeOil") else s.oil
 
 ## How this run's character earns and spends effort: { k, name, text } and the rule's own numbers.
-## "keep" holds unspent effort, "oil" buys effort with oil, "peal" builds while no blow gets through, "third" makes every third skill free.
+## "keep" holds unspent effort, "oil" buys effort with oil, "peal" builds while no blow gets through, "third" makes every third skill in a turn cheaper.
 static func effort_rule(run: Run) -> Dictionary:
 	return Content.kit(run.kit).effort
 
 ## What a skill would cost in effort if it were used now.
 static func cost(run: Run, s: Dictionary) -> int:
-	if effort_rule(run).k == "third" and run.fight.usedNow % 3 == 2:
-		return 0
+	var rule := effort_rule(run)
+	if rule.k == "third" and run.fight.usedNow % 3 == 2:
+		return maxi(0, s.cost - rule.less)
 	return s.cost
 
 static func can_use(run: Run, s: Dictionary) -> bool:

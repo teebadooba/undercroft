@@ -231,7 +231,7 @@ func draw() -> void:
 	_boxes["you"] = you
 
 	var dots := UI.row(0.25)
-	for i in maxi(3, f.effort):
+	for i in maxi(Fight.effort_rule(run).get("base", 3), f.effort):
 		dots.add_child(Dot.new(i < f.effort))
 	var more: Array = [
 		UI.b("Next %s will miss" % Core.count(f.evade, "hit")) if f.evade > 0 else null,

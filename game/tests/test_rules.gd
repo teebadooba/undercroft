@@ -276,18 +276,18 @@ func test_the_hand_bell_peals_while_nothing_gets_through() -> void:
 	pass_turn(r)
 	same(r.fight.effort, 3, "the others do not peal")
 
-func test_the_soft_shoes_get_every_third_skill_free() -> void:
+func test_the_soft_shoes_have_less_effort_and_every_third_skill_free() -> void:
 	var r := start_as("shadow", ["porter"], ["post"])
 	var post: Dictionary = Content.skill("post")
-	same([Fight.cost(r, post), Fight.cost(r, Content.strike())], [2, 1], "the first skill costs what it costs")
+	same([r.fight.effort, Fight.cost(r, post), Fight.cost(r, Content.strike())], [2, 2, 1], "2 effort, and the first skill costs what it costs")
 	Fight.use(r, Content.guard_up())
 	Fight.use(r, Content.guard_up())
-	same([r.fight.effort, Fight.cost(r, post), Fight.can_use(r, post)], [1, 0, true], "the third is free, whatever it costs")
+	same([r.fight.effort, Fight.cost(r, post), Fight.can_use(r, post)], [0, 0, true], "the third is free, whatever it costs")
 	Fight.use(r, post)
 	Fight.land(r, "good")
-	same([r.fight.effort, Fight.cost(r, Content.strike())], [1, 1], "and the fourth is paid for")
+	same([foe0(r).hp < foe0(r).maxHp, Fight.cost(r, Content.strike()), Fight.can_use(r, Content.strike())], [true, 1, false], "and the fourth is paid for")
 	pass_turn(r)
-	same([r.fight.usedNow, Fight.cost(r, Content.strike())], [0, 1], "the count starts over each turn")
+	same([r.fight.usedNow, r.fight.effort, Fight.cost(r, Content.strike())], [0, 2, 1], "the count starts over each turn")
 	r = start_as("hook", ["porter"], ["post"])
 	Fight.use(r, Content.guard_up())
 	Fight.use(r, Content.guard_up())

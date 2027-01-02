@@ -143,6 +143,16 @@ func _go() -> void:
 	await frames(3)
 	(main.screen as RewardScreen).pick(full.rewards[0].offers[0])
 	await shot("pocket-full")
+	# Villains with natures, and the Long Hook's pay-off skills, on another copy.
+	var marked: Run = kept.clone()
+	marked.skills = ["shoulder", "haul", "heave", "catch", "knell"].map(func(k: String) -> Dictionary: return Run.learned(k))
+	Fight.start(marked, {"k": "foes", "ids": ["bailiff", "thief", "goose"], "elite": false})
+	Fight.take_moments(marked)
+	main.session.run = marked
+	main.session.page = "fight"
+	main.show_page()
+	await frames(60)
+	await shot("fight-natures")
 	main.session.run = kept
 	main.session.page = kept.stage
 	main.show_page()

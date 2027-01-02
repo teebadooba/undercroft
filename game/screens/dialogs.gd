@@ -36,7 +36,7 @@ static func help(main: Main) -> void:
 		var pairs := Shelf.new(1, 0.7, 2)
 		pairs.put(_lesson(UI.sprite(main.hero(), 3), "The map", "{Arrows} or {WASD} or click a tile. {E} walks on to somewhere new.", "Each step burns 1 lamp oil. Find the stairs. An unlit lamp gives oil, then a rest or practice."))
 		pairs.put(_lesson(UI.sprite("nipper", 3), "Fights", "Skills cost effort, which comes back every turn. Each kit earns or spends it in a way of its own. {1} to {7} use skills, {Tab} changes target, {Enter} ends the turn.", "Each villain shows its next move. Guard gives Ward, which soaks up damage."))
-		pairs.put(_lesson(UI.sprite("triphammer", 3), "Footing", "The pale bars under a villain are its footing. Knock them all out and it loses its next move.", "It also takes half as much damage again until it stands up."))
+		pairs.put(_lesson(UI.sprite("triphammer", 3), "Footing", "The pale bars under a villain are its footing. Knock them all out and it loses its next move.", "It also takes half as much damage again until it stands up. Some villains are Plated, Barbed or Slippery, named in yellow under their name: point at the word to see what it does. Broken footing switches it off."))
 		pairs.put(_lesson(UI.sprite("check", 3), "Checks and chests", "Something odd is a choice. You see the odds and both results before you roll.", "Chests hold an item or a relic. Relics work by themselves."))
 		return [
 			_lesson(RingDemo.new(), "The ring: press Space when it reaches the white line",

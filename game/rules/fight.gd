@@ -24,10 +24,12 @@ static func fresh() -> Dictionary:
 		# For each character's own effort rule: skills used this turn, effort bought with oil this turn,
 		# how far the peal has built, and whether a blow got through since your last turn.
 		"usedNow": 0, "bought": 0, "peal": 0, "gotThrough": false,
+		# How many times over the skill in progress hits (Heave, Twist the Knife), and the slippery foes that have already slipped a hit this turn.
+		"swingTimes": 1, "slipped": [],
 	}
 
 ## What a fight saved before a rule was added does not have yet.
-const _LATER := {"usedNow": 0, "bought": 0, "peal": 0, "gotThrough": false}
+const _LATER := {"usedNow": 0, "bought": 0, "peal": 0, "gotThrough": false, "swingTimes": 1, "slipped": []}
 
 const _FOE := {"id": TYPE_INT, "kind": TYPE_STRING, "elite": TYPE_BOOL, "maxHp": TYPE_INT, "maxPoise": TYPE_INT, "power": TYPE_FLOAT, "hp": TYPE_INT, "poise": TYPE_INT,
 	"ward": TYPE_INT, "burn": TYPE_INT, "weak": TYPE_INT, "exposed": TYPE_INT, "might": TYPE_INT, "broken": TYPE_BOOL, "angry": TYPE_BOOL, "step": TYPE_INT, "breaks": TYPE_INT}
@@ -37,7 +39,7 @@ const _SHAPE := {
 	"swing": {"?": {"skill": TYPE_STRING, "level": TYPE_INT, "target": {"?": TYPE_INT}, "left": TYPE_INT, "of": TYPE_INT}},
 	"blow": {"?": {"foe": TYPE_INT, "left": TYPE_INT, "of": TYPE_INT}},
 	"queue": [TYPE_INT], "exposedAtStart": TYPE_INT, "effortNext": TYPE_INT, "played": TYPE_INT, "bellUsed": TYPE_BOOL, "struck": TYPE_BOOL, "foesTurn": TYPE_BOOL, "hurtHere": TYPE_BOOL, "nextID": TYPE_INT,
-	"usedNow": TYPE_INT, "bought": TYPE_INT, "peal": TYPE_INT, "gotThrough": TYPE_BOOL,
+	"usedNow": TYPE_INT, "bought": TYPE_INT, "peal": TYPE_INT, "gotThrough": TYPE_BOOL, "swingTimes": TYPE_INT, "slipped": [TYPE_INT],
 	"moments": [{"beat": {"k": TYPE_STRING}, "look": {"hp": TYPE_INT, "ward": TYPE_INT, "effort": TYPE_INT, "foes": [_FOE]}}],
 }
 
@@ -46,10 +48,10 @@ static func fits(f: Variant) -> bool:
 	if typeof(f) == TYPE_DICTIONARY:
 		for k: String in _LATER:
 			if not f.has(k):
-				f[k] = _LATER[k]
+				f[k] = _LATER[k].duplicate() if typeof(_LATER[k]) == TYPE_ARRAY else _LATER[k]
 	if not Core.fits(f, _SHAPE):
 		return false
-	if f.usedNow < 0 or f.bought < 0 or f.peal < 0 or f.peal > 9:
+	if f.usedNow < 0 or f.bought < 0 or f.peal < 0 or f.peal > 9 or f.swingTimes < 1 or f.swingTimes > 99:
 		return false
 	var ids := {}
 	for e: Dictionary in f.foes:
@@ -89,6 +91,7 @@ static func clone(f: Dictionary) -> Dictionary:
 	c.swing = f.swing.duplicate() if f.swing != null else null
 	c.blow = f.blow.duplicate() if f.blow != null else null
 	c.queue = f.queue.duplicate()
+	c.slipped = f.slipped.duplicate()
 	c.moments = f.moments.duplicate()
 	return c
 
@@ -115,6 +118,32 @@ static func foe_name(e: Dictionary) -> String:
 
 static func is_up(e: Dictionary) -> bool:
 	return e.hp > 0
+
+## What sets a villain apart, while it counts: { k, v }, or null. Broken footing switches it off.
+## "plated" takes v off every hit, "barbed" costs you v for every hit that leaves it standing, "slippery" makes the first hit each turn a graze, for half.
+static func nature(e: Dictionary) -> Variant:
+	return null if e.broken else villain_of(e).nature
+
+## Whether the next hit on a foe would only graze it because it is slippery.
+static func will_slip(f: Dictionary, e: Dictionary) -> bool:
+	var n: Variant = nature(e)
+	return n != null and n.k == "slippery" and not f.slipped.has(e.id)
+
+## Whether a foe's next move is the big blow it has been building up to.
+static func is_winding(e: Dictionary) -> bool:
+	var v: Dictionary = Content.villain(e.kind)
+	var m: Array = v.angry if e.angry else v.moves
+	var next: Dictionary = m[e.step % m.size()]
+	if next.kind != "attack":
+		return false
+	return next.heavy or (e.step > 0 and m[(e.step - 1) % m.size()].kind == "ready")
+
+## What a hit of some size does once the foe's nature has had its say.
+static func after_nature(f: Dictionary, e: Dictionary, amount: int) -> int:
+	if will_slip(f, e):
+		return Core.whole(amount / 2.0)
+	var n: Variant = nature(e)
+	return maxi(0, amount - n.v) if n != null and n.k == "plated" else amount
 
 ## What a foe will do next. Broken footing costs it this move.
 static func next_move(e: Dictionary) -> Dictionary:
@@ -167,6 +196,7 @@ static func start_turn(run: Run) -> void:
 	f.usedNow = 0
 	f.bought = 0
 	f.gotThrough = false
+	f.slipped = []
 	f.bellUsed = false
 	for skill_id: String in f.waits.keys():
 		if f.waits[skill_id] > 1:
@@ -191,7 +221,17 @@ static func damage_shown(run: Run, skill: Dictionary) -> int:
 
 ## What a hit would do to a foe with a plain tap.
 static func damage(run: Run, skill: Dictionary, target: Dictionary) -> int:
-	return Core.whole(plain_damage(run, skill, maxi(1, run.level(skill.id)), target))
+	return after_nature(run.fight, target, Core.whole(plain_damage(run, skill, maxi(1, run.level(skill.id)), target)))
+
+## How many times over a skill would hit if it were used now (Heave, Twist the Knife), or is hitting if it is under way.
+static func times(run: Run, skill: Dictionary) -> int:
+	var f := run.fight
+	var tk: String = skill.trick.k if skill.trick != null else ""
+	if tk != "allEffort" and tk != "perUsed":
+		return 1
+	if f.swing != null and f.swing.skill == skill.id:
+		return f.swingTimes
+	return maxi(1, f.effort) if tk == "allEffort" else 1 + f.usedNow
 
 static func plain_damage(run: Run, skill: Dictionary, level: int, target: Variant) -> float:
 	var i := level - 1
@@ -199,6 +239,12 @@ static func plain_damage(run: Run, skill: Dictionary, level: int, target: Varian
 	var tk: String = trick.k if trick != null else ""
 	var f := run.fight
 	var base: float = skill.damage[i] + (run.stat("strike") if skill.id == "strike" else 0)
+	match tk:
+		"wardHits": base = f.ward * trick.v[i]
+		"allEffort", "perUsed": base *= times(run, skill)
+		"doubleIfEvading":
+			if f.evade > 0:
+				base *= 2
 	var broken_by := 1.5 + run.stat("broken") / 100.0
 	if target != null:
 		match tk:
@@ -208,6 +254,9 @@ static func plain_damage(run: Run, skill: Dictionary, level: int, target: Varian
 			"halfAgainIfBroken": broken_by *= 1.5
 			"doubleIfFresh":
 				if target.hp == target.maxHp:
+					base *= 2
+			"doubleIfWeak":
+				if target.weak > 0:
 					base *= 2
 	if not (base > 0):
 		return 0.0
@@ -308,7 +357,9 @@ static func use(run: Run, skill: Dictionary, on: Variant = null) -> void:
 		return
 	var f := run.fight
 	var target: Variant = aimed(run, on) if skill.target == "one" else null
-	f.effort -= cost(run, skill)
+	var tk: String = skill.trick.k if skill.trick != null else ""
+	f.swingTimes = times(run, skill)
+	f.effort = 0 if tk == "allEffort" else f.effort - cost(run, skill)
 	f.usedNow += 1
 	run.add_oil(-oil_cost(run, skill))
 	if skill.wait > 0:
@@ -346,6 +397,9 @@ static func land(run: Run, timing: String) -> void:
 		ids = [target]
 	for foe_id: int in ids:
 		hit_foe(run, skill, swing.level, foe_id, timing)
+		# Barbs can be the end of you.
+		if run.stage != "fight":
+			return
 	if timing == "perfect":
 		run.tally.perfectHits += 1
 		fire(run, "perfectHit")
@@ -359,17 +413,34 @@ static func land(run: Run, timing: String) -> void:
 	finish_if_won(run)
 
 static func hit_foe(run: Run, skill: Dictionary, level: int, foe_id: int, timing: String) -> void:
-	var e: Dictionary = foe(run.fight, foe_id)
+	var f := run.fight
+	var e: Dictionary = foe(f, foe_id)
 	var lv := level - 1
 	var tk: String = skill.trick.k if skill.trick != null else ""
-	var times: float = TIMING.sharp[timing] if tk == "sharpTiming" else TIMING.hit[timing]
-	var amount := Core.whole(plain_damage(run, skill, level, e) * times)
+	var kind: Variant = nature(e)
+	var by: float = TIMING.sharp[timing] if tk == "sharpTiming" else TIMING.hit[timing]
+	var amount := after_nature(f, e, Core.whole(plain_damage(run, skill, level, e) * by))
+	if will_slip(f, e):
+		f.slipped.append(foe_id)
+		tell(run, {"k": "foeSlipped", "id": foe_id})
 	if tk == "eatBurn":
 		e.burn = 0
 	strike(run, foe_id, amount, timing)
 	if not is_up(e):
 		return
-	shake(run, foe_id, skill.poise[lv] + run.stat("poise"))
+	if kind != null and kind.k == "barbed":
+		var held := mini(f.ward, kind.v)
+		f.ward -= held
+		if kind.v > held:
+			wound(run, kind.v - held, {"k": "barbed", "id": foe_id, "n": kind.v - held}, foe_name(e))
+		else:
+			tell(run, {"k": "barbed", "id": foe_id, "n": 0})
+		if run.stage != "fight":
+			return
+	if tk == "breakIfWinding" and is_winding(e):
+		shake(run, foe_id, e.poise)
+	# Heave knocks at the footing once for each point of effort behind it.
+	shake(run, foe_id, skill.poise[lv] * (f.swingTimes if tk == "allEffort" else 1) + run.stat("poise"))
 	ignite(run, foe_id, skill.burn[lv])
 	e.weak = maxi(e.weak, skill.weak[lv])
 	e.exposed = maxi(e.exposed, skill.exposed[lv])
@@ -395,6 +466,8 @@ static func apply(run: Run, skill: Dictionary, level: int, target: Variant) -> v
 			ignite(run, foe_id, skill.burn[i])
 			if tk == "doubleBurn":
 				e.burn *= 2
+			if tk == "ifBurning" and e.burn > 0:
+				shake(run, foe_id, n[i])
 			e.weak = maxi(e.weak, skill.weak[i])
 	if skill.id == "guard":
 		fire(run, "guarded")
@@ -410,6 +483,12 @@ static func apply(run: Run, skill: Dictionary, level: int, target: Variant) -> v
 			run.add_oil(n[i])
 			tell(run, {"k": "oil", "n": n[i]})
 		"cleanse": shed(run)
+		"burnNow":
+			for e: Dictionary in standing(f):
+				if e.burn > 0:
+					var flash := Core.whole(e.burn * n[i])
+					run.tally.burned += mini(flash, e.hp)
+					wound_foe(run, e.id, flash, {"k": "foeBurned", "id": e.id, "n": flash})
 
 ## Uses the item in a place in the pocket.
 static func use_item(run: Run, i: int, on: Variant = null) -> void:
@@ -640,7 +719,7 @@ static func ignite(run: Run, foe_id: int, n: int) -> void:
 	e.burn += n + run.fight.stoke + run.stat("burn")
 
 ## Hurts the lamplighter.
-static func wound(run: Run, n: int, beat: Dictionary) -> void:
+static func wound(run: Run, n: int, beat: Dictionary, from: Variant = null) -> void:
 	if not (n > 0):
 		return
 	var f := run.fight
@@ -652,7 +731,7 @@ static func wound(run: Run, n: int, beat: Dictionary) -> void:
 	if run.survive_once():
 		tell(run, {"k": "saved"})
 	else:
-		var by: Variant = foe_name(foe(f, f.blow.foe)) if f.blow != null else null
+		var by: Variant = foe_name(foe(f, f.blow.foe)) if f.blow != null else from
 		f.blow = null
 		run.end(false, by if by != null else "Your own burning coat")
 

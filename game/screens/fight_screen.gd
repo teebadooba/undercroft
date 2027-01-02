@@ -111,6 +111,14 @@ func _foe_card(e: Dictionary, run: Run, ready: bool, chosen: Variant, many: bool
 	var inner := UI.stack(0.25)
 	var name_row := UI.centred(UI.b(Fight.foe_name(e), "", 1.0, true))
 	inner.add_child(name_row)
+	var kind: Variant = Content.villain(e.kind).nature
+	if kind != null and not down:
+		# What sets this villain apart. Faint while broken footing has switched it off, or once a slippery one has slipped.
+		var off: bool = e.broken or (kind.k == "slippery" and run.fight.slipped.has(e.id))
+		var tag := UI.centred(UI.b(Content.nature_name(kind), "faint" if off else "lamp", 0.95, true))
+		tag.name = "nature-%d" % e.id
+		tag.mouse_default_cursor_shape = Control.CURSOR_HELP
+		inner.add_child(UI.tip(tag, Content.nature_text(kind) + (" Not now." if off else "")))
 	var figure := UI.sprite(e.kind, 3.0 if snug else (6.0 if boss else 5.0))
 	figure.tilt = 9.0 if e.broken else 0.0
 	_figures["foe-%d" % e.id] = figure
@@ -165,6 +173,7 @@ func _skill_button(entry: Dictionary, i: int, run: Run, ready: bool, aimed: Vari
 		num = Fight.damage(run, s, aimed) if aimed != null else Fight.damage_shown(run, s)
 	var oil := Fight.oil_cost(run, s)
 	var value := ""
+	var slips: bool = s.isAttack and aimed != null and s.target == "one" and Fight.will_slip(f, aimed)
 	if num > 0:
 		value = "%d%s" % [num, "×%d" % s.hits if s.hits > 1 else ""]
 	elif s.ward[level - 1] > 0:
@@ -195,7 +204,10 @@ func _skill_button(entry: Dictionary, i: int, run: Run, ready: bool, aimed: Vari
 	if ready:
 		var words := UI.skill_tip(s, level)
 		if plain > 0:
-			words += "\n\nOn time %d, perfect %d, mistimed %d%s." % [Core.whole(plain), Core.whole(plain * taps.perfect), Core.whole(plain * taps.miss), " for each hit" if s.hits > 1 else ""]
+			var lands := func(x: float) -> int: return Fight.after_nature(f, aimed, Core.whole(x)) if aimed != null else Core.whole(x)
+			words += "\n\nOn time %d, perfect %d, mistimed %d%s." % [lands.call(plain), lands.call(plain * taps.perfect), lands.call(plain * taps.miss), " for each hit" if s.hits > 1 else ""]
+		if slips:
+			words += " %s is slippery: the first hit on it this turn lands for half." % Fight.foe_name(aimed)
 		if why != "":
 			words += "\n\n" + why
 		UI.tip(btn, words)
@@ -519,6 +531,18 @@ func show_moment(m: Dictionary) -> void:
 			say("%s.%s" % [line, "" if n.kind == "attack" else " %s." % effects(n)])
 			moved = ["foe-%d" % b.id, "lunge"]
 			pause = 0.6 if n.kind == "attack" else 0.9
+		"foeSlipped":
+			fly("foe-%d" % b.id, "Grazed", "steel")
+			say("%s slips half of the first hit." % name.call(b.id), "steel")
+		"barbed":
+			if b.n > 0:
+				fly("you", "Barbs −%d" % b.n, "blood", true)
+				say("%s's barbs cost you %d." % [name.call(b.id), b.n], "blood")
+				main.sfx.play("hurt")
+				moved = ["you", "hit"]
+			else:
+				say("Your Ward turns %s's barbs." % name.call(b.id), "moss")
+			pause = 0.3
 		"foeAngry":
 			fly("foe-%d" % b.id, "Angry!", "blood", true)
 			line = "%s changes its habits." % name.call(b.id)

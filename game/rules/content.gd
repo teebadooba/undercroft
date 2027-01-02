@@ -44,6 +44,14 @@ static func relic(id: String) -> Variant: return find("relics", id)
 static func item(id: String) -> Variant: return find("items", id)
 static func villain(id: String) -> Variant: return find("villains", id)
 static func check(id: String) -> Variant: return find("checks", id)
+
+## What sets a villain apart, as a short tag ("Plated 3") and as a sentence.
+static func nature_name(n: Dictionary) -> String:
+	var d: Dictionary = data().natures[n.k]
+	return "%s %d" % [d.name, n.v] if n.v > 0 else d.name
+
+static func nature_text(n: Dictionary) -> String:
+	return data().natures[n.k].text.replace("{v}", Core.num(n.v))
 static func kit(id: String) -> Variant: return find("kits", id)
 static func strike() -> Dictionary: return data().strike
 static func guard_up() -> Dictionary: return data().guardUp
@@ -108,4 +116,12 @@ static func _trick_text(trick: Variant, i: int) -> String:
 		"nextHit": return "Your next attack deals %s%% more." % Core.num(n[i])
 		"cleanse": return "Shed every ailment."
 		"oil": return "Gain %s oil." % Core.num(n[i])
+		"allEffort": return "Spends all your effort, and does that much for each point spent."
+		"breakIfWinding": return "Breaks the footing of a foe about to land a wound-up or heavy blow."
+		"burnNow": return "Every burning foe takes %s its burn at once. The burn stays." % ("all of" if n[i] == 1 else "%s times" % Core.num(n[i]))
+		"ifBurning": return "If it is burning, also knock its footing by %s." % Core.num(n[i])
+		"doubleIfWeak": return "Double against a Weak foe."
+		"wardHits": return "Deals %s your Ward. The Ward stays." % ("as much as" if n[i] == 1 else "%s times" % Core.num(n[i]))
+		"perUsed": return "Deals that again for each skill already used this turn."
+		"doubleIfEvading": return "Double while a hit on you is set to miss."
 	return ""

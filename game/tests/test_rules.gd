@@ -293,13 +293,169 @@ func test_the_soft_shoes_have_less_effort_and_every_third_skill_free() -> void:
 	Fight.use(r, Content.guard_up())
 	same(Fight.can_use(r, post), false, "the others pay every time")
 
+## Uses a skill that hits and lands every hit of it on time.
+func hit_with(r: Run, skill_id: String, on: Variant = null) -> void:
+	Fight.use(r, Content.strike() if skill_id == "strike" else Content.skill(skill_id), on)
+	while r.stage == "fight" and r.fight.swing != null:
+		Fight.land(r, "good")
+
+func test_a_plated_villain_shrugs_off_small_hits() -> void:
+	# The Moss Bailiff is Plated 2.
+	var r := start(["bailiff"], ["post"])
+	var full: int = foe0(r).maxHp
+	same([Fight.damage(r, Content.strike(), foe0(r)), Fight.damage(r, Content.skill("post"), foe0(r))], [6, 23], "what the skills say they will do")
+	hit_with(r, "strike")
+	same(foe0(r).hp, full - 6, "a strike of 8 does 6")
+	hit_with(r, "post")
+	same(foe0(r).hp, full - 6 - 23, "a big hit loses the same 2, which is far less of it")
+	foe0(r).burn = 5
+	pass_turn(r)
+	same(foe0(r).hp, full - 6 - 23 - 5, "burn does not care about plates")
+	foe0(r).poise = 1
+	hit_with(r, "strike")
+	ok(foe0(r).broken, "the hit that breaks its footing is still plated")
+	var before: int = foe0(r).hp
+	hit_with(r, "strike")
+	same(before - foe0(r).hp, 12, "with its footing broken the plates hang open: 8, half as much again, nothing off")
+
+func test_a_barbed_villain_costs_you_for_every_hit() -> void:
+	# The Barrow Goose is Barbed 2.
+	var r := start(["goose"])
+	hit_with(r, "strike")
+	same(r.hp, r.max_hp() - 2, "a hit costs 2")
+	Fight.use(r, Content.guard_up())
+	hit_with(r, "strike")
+	same([r.hp, r.fight.ward], [r.max_hp() - 2, 4], "ward takes the barbs first")
+	r = start(["goose"])
+	foe0(r).broken = true
+	hit_with(r, "strike")
+	same(r.hp, r.max_hp(), "no barbs while its footing is broken")
+	r = start(["goose"])
+	foe0(r).burn = 4
+	Fight.end_turn(r)
+	ok(foe0(r).hp == foe0(r).maxHp - 4 and r.fight.blow != null, "burn does not touch the barbs")
+	r = start(["goose"])
+	foe0(r).hp = 5
+	hit_with(r, "strike")
+	same([r.hp, r.stage != "fight"], [r.max_hp(), true], "the hit that fells it is free")
+	r = start(["goose"])
+	r.hp = 2
+	hit_with(r, "strike")
+	same([r.stage, r.won, r.ending], ["over", false, "Barrow Goose"], "barbs can be the end of you, and the page says whose")
+
+func test_a_slippery_villain_slips_half_of_the_first_hit_each_turn() -> void:
+	# The Wick Thief is Slippery.
+	var r := start(["thief"], ["flurry", "post"])
+	var full: int = foe0(r).maxHp
+	same([Fight.damage(r, Content.strike(), foe0(r)), Fight.damage(r, Content.skill("post"), foe0(r))], [4, 13], "the skills say half")
+	hit_with(r, "strike")
+	same([foe0(r).hp, foe0(r).poise, r.fight.effort], [full - 4, foe0(r).maxPoise - 1, 2], "the first hit is a graze for half, and still knocks its footing")
+	same(Fight.damage(r, Content.skill("post"), foe0(r)), 25, "now the big one says 25")
+	hit_with(r, "post")
+	same(foe0(r).hp, full - 4 - 25, "the second lands whole")
+	pass_turn(r)
+	hit_with(r, "flurry")
+	same(foe0(r).hp, full - 29 - 10, "next turn it slips half of one of three quick hits of 4")
+	pass_turn(r)
+	foe0(r).broken = true
+	hit_with(r, "strike")
+	same(foe0(r).hp, full - 39 - 12, "with its footing broken it cannot slip anything")
+	var old: Dictionary = r.fight.duplicate(true)
+	ok(Fight.fits(old), "a fight with a slipped hit in it saves and loads")
+
+func test_heave_spends_everything() -> void:
+	var r := start_as("hook", ["hound"], ["heave"])
+	var heave: Dictionary = Content.skill("heave")
+	same([Fight.times(r, heave), Fight.damage_shown(r, heave)], [3, 30], "3 effort, so 10 three times over")
+	pass_turn(r)
+	same([r.fight.effort, Fight.damage_shown(r, heave)], [6, 60], "a turn held back, and it says 60")
+	var before: int = foe0(r).hp
+	Fight.use(r, heave)
+	same([r.fight.effort, r.fight.swingTimes], [0, 6], "all of it is spent on the way in")
+	Fight.land(r, "good")
+	ok(before - foe0(r).hp == 60 and foe0(r).broken, "one hit of 60, and 6 to its footing, which breaks it")
+	r = start_as("hook", ["hound"], ["heave"])
+	hit_with(r, "strike")
+	hit_with(r, "strike")
+	before = foe0(r).hp
+	hit_with(r, "heave")
+	same(before - foe0(r).hp, 10, "with 1 effort left it is a hit of 10")
+
+func test_catch_the_swing_breaks_a_wound_up_villain() -> void:
+	# The Rope Eel winds up, then hits for 21.
+	var r := start(["eel"], ["catch"])
+	ok(not Fight.is_winding(foe0(r)), "it has not wound up yet")
+	pass_turn(r)
+	ok(Fight.is_winding(foe0(r)), "now it has")
+	hit_with(r, "catch")
+	ok(foe0(r).broken and foe0(r).hp == foe0(r).maxHp - 10, "the catch hits for 10 and breaks its footing outright")
+	pass_turn(r)
+	same(r.hp, r.max_hp(), "and the big blow never comes")
+	r = start(["hound"], ["catch"])
+	hit_with(r, "catch")
+	ok(not foe0(r).broken and foe0(r).poise == foe0(r).maxPoise, "on anything else it is only a hit")
+	r = start(["triphammer"], ["catch"])
+	pass_turn(r)
+	ok(Fight.is_winding(foe0(r)), "a heavy blow counts as wound up without a turn spent readying")
+
+func test_flashover_and_smother_pay_off_burn() -> void:
+	var r := start(["bailiff", "spitter"], ["flashover", "smother"])
+	foe0(r).burn = 6
+	var full: Array = r.fight.foes.map(func(e: Dictionary) -> int: return e.hp)
+	Fight.use(r, Content.skill("flashover"))
+	same([full[0] - r.fight.foes[0].hp, full[1] - r.fight.foes[1].hp, foe0(r).burn], [9, 0, 6], "the burning one takes its burn and half again, plates or not, and keeps burning")
+	r = start(["hound", "hound"], ["smother"])
+	r.fight.foes[1].burn = 3
+	Fight.use(r, Content.skill("smother"), r.fight.foes[0].id)
+	same([r.fight.foes[0].weak, r.fight.foes[0].poise], [2, 4], "smother weakens a foe that is not burning")
+	r = start(["hound", "hound"], ["smother"])
+	r.fight.foes[1].burn = 3
+	Fight.use(r, Content.skill("smother"), r.fight.foes[1].id)
+	same([r.fight.foes[1].weak, r.fight.foes[1].poise], [2, 1], "and knocks 3 footing out of one that is")
+
+func test_knell_and_toll_pay_off_weakness_and_ward() -> void:
+	var r := start(["hound"], ["knell", "toll"])
+	var full: int = foe0(r).maxHp
+	hit_with(r, "knell")
+	same(foe0(r).hp, full - 9, "knell on a steady foe")
+	r = start(["hound"], ["knell", "toll"])
+	foe0(r).weak = 1
+	hit_with(r, "knell")
+	same(foe0(r).hp, full - 18, "double on a weak one")
+	Fight.use(r, Content.guard_up())
+	same(Fight.damage_shown(r, Content.skill("toll")), 6, "toll says as much as your ward")
+	pass_turn(r)
+	r.fight.ward = 12
+	var before: int = foe0(r).hp
+	hit_with(r, "toll")
+	same([before - foe0(r).hp, r.fight.ward], [12, 12], "it hits for the ward and the ward stays")
+
+func test_twist_the_knife_and_from_nowhere_pay_off_a_busy_turn() -> void:
+	var r := start(["hound"], ["twist", "nowhere", "sidestep"])
+	var full: int = foe0(r).maxHp
+	hit_with(r, "twist")
+	same(foe0(r).hp, full - 4, "first thing in a turn, the twist is 4")
+	r = start_as("shadow", ["hound"], ["twist", "grit", "quick"])
+	hit_with(r, "grit")
+	Fight.use(r, Content.skill("quick"))
+	var twist: Dictionary = Content.skill("twist")
+	same([Fight.cost(r, twist), Fight.damage(r, twist, foe0(r))], [0, 12], "third in a turn it is free for the Soft Shoes and says 12")
+	var before: int = foe0(r).hp
+	hit_with(r, "twist")
+	same(before - foe0(r).hp, 12, "and does 12")
+	r = start(["hound"], ["nowhere", "sidestep"])
+	same(Fight.damage_shown(r, Content.skill("nowhere")), 15, "from nowhere, with nothing set up")
+	Fight.use(r, Content.skill("sidestep"))
+	hit_with(r, "nowhere")
+	same([full - foe0(r).hp, r.fight.evade], [30, 1], "double with a sidestep ready, and the sidestep is still there")
+
 func test_a_fight_saved_before_the_effort_rules_still_loads() -> void:
 	var r := start(["hound"])
 	var old: Dictionary = r.fight.duplicate(true)
-	for k: String in ["usedNow", "bought", "peal", "gotThrough"]:
+	for k: String in ["usedNow", "bought", "peal", "gotThrough", "swingTimes", "slipped"]:
 		old.erase(k)
 	ok(Fight.fits(old), "it is taken")
-	same([old.usedNow, old.bought, old.peal, old.gotThrough], [0, 0, 0, false], "with the new parts at rest")
+	same([old.usedNow, old.bought, old.peal, old.gotThrough, old.swingTimes, old.slipped], [0, 0, 0, false, 1, []], "with the new parts at rest")
 	old.peal = 40
 	ok(not Fight.fits(old), "but not with a peal that cannot be")
 
@@ -489,7 +645,7 @@ func test_embers_buy_things() -> void:
 	p.buy(health)
 	same(p.rank("health"), 1, "nothing bought with nothing")
 	ok(unique(Profile.upgrades().map(func(u: Dictionary) -> String: return u.id)), "upgrade ids")
-	same([Content.all("skills").size(), Content.all("relics").size()], [32, 36], "how much there is")
+	same([Content.all("skills").size(), Content.all("relics").size()], [40, 36], "how much there is")
 	ok(unique(Content.all("relics").map(func(r: Dictionary) -> String: return r.id)), "relic ids")
 
 func test_winning_opens_the_next_depth_once() -> void:

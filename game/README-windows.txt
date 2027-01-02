@@ -13,6 +13,15 @@ When you find an item with a full pocket you can use the find on the spot,
 or use something you carry and pocket the find. Healing items give a little
 less to make up for it (loaf 12, tonic 22, linen 7).
 
+New in 0.2.7: eight villains have a nature, named in yellow under their
+name. Plated takes a few points off every hit, Barbed costs you health for
+every hit, and Slippery halves the first hit each turn. Burn ignores all
+three, and broken footing switches them off. There are eight new skills
+that pay off a set-up, two for each school: Heave and Catch the Swing,
+Flashover and Smother, Knell and Toll, Twist the Knife and From Nowhere.
+One of each pair can turn up from the first run, the other is sold at the
+Guild.
+
 Keys are shown along the bottom of every screen. H shows how to play.
 F11 switches between a window and the whole screen.
 

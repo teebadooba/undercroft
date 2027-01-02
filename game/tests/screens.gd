@@ -566,6 +566,54 @@ func test_each_kit_shows_and_uses_its_effort_rule() -> void:
 		await settle()
 		ok(main.screen != null, "%s: a skill can be used" % kit.name)
 
+## Opens the fight screen on a fresh run against these villains.
+func fight_with(foes: Array, skills: Array = []) -> void:
+	var folder := fresh_folder()
+	seen_help(folder, false)
+	await open(folder)
+	main.fixed_seed = 11
+	await press(KEY_ENTER)
+	await settle()
+	var run := Run.new(Profile.new(), 11)
+	run.skills = skills.map(func(k: String) -> Dictionary: return Run.learned(k))
+	Fight.start(run, {"k": "foes", "ids": foes, "elite": false})
+	Fight.take_moments(run)
+	main.session.run = run
+	main.session.store.save(run.to_dict(), "run")
+	main.session.page = "fight"
+	main.show_page()
+	await settle()
+
+func test_villain_natures_show_and_count() -> void:
+	await fight_with(["bailiff", "goose"])
+	var run: Run = main.session.run
+	ok(main.screen is FightScreen, "a fight with a plated and a barbed villain is open")
+	ok(find("nature-0") != null and find("nature-1") != null, "each has its nature on its card")
+	ok(shown("Plated 2") and shown("Barbed 2"), "by name and number")
+	ok(shown("6"), "Strike says 6 against the plated one")
+	await digit(1)
+	await settle()
+	run = main.session.run
+	same_pair([run.fight.foes[0].maxHp - run.fight.foes[0].hp, run.hp], [6, run.max_hp()], "a Strike does 6 to it and costs nothing")
+	var screen := main.screen as FightScreen
+	screen.aim = run.fight.foes[1].id
+	screen.draw()
+	await settle()
+	await digit(1)
+	await settle()
+	run = main.session.run
+	same_pair([run.fight.foes[1].maxHp - run.fight.foes[1].hp, run.max_hp() - run.hp], [8, 2], "a Strike on the barbed one does 8 and costs 2")
+	await fight_with(["thief"])
+	run = main.session.run
+	ok(shown("Slippery") and shown("4"), "a slippery villain says so, and Strike says 4")
+	await digit(1)
+	await settle()
+	await digit(1)
+	await settle()
+	run = main.session.run
+	same_pair([run.fight.foes[0].maxHp - run.fight.foes[0].hp, run.fight.slipped], [12, [run.fight.foes[0].id]], "the first Strike grazes for 4 and the second lands for 8")
+	ok(main.screen != null and find("nature-0") != null, "and the screen is still standing")
+
 func same_pair(a: Array, b: Array, what: String) -> void:
 	ok(a == b, "%s: %s, not %s" % [what, a, b])
 
@@ -699,7 +747,7 @@ func test_window_sizes() -> void:
 
 func _go() -> void:
 	await frames(2)
-	for t: String in ["test_whole_runs", "test_first_visit_and_dialogs", "test_guild_shop", "test_map_mouse_and_held_keys", "test_ring_and_closing_mid_ring", "test_each_kit_shows_and_uses_its_effort_rule", "test_a_full_pocket_offers_to_use_things", "test_saves", "test_window_sizes"]:
+	for t: String in ["test_whole_runs", "test_first_visit_and_dialogs", "test_guild_shop", "test_map_mouse_and_held_keys", "test_ring_and_closing_mid_ring", "test_each_kit_shows_and_uses_its_effort_rule", "test_villain_natures_show_and_count", "test_a_full_pocket_offers_to_use_things", "test_saves", "test_window_sizes"]:
 		var only := OS.get_cmdline_user_args()
 		if not only.is_empty() and not only.has(t):
 			continue

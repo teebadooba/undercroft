@@ -183,7 +183,7 @@ func choose(run: Run) -> void:
 				var s: Dictionary = Content.skill(o.id)
 				var same: int = known.filter(func(k: Dictionary) -> bool: return k.school == s.school).size()
 				var attacks: int = known.filter(func(k: Dictionary) -> bool: return k.isAttack).size()
-				return (6 if run.level(o.id) > 0 else 3) + same + (2 if s.isAttack and attacks < 3 else 0) + (-4 if run.skills.size() >= Run.SLOTS and run.level(o.id) == 0 else 0)
+				return (6 if run.level(o.id) > 0 else 3) + same + (2 if s.isAttack and attacks < 3 else 0) + (-4 if run.skills.size() >= Run.SLOTS and run.level(o.id) == 0 else 0) + _set_up(run, known, s)
 		return 0
 	var pick: Dictionary = any(reward.offers) if luck.next() < hands.careless else _first_max(reward.offers, worth_of)
 	if not run.needs_room(pick):
@@ -213,6 +213,22 @@ func choose(run: Run) -> void:
 		run.take(pick, odd)
 	else:
 		run.skip()
+
+## How much more (or less) a pay-off skill is worth for what is already known to set it up.
+static func _set_up(run: Run, known: Array, s: Dictionary) -> int:
+	if s.trick == null:
+		return 0
+	var others: Array = known.filter(func(k: Dictionary) -> bool: return k.id != s.id)
+	var has := func(what: String) -> bool: return others.any(func(k: Dictionary) -> bool: return k[what][0] > 0)
+	var trick := func(what: String) -> bool: return others.any(func(k: Dictionary) -> bool: return k.trick != null and k.trick.k == what)
+	match s.trick.k:
+		"doubleIfWeak": return 3 if has.call("weak") else -2
+		"burnNow", "ifBurning": return 3 if has.call("burn") else -3
+		"wardHits": return 3 if has.call("ward") else -3
+		"doubleIfEvading": return 3 if trick.call("evade") else -3
+		"perUsed": return 3 if run.kit == "shadow" or others.any(func(k: Dictionary) -> bool: return k.cost == 0) else -1
+		"allEffort": return 3 if run.kit == "hook" else 0
+	return 0
 
 func fight(run: Run) -> void:
 	if run.fight.swing != null:
@@ -301,7 +317,8 @@ func plan(run: Run) -> Variant:
 			Fight.use_item(r, m.item, m.target)
 		var gain := worth(r) - now
 		if m.has("skill"):
-			gain /= maxi(1, Fight.cost(run, m.skill))
+			# Weighed against the effort it really took, which for Heave is all of it.
+			gain /= maxi(1, maxi(Fight.cost(run, m.skill), run.fight.effort - r.fight.effort)) if r.stage == "fight" else maxi(1, Fight.cost(run, m.skill))
 		else:
 			gain -= 9
 		if gain > 0.5 and gain > most:
@@ -322,6 +339,9 @@ func worth(run: Run) -> float:
 		var next := Fight.next_move(e)
 		var burning := mini(e.hp, int(e.burn * (e.burn + 1) / 2.0))
 		foes += 7 + e.hp - 0.75 * burning + (-6.0 if e.broken else 1.2 * e.poise) - (4 if e.exposed > 1 else 0)
+		# A slippery foe will still halve a hit: worth a cheap one to be rid of that.
+		if Fight.will_slip(f, e):
+			foes += 6
 		if not e.broken and e.burn < e.hp and next.kind == "attack":
 			coming += Fight.incoming(run, e) * next.hits
 	coming *= maxf(0.2, 1 - 0.45 * f.evade)

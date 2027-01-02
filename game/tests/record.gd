@@ -86,6 +86,7 @@ func _init() -> void:
 
 	var guild: Dictionary = Core.from_json(FileAccess.get_file_as_string(FOLDER + "guild.json"))
 	guild.upgrades = Profile.upgrades()
+	guild.full = Profile.full().to_dict()
 	# Saved runs from the first version must still load, and from there they play on by today's rules.
 	var saves: Array = Core.from_json(FileAccess.get_file_as_string(FOLDER + "saves.json"))
 	for g: Dictionary in saves:

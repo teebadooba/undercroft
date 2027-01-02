@@ -216,6 +216,48 @@
       "isAttack": true
     },
     {
+      "oil": 0,
+      "target": "one",
+      "hits": 1,
+      "damage": [10, 14, 19],
+      "poise": [1, 1, 1],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": {"k": "allEffort"},
+      "starter": true,
+      "school": "hook",
+      "id": "heave",
+      "name": "Heave",
+      "icon": "skill-heave",
+      "cost": 1,
+      "wait": 3,
+      "isAttack": true
+    },
+    {
+      "oil": 0,
+      "target": "one",
+      "hits": 1,
+      "damage": [10, 14, 19],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": {"k": "breakIfWinding"},
+      "starter": false,
+      "school": "hook",
+      "id": "catch",
+      "name": "Catch the Swing",
+      "icon": "skill-catch",
+      "cost": 2,
+      "wait": 3,
+      "isAttack": true
+    },
+    {
       "oil": 1,
       "target": "one",
       "hits": 1,
@@ -381,6 +423,48 @@
       "icon": "boon-hearth",
       "cost": 1,
       "wait": 9,
+      "isAttack": false
+    },
+    {
+      "oil": 0,
+      "target": "all",
+      "hits": 1,
+      "damage": [0, 0, 0],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": {"k": "burnNow", "v": [1.5, 2, 2.5]},
+      "starter": true,
+      "school": "flame",
+      "id": "flashover",
+      "name": "Flashover",
+      "icon": "skill-flashover",
+      "cost": 1,
+      "wait": 3,
+      "isAttack": false
+    },
+    {
+      "oil": 0,
+      "target": "one",
+      "hits": 1,
+      "damage": [0, 0, 0],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [2, 2, 3],
+      "exposed": [0, 0, 0],
+      "trick": {"k": "ifBurning", "v": [3, 4, 5]},
+      "starter": false,
+      "school": "flame",
+      "id": "smother",
+      "name": "Smother",
+      "icon": "skill-smother",
+      "cost": 1,
+      "wait": 3,
       "isAttack": false
     },
     {
@@ -555,6 +639,48 @@
       "oil": 0,
       "target": "one",
       "hits": 1,
+      "damage": [9, 13, 18],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": {"k": "doubleIfWeak"},
+      "starter": true,
+      "school": "bell",
+      "id": "knell",
+      "name": "Knell",
+      "icon": "skill-knell",
+      "cost": 1,
+      "wait": 2,
+      "isAttack": true
+    },
+    {
+      "oil": 0,
+      "target": "one",
+      "hits": 1,
+      "damage": [0, 0, 0],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": {"k": "wardHits", "v": [1, 1.25, 1.5]},
+      "starter": false,
+      "school": "bell",
+      "id": "toll",
+      "name": "Toll",
+      "icon": "skill-toll",
+      "cost": 2,
+      "wait": 3,
+      "isAttack": true
+    },
+    {
+      "oil": 0,
+      "target": "one",
+      "hits": 1,
       "damage": [8, 11, 15],
       "poise": [0, 0, 0],
       "burn": [0, 0, 0],
@@ -718,6 +844,48 @@
       "cost": 1,
       "wait": 4,
       "isAttack": false
+    },
+    {
+      "oil": 0,
+      "target": "one",
+      "hits": 1,
+      "damage": [4, 6, 8],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": {"k": "perUsed"},
+      "starter": true,
+      "school": "shadow",
+      "id": "twist",
+      "name": "Twist the Knife",
+      "icon": "skill-twist",
+      "cost": 1,
+      "wait": 1,
+      "isAttack": true
+    },
+    {
+      "oil": 0,
+      "target": "one",
+      "hits": 1,
+      "damage": [15, 21, 28],
+      "poise": [0, 0, 0],
+      "burn": [0, 0, 0],
+      "ward": [0, 0, 0],
+      "heal": [0, 0, 0],
+      "weak": [0, 0, 0],
+      "exposed": [0, 0, 0],
+      "trick": {"k": "doubleIfEvading"},
+      "starter": false,
+      "school": "shadow",
+      "id": "nowhere",
+      "name": "From Nowhere",
+      "icon": "skill-nowhere",
+      "cost": 2,
+      "wait": 3,
+      "isAttack": true
     }
   ],
   "relics": [
@@ -1254,7 +1422,8 @@
           "text": "Looks for somewhere to be small."
         }
       ],
-      "isBoss": false
+      "isBoss": false,
+      "nature": null
     },
     {
       "angry": [],
@@ -1300,7 +1469,8 @@
           "text": "Gathers something thicker."
         }
       ],
-      "isBoss": false
+      "isBoss": false,
+      "nature": null
     },
     {
       "angry": [],
@@ -1346,7 +1516,8 @@
           "text": "Lets one cold drop fall your way."
         }
       ],
-      "isBoss": false
+      "isBoss": false,
+      "nature": null
     },
     {
       "angry": [],
@@ -1409,7 +1580,8 @@
           "text": "Crouches to charge."
         }
       ],
-      "isBoss": false
+      "isBoss": false,
+      "nature": null
     },
     {
       "angry": [],
@@ -1417,7 +1589,7 @@
       "name": "Wick Thief",
       "region": 1,
       "size": 2,
-      "hp": 59,
+      "hp": 53,
       "poise": 3,
       "moves": [
         {
@@ -1472,7 +1644,8 @@
           "text": "Hugs its bottle."
         }
       ],
-      "isBoss": false
+      "isBoss": false,
+      "nature": {"k": "slippery", "v": 0}
     },
     {
       "angry": [],
@@ -1518,7 +1691,8 @@
           "text": "Opens its mouth, and keeps opening it."
         }
       ],
-      "isBoss": false
+      "isBoss": false,
+      "nature": null
     },
     {
       "angry": [],
@@ -1526,7 +1700,7 @@
       "name": "Moss Bailiff",
       "region": 1,
       "size": 3,
-      "hp": 101,
+      "hp": 91,
       "poise": 5,
       "moves": [
         {
@@ -1581,7 +1755,8 @@
           "text": "Brings both arms down."
         }
       ],
-      "isBoss": false
+      "isBoss": false,
+      "nature": {"k": "plated", "v": 2}
     },
     {
       "angry": [
@@ -1764,7 +1939,8 @@
           "text": "The pipes let go."
         }
       ],
-      "isBoss": true
+      "isBoss": true,
+      "nature": null
     },
     {
       "angry": [],
@@ -1810,7 +1986,8 @@
           "text": "Raps for attention, twice."
         }
       ],
-      "isBoss": false
+      "isBoss": false,
+      "nature": null
     },
     {
       "angry": [],
@@ -1856,7 +2033,8 @@
           "text": "Flicks three pages."
         }
       ],
-      "isBoss": false
+      "isBoss": false,
+      "nature": null
     },
     {
       "angry": [],
@@ -1864,7 +2042,7 @@
       "name": "Barrow Goose",
       "region": 2,
       "size": 2,
-      "hp": 134,
+      "hp": 121,
       "poise": 4,
       "moves": [
         {
@@ -1919,7 +2097,8 @@
           "text": "Hisses. It means it more every time."
         }
       ],
-      "isBoss": false
+      "isBoss": false,
+      "nature": {"k": "barbed", "v": 2}
     },
     {
       "angry": [],
@@ -1927,7 +2106,7 @@
       "name": "Rib Fletcher",
       "region": 2,
       "size": 2,
-      "hp": 115,
+      "hp": 104,
       "poise": 3,
       "moves": [
         {
@@ -1982,7 +2161,8 @@
           "text": "Looks for somewhere else to stand."
         }
       ],
-      "isBoss": false
+      "isBoss": false,
+      "nature": {"k": "slippery", "v": 0}
     },
     {
       "angry": [],
@@ -2045,7 +2225,8 @@
           "text": "Sits up fast, both arms out."
         }
       ],
-      "isBoss": false
+      "isBoss": false,
+      "nature": null
     },
     {
       "angry": [],
@@ -2108,7 +2289,8 @@
           "text": "Turns the spade edge on."
         }
       ],
-      "isBoss": false
+      "isBoss": false,
+      "nature": null
     },
     {
       "angry": [],
@@ -2154,7 +2336,8 @@
           "text": "Leans in to share your flame."
         }
       ],
-      "isBoss": false
+      "isBoss": false,
+      "nature": null
     },
     {
       "angry": [],
@@ -2162,7 +2345,7 @@
       "name": "Crypt Porter",
       "region": 2,
       "size": 3,
-      "hp": 211,
+      "hp": 190,
       "poise": 7,
       "moves": [
         {
@@ -2217,7 +2400,8 @@
           "text": "Sets the coffin lid in front."
         }
       ],
-      "isBoss": false
+      "isBoss": false,
+      "nature": {"k": "plated", "v": 3}
     },
     {
       "angry": [
@@ -2383,7 +2567,8 @@
           "text": "The same again, in triplicate."
         }
       ],
-      "isBoss": true
+      "isBoss": true,
+      "nature": null
     },
     {
       "angry": [],
@@ -2429,7 +2614,8 @@
           "text": "Glows white."
         }
       ],
-      "isBoss": false
+      "isBoss": false,
+      "nature": null
     },
     {
       "angry": [],
@@ -2475,7 +2661,8 @@
           "text": "Wheezes. Hot air."
         }
       ],
-      "isBoss": false
+      "isBoss": false,
+      "nature": null
     },
     {
       "angry": [],
@@ -2483,7 +2670,7 @@
       "name": "Rivet Slinger",
       "region": 3,
       "size": 2,
-      "hp": 205,
+      "hp": 184,
       "poise": 4,
       "moves": [
         {
@@ -2521,7 +2708,8 @@
           "text": "Throws a whole handful."
         }
       ],
-      "isBoss": false
+      "isBoss": false,
+      "nature": {"k": "slippery", "v": 0}
     },
     {
       "angry": [],
@@ -2529,7 +2717,7 @@
       "name": "Chain Hoist",
       "region": 3,
       "size": 2,
-      "hp": 243,
+      "hp": 219,
       "poise": 5,
       "moves": [
         {
@@ -2567,7 +2755,8 @@
           "text": "Lets go of something heavy."
         }
       ],
-      "isBoss": false
+      "isBoss": false,
+      "nature": {"k": "barbed", "v": 1}
     },
     {
       "angry": [],
@@ -2630,7 +2819,8 @@
           "text": "Starts to set again. It will mend itself."
         }
       ],
-      "isBoss": false
+      "isBoss": false,
+      "nature": null
     },
     {
       "angry": [],
@@ -2676,7 +2866,8 @@
           "text": "Counts two. Brace, or break it."
         }
       ],
-      "isBoss": false
+      "isBoss": false,
+      "nature": null
     },
     {
       "angry": [],
@@ -2684,7 +2875,7 @@
       "name": "Slag Hauler",
       "region": 3,
       "size": 3,
-      "hp": 365,
+      "hp": 328,
       "poise": 8,
       "moves": [
         {
@@ -2739,7 +2930,8 @@
           "text": "Puts the pot between you."
         }
       ],
-      "isBoss": false
+      "isBoss": false,
+      "nature": {"k": "plated", "v": 4}
     },
     {
       "angry": [
@@ -2905,7 +3097,8 @@
           "text": "Blows the whistle. A Cinder Mite clocks on."
         }
       ],
-      "isBoss": true
+      "isBoss": true,
+      "nature": null
     }
   ],
   "regions": [
@@ -3946,5 +4139,13 @@
     "poor": {"miss": 0.4, "good": 0.48, "careless": 0.35},
     "average": {"miss": 0.18, "good": 0.56, "careless": 0.22},
     "skilled": {"miss": 0.05, "good": 0.42, "careless": 0.05}
+  },
+  "natures": {
+    "plated": {"name": "Plated", "text": "Every hit on it does {v} less. Burn does not care. Break its footing and the plates hang open."},
+    "barbed": {
+      "name": "Barbed",
+      "text": "Every hit that leaves it standing costs you {v}, less your Ward. Burn does not touch the barbs. Break its footing and they fold flat."
+    },
+    "slippery": {"name": "Slippery", "text": "The first hit on it each turn is only a graze, for half. Lead with something cheap, or break its footing first."}
   }
 }

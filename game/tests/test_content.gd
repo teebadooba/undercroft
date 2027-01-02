@@ -4,7 +4,7 @@ func test_counts() -> void:
 	var c: Dictionary = golden("texts").counts
 	for kind: String in c:
 		same(Content.all(kind).size(), c[kind], kind)
-	same(Content.all("skills").size(), 32, "skills that belong to a school")
+	same(Content.all("skills").size(), 40, "skills that belong to a school")
 	same(Content.all("relics").size(), 36, "relics")
 	same(Content.all("villains").size(), 25, "villains")
 	same(Content.all("checks").size(), 24, "checks")

@@ -449,6 +449,40 @@ func test_twist_the_knife_and_from_nowhere_pay_off_a_busy_turn() -> void:
 	hit_with(r, "nowhere")
 	same([full - foe0(r).hp, r.fight.evade], [30, 1], "double with a sidestep ready, and the sidestep is still there")
 
+## Plays one fight to its end with a test player whose choices and taps never slip. Returns the health left, or 0 if it lost.
+func fight_out(turns: int, kit: String, foes: Array, skills: Array) -> int:
+	var r := start_as(kit, foes, skills)
+	var bot := Player.new({"miss": 0.0, "good": 1.0, "careless": 0.0}, 3)
+	bot.turns = turns
+	var steps := 0
+	while r.stage == "fight" and steps < 600:
+		bot.fight(r)
+		steps += 1
+	ok(steps < 600, "a player looking %d ahead finishes its fight with %s" % [turns, foes])
+	same(unsound(r), "", "and leaves the run sound")
+	return r.hp if r.stage != "over" else 0
+
+func test_players_that_look_ahead() -> void:
+	same(Player.new(Player.HANDS.average, 1).turns, 1, "a test player takes the best move at once unless told to look ahead")
+	var fights := [
+		["hook", ["hound"], ["shoulder", "haul", "brace", "heave"]],
+		["hook", ["eel", "thief"], ["shoulder", "brace", "heave", "catch"]],
+		["flame", ["bailiff"], ["spill", "longwick", "trim", "flashover"]],
+		["flame", ["thief", "spitter"], ["spill", "longwick", "trim", "flashover"]],
+		["bell", ["eel", "nipper"], ["lowbell", "hymn", "carry", "knell"]],
+		["bell", ["bailiff"], ["lowbell", "hymn", "carry", "knell"]],
+		["shadow", ["hound"], ["thincut", "sidestep", "grit", "twist"]],
+		["shadow", ["thief", "reader"], ["thincut", "sidestep", "grit", "twist"]],
+	]
+	var left := [0, 0, 0]
+	for f: Array in fights:
+		for turns: int in [1, 2, 3]:
+			left[turns - 1] += fight_out(turns, f[0], f[1], f[2])
+	print("    health left over 8 fights, looking 1, 2 and 3 turns ahead: %s" % [left])
+	ok(left[1] >= left[0], "looking two turns ahead keeps at least as much health as taking the best move at once: %s" % [left])
+	# The same fight, the same player: the same choices.
+	same(fight_out(2, "hook", ["hound"], ["shoulder", "haul", "brace", "heave"]), fight_out(2, "hook", ["hound"], ["shoulder", "haul", "brace", "heave"]), "a player that looks ahead plays the same fight the same way twice")
+
 func test_a_fight_saved_before_the_effort_rules_still_loads() -> void:
 	var r := start(["hound"])
 	var old: Dictionary = r.fight.duplicate(true)

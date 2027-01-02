@@ -1,7 +1,9 @@
 extends SceneTree
 ## tools/why.sh runs this. It replays the runs tools/measure.sh counts (the player that reads the villain) and says
 ## what ended the lost ones and what the won ones had that the lost ones did not.
-## "-- --runs=40 --hands=average --kit=hook" narrow it.
+## "-- --runs=40 --hands=average --kit=hook" narrow it. "--turns=2" replays the player that looks that many turns ahead.
+
+var turns := 1
 
 func _init() -> void:
 	var runs := 40
@@ -11,6 +13,7 @@ func _init() -> void:
 		if a.begins_with("--runs="): runs = int(a.trim_prefix("--runs="))
 		if a.begins_with("--hands="): hands = a.trim_prefix("--hands=")
 		if a.begins_with("--kit="): only_kit = a.trim_prefix("--kit=")
+		if a.begins_with("--turns="): turns = maxi(1, int(a.trim_prefix("--turns=")))
 	for kit: Dictionary in Content.all("kits"):
 		if only_kit != "" and kit.id != only_kit:
 			continue
@@ -26,6 +29,7 @@ func play(kit: String, hands: String, i: int) -> Dictionary:
 	profile.kit = kit
 	var run := Run.new(profile, 2000 + i)
 	var bot := Player.new(Player.HANDS[hands], i + 7)
+	bot.turns = turns
 	var fights: Array = []
 	var now: Variant = null
 	var n := 0

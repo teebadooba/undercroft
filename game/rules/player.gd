@@ -27,6 +27,11 @@ var hands: Dictionary
 var luck: Luck
 ## A routine player never looks at the villain: every turn it uses its skills in the order they sit in, then Strike.
 var routine := false
+## How far ahead the player weighs a move. 1 takes whatever gains most at once. 2 and 3 play the fight on to the end
+## of this turn and one or two more before judging, so they can hold back or set something up.
+var turns := 1
+## How many of the likeliest moves a player that looks ahead plays out.
+const WIDTH := 5
 ## How often each skill was used, by id, for looking into why runs go as they do.
 var used := {}
 
@@ -273,17 +278,10 @@ func _would_buy_effort(run: Run) -> bool:
 	r.fight.effort += 1
 	return plan(r) != null
 
-## The next choice in a fight, or null to end the turn: { skill, target } or { item, target }.
-func plan(run: Run) -> Variant:
+## Everything that could be done now: { skill, target } for each skill on each foe it could be aimed at, and items in a hard fight.
+static func _moves(run: Run) -> Array:
 	var moves: Array = []
 	var up := Fight.standing(run.fight)
-	if routine:
-		var order: Array = run.skills.map(func(k: Dictionary) -> Dictionary: return Content.skill(k.id))
-		order.append(Content.strike())
-		for s: Dictionary in order:
-			if Fight.can_use(run, s) and not up.is_empty():
-				return {"skill": s, "target": up[0].id if s.target == "one" else null}
-		return null
 	var book: Array = [Content.strike(), Content.guard_up()]
 	for k: Dictionary in run.skills:
 		book.append(Content.skill(k.id))
@@ -304,29 +302,111 @@ func plan(run: Run) -> Variant:
 					moves.append({"item": i, "target": e.id})
 			else:
 				moves.append({"item": i, "target": null})
-	var now := worth(run)
+	return moves
+
+## The next choice in a fight, or null to end the turn: { skill, target } or { item, target }.
+func plan(run: Run) -> Variant:
+	var moves: Array = []
+	var up := Fight.standing(run.fight)
+	if routine:
+		var order: Array = run.skills.map(func(k: Dictionary) -> Dictionary: return Content.skill(k.id))
+		order.append(Content.strike())
+		for s: Dictionary in order:
+			if Fight.can_use(run, s) and not up.is_empty():
+				return {"skill": s, "target": up[0].id if s.target == "one" else null}
+		return null
+	moves = _moves(run)
+	var weighed := _weigh(run, moves)
 	var best: Variant = null
-	var most := 0.0
+	if turns > 1:
+		best = _best_ahead(run, weighed)
+	else:
+		var most := 0.0
+		for w: Array in weighed:
+			if w[0] > 0.5 and w[0] > most:
+				best = w[1]
+				most = w[0]
+	if best != null and luck.next() < hands.careless:
+		best = any(moves)
+	return best
+
+## What each move would gain at once, for each point of effort it takes: [gain, move] in the order given.
+func _weigh(run: Run, moves: Array) -> Array:
+	var now := worth(run)
+	var out: Array = []
 	for m: Dictionary in moves:
 		var r := run.clone()
-		if m.has("skill"):
-			Fight.use(r, m.skill, m.target)
-			while r.stage == "fight" and r.fight.swing != null:
-				Fight.land(r, "good")
-		else:
-			Fight.use_item(r, m.item, m.target)
+		_do(r, m)
 		var gain := worth(r) - now
 		if m.has("skill"):
 			# Weighed against the effort it really took, which for Heave is all of it.
 			gain /= maxi(1, maxi(Fight.cost(run, m.skill), run.fight.effort - r.fight.effort)) if r.stage == "fight" else maxi(1, Fight.cost(run, m.skill))
 		else:
 			gain -= 9
-		if gain > 0.5 and gain > most:
-			best = m
-			most = gain
-	if best != null and luck.next() < hands.careless:
-		best = any(moves)
+		out.append([gain, m])
+	return out
+
+## Makes a move on a run, landing every hit on time.
+static func _do(r: Run, m: Dictionary) -> void:
+	if m.has("skill"):
+		Fight.use(r, m.skill, m.target)
+		while r.stage == "fight" and r.fight.swing != null:
+			Fight.land(r, "good")
+	else:
+		Fight.use_item(r, m.item, m.target)
+
+## The move a player who only looks at this moment would make, with no slips: the one with the best gain at once, or null.
+func _best_now(run: Run) -> Variant:
+	var best: Variant = null
+	var most := 0.0
+	for w: Array in _weigh(run, _moves(run)):
+		if w[0] > 0.5 and w[0] > most:
+			best = w[1]
+			most = w[0]
 	return best
+
+## Plays a copy of a fight on to the end of so many turns, this one included, the way the one-turn player would,
+## meeting every blow on time. `ended` says this turn is to be ended at once. Returns how good things look then.
+## A fight won with turns to spare counts for a little more, because the real fight has slips in it that this one does not.
+func _play_on(r: Run, turns_left: int, ended: bool) -> float:
+	var first := true
+	while turns_left > 0 and r.stage == "fight":
+		if not (first and ended):
+			for n in 30:
+				if r.stage != "fight" or not Fight.is_yours(r.fight):
+					break
+				var m: Variant = _best_now(r)
+				if m == null:
+					break
+				_do(r, m)
+		first = false
+		if r.stage != "fight":
+			break
+		Fight.end_turn(r)
+		while r.stage == "fight" and r.fight.blow != null:
+			Fight.block(r, "good")
+		turns_left -= 1
+	return worth(r) + (2.0 * turns_left if r.stage != "fight" and r.stage != "over" else 0.0)
+
+## The choice of a player who looks `turns` turns ahead: each of the likeliest moves, and ending the turn here,
+## is played on that far on a copy of the fight, and the one that leaves the fight looking best is taken.
+## So it will hold effort back, or set something up at a cost now, when that pays within its view.
+func _best_ahead(run: Run, weighed: Array) -> Variant:
+	var order: Array = range(weighed.size())
+	order.sort_custom(func(a: int, b: int) -> bool: return weighed[a][0] > weighed[b][0] or (weighed[a][0] == weighed[b][0] and a < b))
+	var best: Variant = null
+	var most := -INF
+	for i: int in order.slice(0, WIDTH):
+		var m: Dictionary = weighed[i][1]
+		var r := run.clone()
+		_do(r, m)
+		# An item is gone for the rest of the run, which the fight alone does not show.
+		var score := _play_on(r, turns, false) - (0.0 if m.has("skill") else 9.0)
+		if score > most + 0.01:
+			best = m
+			most = score
+	# Ending the turn here has to be clearly better than the best move to be chosen over it.
+	return null if best == null or _play_on(run.clone(), turns, true) > most + 0.01 else best
 
 ## How good a fight looks from here, in rough points of health.
 func worth(run: Run) -> float:

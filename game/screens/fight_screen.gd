@@ -142,9 +142,7 @@ func _foe_card(e: Dictionary, run: Run, ready: bool, chosen: Variant, many: bool
 			var perfect := Core.whole(blow * Fight.TIMING.block.perfect)
 			UI.tip(next, "%d damage, less your Ward." % blow if n.heavy else "Missed block %d, good %d, perfect %d%s. Ward comes off that. A perfect block also stops anything else the blow does." % [blow, good, perfect, " for each blow" if n.hits > 1 else ""])
 		inner.add_child(next)
-		var about := UI.small("%s. " % n.name if attack else "", "faint", n.text)
-		about.text = "[center]%s[/center]" % about.text
-		inner.add_child(about)
+		inner.add_child(UI.small("%s. " % n.name if attack else "", "faint", n.text, true))
 		if side != "":
 			inner.add_child(UI.centred(UI.b(side, "shadow", 1.0, true)))
 	card.add_child(inner)

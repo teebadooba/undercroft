@@ -22,6 +22,8 @@ var tip: TipBox
 var _pages: Control
 var _rings: Control
 var _dialogs: Control
+## False when the save folder cannot be written to, so the Guild can say so.
+var can_save := true
 var _by_keys := false
 var _mouse := Vector2.ZERO
 
@@ -47,7 +49,13 @@ func _ready() -> void:
 			where = a.trim_prefix("--saves=")
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	get_window().min_size = Vector2i(960, 540)
+	var check_only := OS.get_cmdline_user_args().has("--check")
 	session = Session.new(Store.new(where))
+	can_save = session.store.write_text("1", "try")
+	session.store.remove("try")
+	if check_only:
+		_check_files()
+		return
 	sfx = Sfx.new()
 	add_child(sfx)
 	sfx.setup(session.settings.get("sound", false), session.settings.get("volume", 0.5))
@@ -61,6 +69,36 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_sized)
 	_sized()
 	show_page()
+
+## For the build: makes sure everything the game loads by name is in the package, says so, and quits.
+func _check_files() -> void:
+	var missing: Array = []
+	var pictures := ["wall", "door", "lit", "lamp", "stairs", "check", "chest", "item", "relic", "heart", "strike", "guard"]
+	for s: String in Content.SCHOOLS:
+		pictures.append(s)
+	for kind: String in ["villains", "items"]:
+		for x: Dictionary in Content.all(kind):
+			pictures.append(x.id)
+	for k: Dictionary in Content.all("kits"):
+		pictures.append("hero-" + k.id)
+	for id: String in pictures:
+		if not ResourceLoader.exists("res://art/%s.png" % id):
+			missing.append("art/%s.png" % id)
+	for n: String in Sfx.NAMES:
+		if not ResourceLoader.exists("res://sound/%s.wav" % n):
+			missing.append("sound/%s.wav" % n)
+	if UI.palette().is_empty():
+		missing.append("data/palette.json")
+	if missing.is_empty():
+		print("Undercroft %s check ok: %d skills, %d villains, %d pictures, %d sounds, saves %s" % [ProjectSettings.get_setting("application/config/version"),
+			Content.all("skills").size(), Content.all("villains").size(), pictures.size(), Sfx.NAMES.size(), "work" if can_save else "DO NOT WORK"])
+	else:
+		print("Undercroft check FAILED, missing: ", ", ".join(missing))
+	get_tree().quit(0 if missing.is_empty() and can_save else 1)
+
+func toggle_fullscreen() -> void:
+	var w := get_window()
+	w.mode = Window.MODE_MAXIMIZED if w.mode == Window.MODE_FULLSCREEN or w.mode == Window.MODE_EXCLUSIVE_FULLSCREEN else Window.MODE_FULLSCREEN
 
 func _layer() -> Control:
 	var c := Control.new()
@@ -209,6 +247,8 @@ func _tip_of(c: Control, at: Vector2) -> Array:
 	return []
 
 func _process(_dt: float) -> void:
+	if tip == null:
+		return
 	var on: Control = get_viewport().gui_get_focus_owner() if _by_keys else get_viewport().gui_get_hovered_control()
 	var found := _tip_of(on, _mouse) if on != null and ring() == null else []
 	if found.is_empty():
@@ -253,7 +293,13 @@ func _input(event: InputEvent) -> void:
 		_mouse = event.position
 		return
 	var e := event as InputEventKey
-	if e == null or not e.pressed or e.ctrl_pressed or e.alt_pressed or e.meta_pressed:
+	if e == null or not e.pressed:
+		return
+	if not e.echo and (e.keycode == KEY_F11 or (e.keycode == KEY_ENTER and e.alt_pressed)):
+		toggle_fullscreen()
+		get_viewport().set_input_as_handled()
+		return
+	if e.ctrl_pressed or e.alt_pressed or e.meta_pressed:
 		return
 	var k := key_name(e)
 	var focus := get_viewport().gui_get_focus_owner()

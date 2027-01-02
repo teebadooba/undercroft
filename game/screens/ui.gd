@@ -93,42 +93,23 @@ static func centred(l: Label) -> Label:
 	return l
 
 ## Words with key caps in the middle of them. Write a key as {Space}.
-static func rich(words: String, colour: Variant = "", size: float = 1.0) -> RichTextLabel:
-	var l := RichTextLabel.new()
-	l.bbcode_enabled = true
-	l.fit_content = true
-	l.scroll_active = false
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	l.add_theme_font_override("normal_font", font("body"))
-	l.add_theme_font_override("bold_font", font("mono"))
-	l.add_theme_font_size_override("normal_font_size", rem(size))
-	l.add_theme_font_size_override("bold_font_size", rem(size * 0.82))
-	l.add_theme_color_override("default_color", tone(colour))
+static func rich(words: String, colour: Variant = "", size: float = 1.0) -> Words:
+	var out := Words.new()
 	var parts := words.split("{")
-	var out := parts[0]
+	out.add(parts[0], "body", size, colour)
 	for i in range(1, parts.size()):
 		var end := parts[i].find("}")
-		out += "[bgcolor=#000000][color=#f5eddb][b]\u00a0%s\u00a0[/b][/color][/bgcolor]%s" % [parts[i].substr(0, end), parts[i].substr(end + 1)]
-	l.text = out
-	return l
+		out.add(parts[i].substr(0, end), "mono", size * 0.82, "paper", true)
+		out.add(parts[i].substr(end + 1), "body", size, colour)
+	return out
 
 ## Small words that begin with a few stronger ones, as under a skill's name.
-static func small(strong: String, strong_colour: String, rest: String) -> RichTextLabel:
-	var l := RichTextLabel.new()
-	l.bbcode_enabled = true
-	l.fit_content = true
-	l.scroll_active = false
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	l.add_theme_font_override("normal_font", font("body"))
-	l.add_theme_font_override("bold_font", font("bold"))
-	l.add_theme_font_size_override("normal_font_size", rem(0.95))
-	l.add_theme_font_size_override("bold_font_size", rem(0.95))
-	l.add_theme_color_override("default_color", FAINT)
-	l.add_theme_constant_override("line_separation", 0)
-	l.text = "[color=#%s][b]%s[/b][/color]%s" % [tone(strong_colour).to_html(false), strong.replace("[", "[lb]"), rest.replace("[", "[lb]")]
-	return l
+static func small(strong: String, strong_colour: String, rest: String, centred: bool = false) -> Words:
+	var out := Words.new()
+	out.centred = centred
+	out.add(strong, "bold", 0.95, strong_colour)
+	out.add(rest, "body", 0.95, "faint")
+	return out
 
 ## A key cap.
 static func key(k: String) -> Control:

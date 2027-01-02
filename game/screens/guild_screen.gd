@@ -44,6 +44,8 @@ func draw(keep_place: bool = false) -> void:
 		var notice := UI.p(session.notice, "lamp")
 		notice.name = "notice"
 		all.add_child(notice)
+	if not main.can_save:
+		all.add_child(UI.p("The game cannot write to its save folder. Progress will be lost when it closes.", "blood"))
 	all.add_child(Strip.new([["lit", 1], ["door", 5, 1], [main.hero(session.run if underway else null), 6.6], ["lit", 9]], true))
 	all.add_child(UI.centred(UI.p("Nine floors down, nine lamps gone out. Go and light them." if p.runs == 0 else "%s, %s. Deepest floor: %d." % [Core.count(p.runs, "run"), Core.count(p.wins, "win"), p.best_floor])))
 
@@ -133,6 +135,7 @@ func draw(keep_place: bool = false) -> void:
 			plate.set_meta("buy", extra)
 			wares.put(plate)
 	all.add_child(wares)
+	all.add_child(UI.p("Version %s. F11 fills the screen." % ProjectSettings.get_setting("application/config/version"), "faint", 0.9))
 	page(all, [["Enter", "Go on with your run" if underway else "Start a run"], ["Tab", "Next button"]], 82.0, place)
 
 func key(k: String, _e: InputEventKey) -> bool:

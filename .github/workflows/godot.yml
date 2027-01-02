@@ -1,0 +1,85 @@
+# Tests the Godot version, builds the Windows download and puts it on the Releases page.
+name: Godot
+
+on:
+  push:
+    branches: [godot, main]
+    paths: ['game/**', 'tools/**', '.github/workflows/godot.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: 4.8-stable
+  TEMPLATES: 4.8.stable
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Keep Godot and its export templates between runs
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/undercroft-godot/godot-4.8
+            ~/.local/share/godot/export_templates/4.8.stable/linux_release.x86_64
+            ~/.local/share/godot/export_templates/4.8.stable/windows_release_x86_64.exe
+            ~/.local/share/godot/export_templates/4.8.stable/version.txt
+          key: godot-4.8-stable-2
+
+      - name: Fetch Godot
+        run: tools/godot.sh --version
+
+      - name: Fetch the export templates
+        run: |
+          to="$HOME/.local/share/godot/export_templates/$TEMPLATES"
+          if [ ! -f "$to/windows_release_x86_64.exe" ]; then
+            mkdir -p "$to"
+            curl -sSL -o /tmp/templates.tpz "https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_export_templates.tpz"
+            unzip -oq -j /tmp/templates.tpz templates/linux_release.x86_64 templates/windows_release_x86_64.exe templates/version.txt -d "$to"
+            rm /tmp/templates.tpz
+          fi
+          ls -la "$to"
+
+      - name: Test the rules against the browser version
+        run: tools/test.sh
+
+      - name: Play the screens
+        run: tools/test-screens.sh
+
+      - name: Give the build its number
+        run: sed -i "s/^config\/version=.*/config\/version=\"0.1.${{ github.run_number }}\"/" game/project.godot
+
+      - name: Build for Linux and check the package
+        run: |
+          mkdir -p build/linux build/windows
+          tools/godot.sh --headless --path game --export-release Linux ../build/linux/undercroft.x86_64
+          chmod +x build/linux/undercroft.x86_64
+          build/linux/undercroft.x86_64 --headless -- --check | tee /tmp/check.txt
+          grep -q "check ok" /tmp/check.txt
+
+      - name: Build for Windows
+        run: |
+          tools/godot.sh --headless --path game --export-release Windows ../build/windows/Undercroft.exe
+          test -s build/windows/Undercroft.exe
+          cp game/README-windows.txt "build/windows/Read me.txt"
+          cd build/windows && zip -9 ../Undercroft-windows.zip Undercroft.exe "Read me.txt"
+          ls -la ..
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Undercroft-windows
+          path: build/Undercroft-windows.zip
+
+      - name: Put it on the Releases page
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="pc-0.1.${{ github.run_number }}"
+          gh release create "$tag" build/Undercroft-windows.zip --target "$GITHUB_SHA" --title "Undercroft for Windows 0.1.${{ github.run_number }}" --prerelease \
+            --notes "Unzip, then run Undercroft.exe. Windows may say the publisher is unknown: choose More info, then Run anyway. Saves are kept in %APPDATA%\\Undercroft. This build is the same game as the browser version, rebuilt in Godot."

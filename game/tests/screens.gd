@@ -500,6 +500,73 @@ func test_ring_and_closing_mid_ring() -> void:
 			ok(main.ring() == null or main.ring() != ring, "a click anywhere is the tap")
 		await settle()
 
+## Opens the fight screen on a fight of a run begun with a kit, at the player's turn.
+func fight_as(kit: String) -> void:
+	var folder := fresh_folder()
+	seen_help(folder, false)
+	await open(folder)
+	main.fixed_seed = 11
+	await press(KEY_ENTER)
+	await settle()
+	var profile := Profile.new()
+	profile.ranks["kit-" + kit] = 1
+	profile.kit = kit
+	var run := Run.new(profile, 11)
+	var bot := Player.new(Player.HANDS.skilled, 5)
+	for n in 4000:
+		if run.stage == "fight" and Fight.is_yours(run.fight) and run.fight.swing == null and run.fight.blow == null:
+			break
+		bot.act(run)
+	Fight.take_moments(run)
+	main.session.run = run
+	main.session.store.save(run.to_dict(), "run")
+	main.session.page = "fight"
+	main.show_page()
+	await settle()
+
+func shown(words: String) -> bool:
+	for l: Node in main.find_children("*", "Label", true, false):
+		if (l as Label).text.contains(words):
+			return true
+	return false
+
+func test_each_kit_shows_and_uses_its_effort_rule() -> void:
+	for kit: Dictionary in Content.all("kits"):
+		await fight_as(kit.id)
+		var run: Run = main.session.run
+		ok(main.screen is FightScreen and run.kit == kit.id, "%s: a fight is open" % kit.name)
+		ok(shown(kit.effort.name), "%s: the fight names its effort rule, %s" % [kit.name, kit.effort.name])
+		ok((find("buy-effort") != null) == (kit.effort.k == "oil"), "%s: only the Spare Wick has the oil button" % kit.name)
+		var before := [run.fight.effort, run.oil]
+		await press(KEY_E)
+		await settle()
+		run = main.session.run
+		if kit.effort.k == "oil":
+			same_pair([run.fight.effort, run.oil], [before[0] + 1, before[1] - 4], "E burns 4 oil for 1 effort")
+			ok(shown("8 oil"), "and the button shows the next price")
+			await click(centre(find("buy-effort")))
+			await settle()
+			run = main.session.run
+			same_pair([run.fight.effort, run.oil], [before[0] + 2, before[1] - 12], "a click buys the second for 8")
+		else:
+			same_pair([run.fight.effort, run.oil], before, "%s: E does nothing" % kit.name)
+		if kit.effort.k == "third":
+			ok(shown("free after 2 skills"), "the Soft Shoes count toward the free skill")
+			await digit(2)
+			await settle()
+			await digit(2)
+			await settle()
+			run = main.session.run
+			ok(run.fight.usedNow == 2 and run.fight.effort == 0, "two Guards used both points: %d used, %d effort" % [run.fight.usedNow, run.fight.effort])
+			ok(shown("next skill is free"), "after two skills the rule says the next is free")
+			ok(not (find("skill-strike") as Btn).disabled and Fight.cost(run, Content.strike()) == 0, "and Strike can be used with no effort left")
+		await digit(1)
+		await settle()
+		ok(main.screen != null, "%s: a skill can be used" % kit.name)
+
+func same_pair(a: Array, b: Array, what: String) -> void:
+	ok(a == b, "%s: %s, not %s" % [what, a, b])
+
 func test_saves() -> void:
 	# A damaged run is put away and the Guild says so.
 	var folder := fresh_folder()
@@ -602,7 +669,7 @@ func test_window_sizes() -> void:
 
 func _go() -> void:
 	await frames(2)
-	for t: String in ["test_whole_runs", "test_first_visit_and_dialogs", "test_guild_shop", "test_map_mouse_and_held_keys", "test_ring_and_closing_mid_ring", "test_saves", "test_window_sizes"]:
+	for t: String in ["test_whole_runs", "test_first_visit_and_dialogs", "test_guild_shop", "test_map_mouse_and_held_keys", "test_ring_and_closing_mid_ring", "test_each_kit_shows_and_uses_its_effort_rule", "test_saves", "test_window_sizes"]:
 		var only := OS.get_cmdline_user_args()
 		if not only.is_empty() and not only.has(t):
 			continue
